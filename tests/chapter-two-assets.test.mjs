@@ -116,6 +116,8 @@ test("renders all fourteen planned animation IDs and never calls runtime TTS", a
   const runtimeSources = await Promise.all([
     "app/chapter/2/ChapterTwoGame.tsx",
     "app/chapter/2/SceneDialogue.tsx",
+    "app/game/Adventure.tsx",
+    "app/game/Shell.tsx",
     "app/lib/chapter-two/audio.ts",
     "app/lib/chapter-two/voice-assets.ts",
     "app/lib/voice-assets.ts",
@@ -128,7 +130,8 @@ test("renders all fourteen planned animation IDs and never calls runtime TTS", a
   assert.match(overlay, /unoptimized/);
   assert.match(runtimeSources[0], /unoptimized/);
   assert.doesNotMatch(runtimeSources.join("\n"), /\/api\/voice|api\.lk888|https?:\/\/.+\.mp3/);
-  assert.match(dialogue, /aria-label="剧情对白"/);
+  assert.match(runtimeSources[2], /aria-label="剧情对白"/);
+  assert.match(dialogue, /chapterTwoVoiceAsset/);
   assert.doesNotMatch(dialogue, /固定语音档案|一人一音色|音色|模型|voiceVersion/);
 });
 

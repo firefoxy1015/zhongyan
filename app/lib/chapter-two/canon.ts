@@ -98,7 +98,7 @@ export const CHAPTER_TWO_OBSERVATIONS: ReadonlyArray<{
     id: "clock-quarter",
     scene: "hometown-map",
     label: "座钟",
-    observation: "座钟接近一点一刻。提示里的“一刻不停”很可能指向一个固定的剧情时点。",
+    observation: "座钟在走，下一刻是一点一刻。再看看面具上那句话，它说的真是“不停”吗？",
     note: "现在不是现实倒计时，调查和错误会推进座钟。",
     actionCost: 1,
     sourceRef: { chapter: 12, lineStart: 1409, lineEnd: 1416 },

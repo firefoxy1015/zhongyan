@@ -1,0 +1,126 @@
+.title {
+  --logo: min(39vw, 74dvh, 780px);
+  --side: clamp(20px, 3.8vw, 92px);
+  background: #0b0908;
+  justify-content: center;
+}
+.art {
+  background: url(/art/requiem/midnight-v1.webp) 71% top / cover no-repeat;
+  position:absolute; inset:0; z-index:-1;
+  animation: arrival 1.6s ease-out both;
+}
+.art::before, .art::after { content:""; position:absolute; inset:0 }
+.art::before {
+  background: radial-gradient(ellipse at 73% 33%, #ff522313, transparent 48%);
+  mix-blend-mode: screen; animation: glare 5s ease-in-out infinite alternate;
+}
+.art::after {
+  background: linear-gradient(180deg,#1006001f, transparent 24%, transparent 74%,#0d080687 96%,#0a0604b3),
+    linear-gradient(90deg,#08080647, transparent 64%);
+}
+@keyframes arrival { from { opacity:.05; transform: scale(1.025) } }
+@keyframes glare { from { opacity:.24 } to { opacity:1 } }
+.top, .foot {
+  display:flex; justify-content:space-between; align-items:center; position:absolute; z-index:1;
+  left:var(--side); right:var(--side);
+}
+.top { top:calc(clamp(10px, 3.5vh, 50px) + var(--top)) }
+.top > button { border:1px solid #c4955c80; border-radius:50%; background:#0b070687 }
+.edition { display:flex; align-items:center; gap:15px; color:#e4c38b; font-size:17px; letter-spacing:.38em; text-shadow:0 1px 5px #000 }
+.edition::after { content:""; width:80px; height:1px; background:linear-gradient(90deg,#9c6b3e,transparent) }
+.foot { bottom:calc(clamp(8px, 2.7vh, 40px) + var(--bottom)); color:#bbac99; font: 12px/1.6 var(--sans); letter-spacing:.12em; text-shadow:0 2px 4px #000 }
+.foot button { font-size:12px; letter-spacing:.06em; display:flex; align-items:center; gap:8px; min-height:44px; color:#d3c2ae }
+.foot button span { border-left:1px solid #af927b77; padding-left:9px }
+.foot button:hover { color:var(--gold) }
+.main { position:relative; width:var(--logo); margin-left: max(5.5vw, calc(25.5vw - var(--logo) / 2)); text-align:center; padding-top:2dvh }
+.main h1 { animation: ink .9s .15s both }
+.main h1 img { width:100%; height:auto; filter:drop-shadow(2px 6px 10px #000a) }
+@keyframes ink { from { opacity:0; transform:translateY(10px); filter:blur(6px) } }
+.caption {
+  display:flex; align-items:center; justify-content:center; gap:1.2em; white-space:nowrap;
+  font: 500 clamp(10px, .95vw, 17px)/1.2 Georgia, serif; color:#ddbb89; letter-spacing:.42em;
+  margin:1.1dvh auto clamp(28px, 6.2dvh, 80px); animation: ink .9s .24s both;
+}
+.caption i { width: 14%; height:1px; background:linear-gradient(90deg,transparent,#d8ab69); position:relative }
+.caption i::after { content:""; position:absolute; width:5px; height:5px; right:0; top:-2px; background:#ce955e; transform:rotate(45deg) }
+.caption i:last-child { transform:rotate(180deg) }
+.actions { display:grid; gap:clamp(2px, .65dvh, 14px); width:clamp(240px, 68%, 405px); margin:auto; animation: ink .75s .34s both }
+.actions button {
+  position:relative; isolation:isolate; display:flex; justify-content:center; align-items:center;
+  color:#e4d1b2; font: 500 clamp(21px, 1.74vw, 34px)/1.25 var(--serif); letter-spacing:.34em;
+  height:clamp(50px, 7.5dvh, 84px); text-indent:.34em; text-shadow:0 1px 5px #000;
+}
+.actions button::before {
+  content:""; position:absolute; inset:0; z-index:-1; opacity:0; transform:scaleX(.6);
+  transition:opacity .22s, transform .29s;
+  background:linear-gradient(89deg,transparent 1%,#761714b0 9%,#8e1e16 31%,#ab281dc2 60%,#68191399 87%,transparent 99%),
+    repeating-linear-gradient(174deg,#4a171231 0 3px, transparent 5px 12px);
+  clip-path:polygon(0 24%,13% 16%,7% 12%,36% 10%,32% 5%,80% 3%,69% 9%,95% 8%,88% 17%,100% 15%,91% 26%,99% 25%,96% 57%,100% 69%,86% 74%,93% 79%,72% 81%,83% 87%,56% 88%,18% 97%,23% 91%,0 97%,11% 86%,1% 84%,10% 71%,0 67%,4% 33%);
+}
+.actions button::after {
+  content:""; position:absolute; inset: 9% 3%; pointer-events:none; opacity:0;
+  border-block:1px solid; border-image:linear-gradient(90deg,transparent,#db9855,#ffe6a5,#db9855,transparent) 1;
+  transform:rotate(-1.3deg);
+}
+.cursor { position:absolute; left:16%; width:13px; aspect-ratio:1; border:1px solid #e4aa5e; background:#f4ce89; transform:rotate(45deg); box-shadow: inset 0 0 0 3px #902918; opacity:0 }
+.cursor::after { content:""; position:absolute; width:45px; height:1px; transform:rotate(-45deg); transform-origin:100% 0; right:10px; top:10px; background:linear-gradient(90deg,transparent,#e4ab68) }
+.actions button[data-active="true"] { color:#fff3ce }
+.actions button[data-active="true"]::before { opacity:1; transform:scaleX(1) }
+.actions button[data-active="true"]::after, .actions button[data-active="true"] .cursor { opacity:1 }
+.resume { position:absolute; top:calc(100% + 12px); left:0; right:0; display:flex; justify-content:center; align-items:center; gap:8px; color:var(--gold); font:14px/1.3 var(--sans); text-shadow:0 2px 3px black }
+.chapters { display:grid; grid-template-columns:1.35fr 1fr; gap:24px }
+.chosen { display:flex; flex-direction:column; gap:20px }
+.place { position:relative; isolation:isolate; display:flex; justify-content:flex-end; flex-direction:column; background:50% 50% / cover no-repeat; padding:24px; min-height:170px; height:clamp(180px,44dvh,400px); animation:ink .42s both; border:1px solid var(--edge) }
+.place::before { position:absolute; inset:0; z-index:-1; content:""; background:linear-gradient(transparent,#080604ee) }
+.place small { color:var(--gold); letter-spacing:.2em }
+.place h3 { font-size:clamp(24px,2.8vw,40px) }
+.chapterList { display:flex; flex-direction:column; overflow:auto; max-height: min(58dvh,540px); padding-right:4px }
+.chapterList button { min-height:46px; flex-shrink:0; display:flex; gap:14px; align-items:center; padding: 6px 14px; border-bottom:1px solid var(--edge); text-align:left; font-size:17px }
+.chapterList button small { color:var(--gold); font-family:Georgia, serif }
+.chapterList button span { margin-right:auto }
+.chapterList button[aria-pressed=true] { background:linear-gradient(90deg,#76251c99,transparent); color:var(--gold); border-left:2px solid var(--gold) }
+.chapterList button:hover:not(:disabled) { color:var(--gold) }
+.debugList { display:grid; grid-template-columns:repeat(auto-fit,minmax(152px,1fr)); gap:10px; margin-top:16px }
+@media (min-aspect-ratio: 2/1) {
+  .art { background-size:auto 110%; background-position:80% top; mask-image:linear-gradient(90deg,transparent 18%,black 40% 85%,transparent) }
+}
+@media (max-aspect-ratio: 11/10) {
+  .title { --logo:min(76vw, 47dvh, 480px); justify-content:flex-end; align-items:center }
+  .art { background-size:auto 65dvh; background-position:81.5% top; mask-image:linear-gradient(black 33%,transparent 66%) }
+  .art::after { background:linear-gradient(180deg,transparent 26%,#0b090866 54%) }
+  .main { margin:0 0 13dvh; padding:0 }
+  .caption { font-size:clamp(9px,1.6vw,13px); margin:1dvh auto 3dvh }
+  .actions { gap:0; width:clamp(230px, 74%, 320px) }
+  .actions button { height:clamp(48px,6.45dvh,72px); font-size:clamp(20px,2.65dvh,26px) }
+  .foot { flex-direction:column; bottom:calc(2px + var(--bottom)); font-size:11px; line-height:1.1 }
+  .foot button { font-size:11px; gap:6px }
+  .edition { font-size:14px; gap:9px; letter-spacing:.18em }
+  .edition::after { display:none }
+  .resume { top:calc(100% + 4px); font-size:12px }
+}
+@media (max-width: 670px) {
+  .chapters { display:flex; flex-direction:column; gap:12px }
+  .chosen { gap:10px }
+  .place { min-height:102px; height:24dvh; padding:12px }
+  .chapterList { max-height:none; overflow:visible }
+  .debugList { grid-template-columns:repeat(2,1fr); gap:6px }
+  .debugList button { font-size:14px; padding:4px }
+}
+@media (max-height:660px) and (max-aspect-ratio:11/10) {
+  .title { --logo: min(73vw,41dvh) }
+  .main { margin-bottom:15dvh }
+  .actions button { height:44px }
+  .caption { margin-bottom:1.8dvh }
+  .foot { font-size:10px }
+}
+@media (max-height: 535px) and (min-aspect-ratio:11/10) {
+  .title { --logo:min(36vw,59dvh) }
+  .actions { gap:0; width:100% }
+  .actions button { height:44px; font-size:18px; letter-spacing:.2em }
+  .caption { margin-bottom: 2.6dvh; font-size:8px; letter-spacing:.24em }
+  .top { top:8px; justify-content:flex-end }
+  .edition, .foot > span { display:none }
+  .foot { left:auto; bottom:0 }
+  .resume { font-size:11px; top:100% }
+  .cursor { left:10% }
+}

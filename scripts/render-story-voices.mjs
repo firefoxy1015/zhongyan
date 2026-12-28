@@ -2,17 +2,23 @@ import { createHash } from "node:crypto";
 import { access, mkdir, open, readFile, unlink, writeFile } from "node:fs/promises";
 
 import {
+  STORY_VOICE_IDENTITY_REUSE,
   STORY_VOICE_LINES,
   STORY_VOICE_PROFILES,
   storyVoiceLockPayload,
 } from "../app/lib/story-chapters/voice-lines.ts";
 
 const checkOnly = process.argv.includes("--check");
+const preparePending = process.argv.includes("--prepare-pending");
 const repairLockedAsset = process.env.STORY_VOICE_REPAIR === "1";
+const relockPending = process.env.STORY_VOICE_PENDING_RELOCK === "1";
 const onlyId = process.env.STORY_VOICE_ID;
 const apiKey = process.env.LINGKE_API_KEY;
-if (!checkOnly && !apiKey) {
+if (!checkOnly && !preparePending && !apiKey) {
   throw new Error("LINGKE_API_KEY is required only by this explicit one-time render command.");
+}
+if (repairLockedAsset && !onlyId) {
+  throw new Error("STORY_VOICE_REPAIR=1 requires one explicit STORY_VOICE_ID.");
 }
 
 const endpoint = process.env.LINGKE_TTS_URL ?? "https://api.lk888.ai/v1/media/generate";
@@ -22,8 +28,12 @@ const lockUrl = new URL(".render.lock", outputDirectory);
 const manifestUrl = new URL("../content/story-chapters-voice-manifest.json", import.meta.url);
 const moduleUrl = new URL("../app/lib/story-chapters/voice-assets.ts", import.meta.url);
 
-const existingManifest = JSON.parse(await readFile(manifestUrl, "utf8").catch(() => '{"version":2,"assets":{}}'));
+const existingManifest = JSON.parse(await readFile(manifestUrl, "utf8").catch(() => '{"version":2,"assets":{},"pending":{}}'));
 const assets = { ...(existingManifest.assets ?? {}) };
+const pending = { ...(existingManifest.pending ?? {}) };
+
+const PENDING_STATUS = "pending-explicit-one-time-render";
+const PENDING_REASON = "local-audio-not-rendered";
 
 function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
@@ -57,6 +67,19 @@ function expectedMetadata(line) {
   };
 }
 
+function expectedPendingMetadata(line) {
+  const identity = { ...expectedMetadata(line) };
+  delete identity.generationMode;
+  delete identity.locked;
+  return {
+    ...identity,
+    generationMode: "pending-one-time-render",
+    profileLocked: true,
+    status: PENDING_STATUS,
+    reason: PENDING_REASON,
+  };
+}
+
 function validateRegistries() {
   const voicePairs = new Map();
   for (const [speakerId, profile] of Object.entries(STORY_VOICE_PROFILES)) {
@@ -77,6 +100,12 @@ function validateRegistries() {
       }
       const speed = profile.synthesisParams.speed_ratio;
       if (typeof speed !== "number" || speed < 0.5 || speed > 2) throw new Error(`${speakerId} has invalid speed_ratio.`);
+    }
+  }
+
+  for (const [speakerId, reuse] of Object.entries(STORY_VOICE_IDENTITY_REUSE)) {
+    if (!STORY_VOICE_PROFILES[speakerId] || !reuse.source.startsWith("chapter-02:")) {
+      throw new Error(`${speakerId} has an invalid cross-chapter identity reuse declaration.`);
     }
   }
 
@@ -111,8 +140,10 @@ function manifestSource() {
       version: 2,
       generatedBy: "scripts/render-story-voices.mjs",
       lockPolicy: "pre-render-once-never-generate-on-click",
+      pendingPolicy: "profile-locked-awaiting-explicit-one-time-render",
       inputHashVersion: 3,
       assets,
+      pending,
     },
     null,
     2,
@@ -120,7 +151,7 @@ function manifestSource() {
 }
 
 function moduleSource() {
-  return `export interface StoryVoiceAsset {\n  src: string;\n  sha256: string;\n  bytes: number;\n  inputHash: string;\n  inputHashVersion: 3;\n  textSha256: string;\n  lineId: string;\n  chapterId: number;\n  sceneId: string;\n  speakerId: string;\n  speakerLabel: string;\n  voiceVersion: string;\n  model: string;\n  voiceId: string;\n  provider: \"volcengine-doubao\" | \"minimax-clone\";\n  providerVoiceLabel: string;\n  catalogUrl: string;\n  deliveryDirection: string;\n  synthesisParams: Readonly<Record<string, string | number | boolean>>;\n  generationMode: \"pre-rendered-one-time\";\n  locked: true;\n  supersedes?: Readonly<{ src: string; sha256: string; inputHash?: string }>;\n}\n\nexport const STORY_VOICE_ASSETS: Readonly<Record<string, StoryVoiceAsset>> = Object.freeze(${JSON.stringify(assets, null, 2)});\n\nexport function storyVoiceAsset(lineId: string) {\n  return STORY_VOICE_ASSETS[lineId];\n}\n`;
+  return `export interface StoryVoiceAsset {\n  src: string;\n  sha256: string;\n  bytes: number;\n  inputHash: string;\n  inputHashVersion: 3;\n  textSha256: string;\n  lineId: string;\n  chapterId: number;\n  sceneId: string;\n  speakerId: string;\n  speakerLabel: string;\n  voiceVersion: string;\n  model: string;\n  voiceId: string;\n  provider: \"volcengine-doubao\" | \"minimax-clone\";\n  providerVoiceLabel: string;\n  catalogUrl: string;\n  deliveryDirection: string;\n  synthesisParams: Readonly<Record<string, string | number | boolean>>;\n  generationMode: \"pre-rendered-one-time\";\n  locked: true;\n  supersedes?: Readonly<{ src: string; sha256: string; inputHash?: string }>;\n}\n\nexport const STORY_VOICE_ASSETS: Readonly<Partial<Record<string, StoryVoiceAsset>>> = Object.freeze(${JSON.stringify(assets, null, 2)});\n\nexport function storyVoiceAsset(lineId: string) {\n  return STORY_VOICE_ASSETS[lineId];\n}\n`;
 }
 
 async function persist() {
@@ -168,23 +199,78 @@ async function generate(line) {
 async function verifyCompleteManifest() {
   if (existingManifest.version !== 2) throw new Error(`Voice manifest version ${existingManifest.version ?? "missing"} is obsolete.`);
   if (existingManifest.inputHashVersion !== 3) throw new Error("Voice manifest does not use inputHashVersion 3.");
+  if (existingManifest.pendingPolicy !== "profile-locked-awaiting-explicit-one-time-render") {
+    throw new Error("Voice manifest does not declare the locked pending-render policy.");
+  }
   const expectedIds = new Set(STORY_VOICE_LINES.map((line) => line.id));
-  const actualIds = Object.keys(assets);
+  const assetIds = Object.keys(assets);
+  const pendingIds = Object.keys(pending);
+  const overlap = assetIds.filter((id) => pending[id]);
+  if (overlap.length) throw new Error(`Voice lines cannot be both locked and pending: ${overlap.join(", ")}.`);
   for (const line of STORY_VOICE_LINES) {
     const asset = assets[line.id];
-    if (!assetMetadataMatches(asset, expectedMetadata(line))) throw new Error(`${line.id}: manifest metadata or lock hash drifted.`);
-    if (!(await verifyFile(asset))) throw new Error(`${line.id}: locked audio file is missing or corrupt.`);
+    const queued = pending[line.id];
+    if (asset) {
+      if (!assetMetadataMatches(asset, expectedMetadata(line))) throw new Error(`${line.id}: manifest metadata or lock hash drifted.`);
+      if (!(await verifyFile(asset))) throw new Error(`${line.id}: locked audio file is missing or corrupt.`);
+      continue;
+    }
+    if (!assetMetadataMatches(queued, expectedPendingMetadata(line))) {
+      throw new Error(`${line.id}: no locked file and its pending profile/input lock is missing or stale.`);
+    }
+    if (queued.src || queued.sha256 || queued.bytes) {
+      throw new Error(`${line.id}: pending entry must not claim a generated audio file.`);
+    }
   }
-  const stale = actualIds.filter((id) => !expectedIds.has(id));
+  const stale = [...assetIds, ...pendingIds].filter((id) => !expectedIds.has(id));
   if (stale.length) throw new Error(`Voice manifest has stale line IDs: ${stale.join(", ")}.`);
+}
+
+async function preparePendingManifest() {
+  const expectedIds = new Set(STORY_VOICE_LINES.map((line) => line.id));
+  const stale = [...Object.keys(assets), ...Object.keys(pending)].filter((id) => !expectedIds.has(id));
+  if (stale.length) throw new Error(`Voice manifest has stale line IDs: ${stale.join(", ")}.`);
+
+  for (const line of STORY_VOICE_LINES) {
+    const current = assets[line.id];
+    if (current) {
+      if (!assetMetadataMatches(current, expectedMetadata(line)) || !(await verifyFile(current))) {
+        throw new Error(`${line.id}: existing locked audio drifted; pending preparation cannot rewrite it.`);
+      }
+      delete pending[line.id];
+      continue;
+    }
+
+    const expected = expectedPendingMetadata(line);
+    if (pending[line.id] && !assetMetadataMatches(pending[line.id], expected) && !relockPending) {
+      throw new Error(`${line.id}: pending input/profile changed; set STORY_VOICE_PENDING_RELOCK=1 only after review.`);
+    }
+    pending[line.id] = expected;
+  }
+
+  await persist();
 }
 
 validateRegistries();
 
 if (checkOnly) {
   await verifyCompleteManifest();
-  console.log(`Verified ${STORY_VOICE_LINES.length} immutable story voice files and ${Object.keys(STORY_VOICE_PROFILES).length} unique voices.`);
+  console.log(`Verified ${Object.keys(assets).length} immutable story voice files, ${Object.keys(pending).length} honest pending renders, and ${Object.keys(STORY_VOICE_PROFILES).length} fixed profiles.`);
   process.exit(0);
+}
+
+if (preparePending) {
+  await preparePendingManifest();
+  console.log(`Prepared ${Object.keys(pending).length} pending story voice lines without generating or claiming audio.`);
+  process.exit(0);
+}
+
+await verifyCompleteManifest();
+if (onlyId && !STORY_VOICE_LINES.some((line) => line.id === onlyId)) {
+  throw new Error(`${onlyId}: unknown STORY_VOICE_ID.`);
+}
+if (onlyId && !repairLockedAsset && !pending[onlyId]) {
+  throw new Error(`${onlyId}: line is already locked or is not in the pending queue.`);
 }
 
 await mkdir(outputDirectory, { recursive: true });
@@ -200,43 +286,55 @@ try {
 }
 
 try {
-  for (const line of STORY_VOICE_LINES) {
-    if (onlyId && line.id !== onlyId) continue;
-    const expected = expectedMetadata(line);
-    const current = assets[line.id];
-    if (assetMetadataMatches(current, expected) && (await verifyFile(current))) {
-      console.log(`Keeping ${line.id}.`);
-      continue;
-    }
-    if (current && !repairLockedAsset) {
-      throw new Error(`${line.id}: locked text, voice, delivery, or file changed; set STORY_VOICE_REPAIR=1 only for an intentional reviewed migration.`);
+  const createdFiles = [];
+  const stagedAssets = {};
+  const renderedIds = [];
+  try {
+    for (const line of STORY_VOICE_LINES) {
+      if (onlyId && line.id !== onlyId) continue;
+      if (repairLockedAsset ? !assets[line.id] : !pending[line.id]) continue;
+      const expected = expectedMetadata(line);
+      const current = assets[line.id];
+      if (!repairLockedAsset && !assetMetadataMatches(pending[line.id], expectedPendingMetadata(line))) {
+        throw new Error(`${line.id}: pending input/profile lock drifted; run --check and review before rendering.`);
+      }
+
+      process.stdout.write(`Rendering ${line.id} (${expected.speakerLabel})... `);
+      const resultUrl = await generate(line);
+      const response = await fetch(resultUrl);
+      if (!response.ok) throw new Error(`${line.id}: audio download failed (${response.status}).`);
+      const data = Buffer.from(await response.arrayBuffer());
+      if (data.length < 1024) throw new Error(`${line.id}: downloaded audio is unexpectedly small.`);
+      const digest = sha256(data);
+      const fileName = `${line.id}.${digest.slice(0, 12)}.mp3`;
+      const fileUrl = new URL(fileName, outputDirectory);
+      await writeFile(fileUrl, data);
+      await access(fileUrl);
+      createdFiles.push(fileUrl);
+      stagedAssets[line.id] = {
+        src: `/audio/story-chapters/voice/${fileName}`,
+        sha256: digest,
+        bytes: data.length,
+        ...expected,
+        ...(current?.src && current?.sha256
+          ? { supersedes: { src: current.src, sha256: current.sha256, ...(current.inputHash ? { inputHash: current.inputHash } : {}) } }
+          : {}),
+      };
+      renderedIds.push(line.id);
+      process.stdout.write("done\n");
     }
 
-    process.stdout.write(`Rendering ${line.id} (${expected.speakerLabel})... `);
-    const resultUrl = await generate(line);
-    const response = await fetch(resultUrl);
-    if (!response.ok) throw new Error(`${line.id}: audio download failed (${response.status}).`);
-    const data = Buffer.from(await response.arrayBuffer());
-    if (data.length < 1024) throw new Error(`${line.id}: downloaded audio is unexpectedly small.`);
-    const digest = sha256(data);
-    const fileName = `${line.id}.${digest.slice(0, 12)}.mp3`;
-    await writeFile(new URL(fileName, outputDirectory), data);
-    await access(new URL(fileName, outputDirectory));
-    assets[line.id] = {
-      src: `/audio/story-chapters/voice/${fileName}`,
-      sha256: digest,
-      bytes: data.length,
-      ...expected,
-      ...(current?.src && current?.sha256
-        ? { supersedes: { src: current.src, sha256: current.sha256, ...(current.inputHash ? { inputHash: current.inputHash } : {}) } }
-        : {}),
-    };
+    for (const lineId of renderedIds) {
+      assets[lineId] = stagedAssets[lineId];
+      delete pending[lineId];
+    }
+
     await persist();
-    process.stdout.write("done\n");
+    console.log(`Locked ${Object.keys(assets).length} story voice files; ${Object.keys(pending).length} remain pending; runtime playback never calls the synthesis API.`);
+  } catch (error) {
+    await Promise.all(createdFiles.map((fileUrl) => unlink(fileUrl).catch(() => {})));
+    throw error;
   }
-
-  await persist();
-  console.log(`Locked ${Object.keys(assets).length} story voice files; runtime playback never calls the synthesis API.`);
 } finally {
   await lockHandle.close();
   await unlink(lockUrl).catch((error) => {

@@ -54,6 +54,7 @@ test("marks the heart-shot hypothesis precisely when it is wrong", () => {
   assert.equal(state.errors[0]?.fieldId, "shot-reason");
   assert.equal(state.errors[0]?.code, "DOES_NOT_EXPLAIN_HEART_SHOT");
   assert.equal(state.storyClockMinute, 61);
+  assert.equal(chapterTwoReducer(state, {type:"SUBMIT_AFTERMATH",answer:"avoid-pain"}),state);
 });
 
 test("requires the hometown map and rightward direction", () => {
@@ -66,6 +67,21 @@ test("requires the hometown map and rightward direction", () => {
   state = chapterTwoReducer(state, { type: "SUBMIT_HOMETOWN", direction: "left" });
   assert.ok(state.errors.some((item) => item.fieldId === "direction"));
   assert.equal(state.storyClockMinute, 62);
+  assert.equal(chapterTwoReducer(state, {type:"SUBMIT_HOMETOWN",direction:"left"}),state);
+  assert.equal(chapterTwoReducer(state, {type:"SET_MAP_STROKE",strokeIndex:0,placeIds:[]}),state);
+});
+
+test("repeated failed shield and sky actions are not additional attempts",()=>{
+  const incomplete=chapterTwoReducer(enterToShield(),{type:"SUBMIT_SHIELD"});
+  assert.ok(incomplete.errors.length);
+  assert.equal(chapterTwoReducer(incomplete,{type:"SUBMIT_SHIELD"}),incomplete);
+  const sky=chapterTwoReducer({...initialChapterTwoState(),checkpoint:"c2-e"},{type:"RETRY_CHECKPOINT"});
+  assert.equal(sky.scene,"sky-death");
+  const pick={type:"SET_SKY_FIELD",field:"position",value:"wall"};
+  const failed=chapterTwoReducer(chapterTwoReducer(sky,pick),{type:"SUBMIT_SKY_DEATH"});
+  assert.ok(failed.errors.length);
+  assert.equal(chapterTwoReducer(failed,pick),failed);
+  assert.equal(chapterTwoReducer(failed,{type:"SUBMIT_SKY_DEATH"}),failed);
 });
 
 test("builds the canonical shield and preserves fixed injuries", () => {
@@ -130,6 +146,11 @@ test("completes the canonical second-chapter route without clearing fixed injuri
   assert.equal(state.scene, "zodiac-corridor");
 
   for (let index = 0; index < 6; index += 1) state = chapterTwoReducer(state, { type: "ADVANCE_NARRATIVE" });
+  assert.equal(state.scene,"termination-reveal");
+  assert.equal(state.status.kind,"playing");
+  assert.equal(chapterTwoReducer(state,{type:"ADVANCE_NARRATIVE"}),state);
+  state = chapterTwoReducer(state, { type: "OBSERVE", observationId:"termination-plaza" });
+  state = chapterTwoReducer(state, { type: "ADVANCE_NARRATIVE" });
   state = chapterTwoReducer(state, { type: "ANIMATION_FINISHED", animationId: "city-reveal" });
   assert.equal(state.scene, "complete");
   assert.equal(state.daoCount, 4);

@@ -7,6 +7,7 @@ import {
   canEnterChapterTwo,
   loadSoloSave,
   markChapterOneComplete,
+  prepareChapterTwoEntry,
   saveChapterTwo,
 } from "../app/lib/chapter-two/save.ts";
 
@@ -40,4 +41,22 @@ test("persists and restores chapter two state", () => {
   const restored = loadSoloSave(local);
   assert.equal(restored?.chapterTwo?.scene, "aftermath");
   assert.equal(restored?.completedChapters.includes(1), true);
+});
+
+test("only a fresh chapter-two entry replaces a completed destination save", () => {
+  const local = storage();
+  markChapterOneComplete(local);
+  const opening = chapterTwoReducer(initialChapterTwoState(), { type: "ENTER_CHAPTER" });
+  const completed = { ...opening, scene: "complete", status: { kind: "complete" } };
+  saveChapterTwo(local, completed);
+
+  const resumed = prepareChapterTwoEntry(local, false);
+  assert.equal(resumed.scene, "complete");
+  assert.equal(resumed.status.kind, "complete");
+
+  const fresh = prepareChapterTwoEntry(local, true);
+  assert.equal(fresh.scene, "aftermath");
+  assert.equal(fresh.checkpoint, "c2-a");
+  assert.equal(fresh.status.kind, "playing");
+  assert.equal(loadSoloSave(local)?.chapterTwo?.scene, "aftermath");
 });

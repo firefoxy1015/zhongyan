@@ -1,14 +1,7 @@
-"use client";
-
-import { useEffect, useMemo, useRef, useState } from "react";
-import { chapterTwoVoiceAsset } from "../../lib/chapter-two/voice-assets.ts";
-import {
-  CHAPTER_TWO_VOICE_LINES,
-  CHAPTER_TWO_VOICE_PROFILES,
-  type ChapterTwoVoiceLineId,
-} from "../../lib/chapter-two/voice-lines.ts";
-import type { ChapterTwoState } from "../../lib/chapter-two/types.ts";
-import styles from "./chapter-two.module.css";
+import { chapterTwoVoiceAsset } from "../../lib/chapter-two/voice-assets";
+import { CHAPTER_TWO_VOICE_LINES, CHAPTER_TWO_VOICE_PROFILES } from "../../lib/chapter-two/voice-lines";
+import type { ChapterTwoState } from "../../lib/chapter-two/types";
+import type { Line } from "../../game/Adventure";
 
 const SCENE_ORDER = [
   "aftermath",
@@ -44,71 +37,33 @@ function isUnlocked(state: ChapterTwoState, line: typeof CHAPTER_TWO_VOICE_LINES
       || state.solvedPuzzleIds.includes("yes-no");
   }
   if (line.scene === "zodiac-corridor") {
+    if (line.id === "c02-renlong-003") return state.narrativeBeat >= 4;
     if (line.speakerId === "renlong") return state.narrativeBeat >= 3;
     return state.narrativeBeat >= 5;
   }
   return true;
 }
 
-export default function SceneDialogue({ state, activeLineId, error, onPlay }: {
-  state: ChapterTwoState;
-  activeLineId: ChapterTwoVoiceLineId | null;
-  error: string | null;
-  onPlay: (lineId: ChapterTwoVoiceLineId) => void;
-}) {
-  const unlocked = useMemo(
-    () => CHAPTER_TWO_VOICE_LINES.filter((line) => isUnlocked(state, line)),
-    [state],
-  );
-  const unlockedKey = unlocked.map((line) => line.id).join("|");
-  const seenLineIds = useRef(new Set<ChapterTwoVoiceLineId>());
-  const [lineIndex, setLineIndex] = useState(0);
+export function dialogueFor(state: ChapterTwoState): Line[] {
+  return CHAPTER_TWO_VOICE_LINES.filter(line => isUnlocked(state,line)).map(line => ({
+    id: line.id, who: CHAPTER_TWO_VOICE_PROFILES[line.speakerId].label,
+    text: line.text, src: chapterTwoVoiceAsset(line.id)?.src,
+  }));
+}
 
-  useEffect(() => {
-    const firstNewLine = unlocked.find((line) => !seenLineIds.current.has(line.id));
-    for (const line of unlocked) seenLineIds.current.add(line.id);
-    if (firstNewLine) setLineIndex(unlocked.findIndex((line) => line.id === firstNewLine.id));
-    else if (lineIndex >= unlocked.length) setLineIndex(Math.max(0, unlocked.length - 1));
-  }, [lineIndex, unlocked, unlockedKey]);
+const cues: Partial<Record<ChapterTwoState["scene"], string[]>> = {
+  "hometown-map": ["c02-qixia-001","c02-qiao-001","c02-qiao-002"],
+  "shield-assembly": ["c02-qixia-002"],
+  "harpoon-rescue": ["c02-qixia-003","c02-li-001","c02-qixia-004"],
+  "sky-death": ["c02-lin-001","c02-qiao-003"],
+  "yes-no": ["c02-qixia-005","c02-qiao-004","c02-renshe-001","c02-renshe-002","c02-xiao-001","c02-renshe-003","c02-qiao-005"],
+  complete: ["c02-qiao-006"],
+};
 
-  if (unlocked.length === 0) return null;
-
-  const line = unlocked[lineIndex] ?? unlocked[0];
-  const profile = CHAPTER_TWO_VOICE_PROFILES[line.speakerId];
-  const asset = chapterTwoVoiceAsset(line.id);
-  const playing = activeLineId === line.id;
-
-  const moveTo = (nextIndex: number) => {
-    if (activeLineId) onPlay(activeLineId);
-    setLineIndex(nextIndex);
-  };
-
-  return (
-    <section className={styles.sceneDialogue} aria-label="剧情对白">
-      <div className={styles.dialogueSpeaker}>
-        <span>{profile.label}</span>
-        <i aria-hidden="true" />
-      </div>
-      <div className={styles.dialogueLine}>
-        <p>“{line.text}”</p>
-        {error && <span className={styles.voiceError}>{error}</span>}
-      </div>
-      <div className={styles.dialogueControls}>
-        {unlocked.length > 1 && (
-          <div>
-            <button disabled={lineIndex === 0} onClick={() => moveTo(lineIndex - 1)} aria-label="上一句对白">‹</button>
-            <span>{lineIndex + 1} / {unlocked.length}</span>
-            <button disabled={lineIndex === unlocked.length - 1} onClick={() => moveTo(lineIndex + 1)} aria-label="下一句对白">›</button>
-          </div>
-        )}
-        <button
-          className={playing ? styles.voicePlaying : ""}
-          disabled={!asset}
-          onClick={() => onPlay(line.id)}
-        >
-          {playing ? "停止" : "播放语音"}
-        </button>
-      </div>
-    </section>
-  );
+export function currentDialogue(state: ChapterTwoState) {
+  const active = state.scene === "zodiac-corridor"
+    ? [["c02-qixia-006","c02-renshe-004"],[],[],["c02-renlong-001","c02-renlong-002"],["c02-renlong-003"],["c02-qixia-007"]][state.narrativeBeat]
+    : cues[state.scene];
+  const available=dialogueFor(state);
+  return (active ?? []).flatMap(id=>available.filter(line=>line.id===id));
 }

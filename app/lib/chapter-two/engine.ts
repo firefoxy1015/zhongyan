@@ -3,6 +3,7 @@ import {
   CANONICAL_RESCUE_SEQUENCE,
   CHAPTER_TWO_OBSERVATIONS,
   CORRIDOR_BEATS,
+  CHARACTER_NAMES,
   error,
   HOMETOWN_FACTS,
   HOMETOWN_SOLUTION,
@@ -117,7 +118,6 @@ function enterDeath(state: ChapterTwoState, failureId: ChapterTwoFailureId): Cha
     ...state,
     scene: "death",
     status: { kind: "death", failureId },
-    errors: [],
   };
 }
 
@@ -182,7 +182,7 @@ function validateHometown(state: ChapterTwoState, direction: "left" | "right"): 
         "hometown-map",
         `place:${fact.characterId}`,
         "WRONG_PLACE",
-        `${fact.characterId === "zhao" ? "赵海博的江苏工作地点" : fact.characterId}的位置与刚才的原话不一致。`,
+        `${CHARACTER_NAMES[fact.characterId]}的位置与刚才的原话不一致。`,
       ));
     }
   }
@@ -194,7 +194,7 @@ function validateHometown(state: ChapterTwoState, direction: "left" | "right"): 
       "hometown-map",
       "strokes",
       "MAP_STROKES_NOT_CLOSED",
-      "这三笔还没有把九个已知地点组成可验证的字形。",
+      "第" + state.hometown.strokes.flatMap((stroke, index) => expected.includes(normalizeStroke(stroke)) ? [] : [index + 1]).join("、") + "笔没有连成字形，请核对方向和拐角。",
     ));
   }
 
@@ -244,12 +244,13 @@ function validateShield(state: ChapterTwoState): FieldError[] {
     ));
   }
 
-  if (smallIds.some((id) => state.shield.orientations[id] !== "tip-in")) {
+  const misaligned = smallIds.filter(id => state.shield.orientations[id] !== "tip-in");
+  if (misaligned.length) {
     errors.push(error(
       "shield-assembly",
       "orientation",
       "WRONG_WEDGE_ANGLE",
-      "仍有桌板与鱼叉近乎垂直，或者在头顶留下开口。",
+      "第" + misaligned.map(id => id.slice(-1)).join("、") + "块角度不对，仍有开口或无法卸力。",
     ));
   }
 
@@ -350,7 +351,7 @@ function checkpointState(checkpoint: ChapterTwoCheckpointId): ChapterTwoState {
   const state = emptyState();
   switch (checkpoint) {
     case "c2-a":
-      return { ...state, scene: "aftermath", checkpoint, status: { kind: "playing" } };
+      return { ...state, scene: "aftermath", checkpoint, deadlineMinute:75, status: { kind: "playing" } };
     case "c2-b":
       return {
         ...state,
@@ -430,17 +431,29 @@ export function initialChapterTwoState(): ChapterTwoState {
 export function sanitizeRestoredState(state: ChapterTwoState): ChapterTwoState {
   if (state.schemaVersion !== 1) return initialChapterTwoState();
   if (state.status.kind === "animating") {
-    return { ...state, status: { kind: "playing" } };
+    // Resume after the entire scene transition, never back inside a solved puzzle.
+    let next = state;
+    for (let n = 0; n < 4 && next.status.kind === "animating"; n++) {
+      const advanced = finishAnimation(next, next.status.animationId);
+      if (!advanced || advanced === next) return checkpointState(state.checkpoint);
+      next = advanced;
+    }
+    return next;
   }
   return state;
 }
 
 function finishAnimation(state: ChapterTwoState, animationId: ChapterTwoAnimationId): ChapterTwoState {
   if (state.status.kind !== "animating" || state.status.animationId !== animationId) return state;
+  const resume = (checkpoint: ChapterTwoCheckpointId) => {
+    const next = checkpointState(checkpoint);
+    return { ...next, history: state.history, observedIds: unique([...next.observedIds, ...state.observedIds]), recordedIds: unique([...next.recordedIds, ...state.recordedIds]) };
+  };
   switch (animationId) {
     case "mask-writing-reveal":
       return {
-        ...checkpointState("c2-b"),
+        ...resume("c2-b"),
+        storyClockMinute:state.storyClockMinute,
         status: { kind: "animating", animationId: "wall-holes-open" },
       };
     case "wall-holes-open":
@@ -448,37 +461,37 @@ function finishAnimation(state: ChapterTwoState, animationId: ChapterTwoAnimatio
     case "table-turn-right":
       return { ...state, status: { kind: "animating", animationId: "table-split" } };
     case "table-split":
-      return checkpointState("c2-c");
+      return { ...resume("c2-c"), storyClockMinute: Math.max(72, state.storyClockMinute) };
     case "shield-lock":
       return { ...state, status: { kind: "animating", animationId: "harpoon-volley" } };
     case "harpoon-volley":
       return {
-        ...checkpointState("c2-d"),
+        ...resume("c2-d"),
         status: { kind: "animating", animationId: "rope-retract" },
       };
     case "rope-retract":
       return { ...state, status: { kind: "playing" } };
     case "rope-cut-release":
       return {
-        ...checkpointState("c2-e"),
+        ...resume("c2-e"),
         status: { kind: "animating", animationId: "ceiling-holes-open" },
       };
     case "ceiling-holes-open":
-      return checkpointState("c2-e");
+      return resume("c2-e");
     case "floor-rise":
       return { ...state, status: { kind: "animating", animationId: "floor-collapse" } };
     case "floor-collapse":
-      return checkpointState("c2-f");
+      return resume("c2-f");
     case "snake-lever":
       return {
-        ...checkpointState("c2-g"),
+        ...resume("c2-g"),
         status: { kind: "animating", animationId: "corridor-doors" },
       };
     case "corridor-doors":
-      return checkpointState("c2-g");
+      return resume("c2-g");
     case "city-reveal":
       return {
-        ...checkpointState("c2-h"),
+        ...resume("c2-h"),
         scene: "complete",
         status: { kind: "complete" },
       };
@@ -486,6 +499,7 @@ function finishAnimation(state: ChapterTwoState, animationId: ChapterTwoAnimatio
 }
 
 function applyRescueAction(state: ChapterTwoState, actionId: RescueActionId): ChapterTwoState {
+  if (state.rescue.completedActionIds.includes(actionId) || state.errors.some(e=>e.fieldId===actionId)) return state;
   const expected = CANONICAL_RESCUE_SEQUENCE[state.rescue.step];
   if (actionId !== expected) {
     const next = withErrors(
@@ -525,7 +539,7 @@ function setSkyField(
     boardUse: ["shield", "floor-cover", "ceiling-anchor"],
     insertion: ["flat", "vertical-then-horizontal"],
   };
-  if (!valid[field].includes(value)) return state;
+  if (!valid[field].includes(value) || state.skyDeath[field]===value) return state;
   return {
     ...state,
     skyDeath: { ...state.skyDeath, [field]: value } as SkyDeathAnswer,
@@ -577,13 +591,13 @@ function advanceNarrative(state: ChapterTwoState): ChapterTwoState {
         scene: "termination-reveal",
         checkpoint: "c2-h",
         narrativeBeat: 0,
-        status: { kind: "animating", animationId: "city-reveal" },
+        status: { kind: "playing" },
       };
     }
     const next = { ...state, narrativeBeat: nextBeat, daoCount: nextBeat >= HUMAN_DRAGON_DAO_BEAT ? 4 : state.daoCount };
     return addHistory(next, CORRIDOR_BEATS[nextBeat], "result");
   }
-  if (state.scene === "termination-reveal") {
+  if (state.scene === "termination-reveal" && state.observedIds.includes("termination-plaza")) {
     return { ...state, status: { kind: "animating", animationId: "city-reveal" } };
   }
   return state;
@@ -616,7 +630,7 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
         recordedIds: appendUnique(state.recordedIds, action.observationId),
       };
     case "SUBMIT_AFTERMATH": {
-      if (state.scene !== "aftermath") return state;
+      if (state.scene !== "aftermath" || (state.errors.length && state.aftermath.selectedReason===action.answer)) return state;
       const errors = validateAftermath(action.answer);
       if (errors.length > 0) {
         const next = advanceStoryClock({ ...state, aftermath: { selectedReason: action.answer } }, 1, "harpoon-volley");
@@ -630,7 +644,7 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
       };
     }
     case "PLACE_HOMETOWN":
-      if (state.scene !== "hometown-map") return state;
+      if (state.scene !== "hometown-map" || state.hometown.placements[action.characterId]===action.placeId) return state;
       return {
         ...state,
         hometown: {
@@ -639,18 +653,22 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
         },
         errors: state.errors.filter((item) => item.fieldId !== `place:${action.characterId}`),
       };
-    case "SET_MAP_STROKE":
+    case "SET_MAP_STROKE": {
       if (state.scene !== "hometown-map") return state;
+      const places=unique(action.placeIds);
+      if (state.hometown.strokes[action.strokeIndex].join(",")===places.join(",")) return state;
       return {
         ...state,
         hometown: {
           ...state.hometown,
-          strokes: state.hometown.strokes.map((stroke, index) => index === action.strokeIndex ? unique(action.placeIds) : stroke) as ChapterTwoState["hometown"]["strokes"],
+          strokes: state.hometown.strokes.map((stroke, index) => index === action.strokeIndex ? places : stroke) as ChapterTwoState["hometown"]["strokes"],
         },
         errors: state.errors.filter((item) => item.fieldId !== "strokes"),
       };
+    }
     case "SUBMIT_HOMETOWN": {
       if (state.scene !== "hometown-map") return state;
+      if (state.errors.some(item=>item.fieldId!=="direction" || action.direction===state.hometown.direction)) return state;
       const errors = validateHometown(state, action.direction);
       if (errors.length > 0) {
         const cost = action.direction === "left" ? 2 : 1;
@@ -670,7 +688,7 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
       }
       return {
         ...clearErrors(state),
-        storyClockMinute: 72,
+        storyClockMinute: Math.max(72, state.storyClockMinute),
         deadlineMinute: 75,
         hometown: { ...state.hometown, direction: "right", committedRightTurns: 100 },
         solvedPuzzleIds: appendUnique(state.solvedPuzzleIds, "hometown-map"),
@@ -678,31 +696,31 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
       };
     }
     case "PLACE_WEDGE":
-      if (state.scene !== "shield-assembly") return state;
+      if (state.scene !== "shield-assembly" || state.shield.placements[action.wedgeId]===action.slotId) return state;
       return {
-        ...state,
+        ...clearErrors(state),
         shield: {
           ...state.shield,
           placements: { ...state.shield.placements, [action.wedgeId]: action.slotId },
         },
       };
     case "ROTATE_WEDGE":
-      if (state.scene !== "shield-assembly") return state;
+      if (state.scene !== "shield-assembly" || state.shield.orientations[action.wedgeId]===action.orientation) return state;
       return {
-        ...state,
+        ...clearErrors(state),
         shield: {
           ...state.shield,
           orientations: { ...state.shield.orientations, [action.wedgeId]: action.orientation },
         },
       };
     case "DISCARD_WEDGE":
-      if (state.scene !== "shield-assembly") return state;
+      if (state.scene !== "shield-assembly" || state.shield.discardedIds.includes(action.wedgeId)) return state;
       return {
-        ...state,
+        ...clearErrors(state),
         shield: { ...state.shield, discardedIds: appendUnique(state.shield.discardedIds, action.wedgeId) },
       };
     case "SUBMIT_SHIELD": {
-      if (state.scene !== "shield-assembly") return state;
+      if (state.scene !== "shield-assembly" || state.errors.length) return state;
       const errors = validateShield(state);
       if (errors.length > 0) {
         const next = advanceStoryClock(state, 1, "shield-breach");
@@ -722,7 +740,7 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
     case "SET_SKY_FIELD":
       return state.scene === "sky-death" ? setSkyField(state, action.field, action.value) : state;
     case "SUBMIT_SKY_DEATH": {
-      if (state.scene !== "sky-death") return state;
+      if (state.scene !== "sky-death" || state.errors.length) return state;
       const errors = validateSkyDeath(state.skyDeath);
       if (errors.length > 0) {
         const next = advanceStoryClock(state, 2, "floor-collapse");
@@ -740,19 +758,19 @@ export function chapterTwoReducer(state: ChapterTwoState, action: ChapterTwoActi
       if (state.scene !== "yes-no" || state.yesNo.tokenIds.length >= 5) return state;
       return {
         ...state,
-        yesNo: { ...state.yesNo, tokenIds: [...state.yesNo.tokenIds, action.tokenId] },
+        yesNo: { ...state.yesNo, branches: [], tokenIds: [...state.yesNo.tokenIds, action.tokenId] },
         errors: state.errors.filter((item) => item.scope !== "yes-no"),
       };
     case "REMOVE_QUESTION_TOKEN":
       if (state.scene !== "yes-no") return state;
       return {
-        ...state,
-        yesNo: { ...state.yesNo, tokenIds: state.yesNo.tokenIds.filter((_, index) => index !== action.index) },
+        ...clearErrors(state),
+        yesNo: { ...state.yesNo, branches: [], tokenIds: state.yesNo.tokenIds.filter((_, index) => index !== action.index) },
       };
     case "CLEAR_QUESTION":
-      return state.scene === "yes-no" ? { ...state, yesNo: { ...state.yesNo, tokenIds: [], branches: [] } } : state;
+      return state.scene === "yes-no" ? { ...clearErrors(state), yesNo: { ...state.yesNo, tokenIds: [], branches: [] } } : state;
     case "SUBMIT_QUESTION":
-      return state.scene === "yes-no" ? submitQuestion(state) : state;
+      return state.scene === "yes-no" && !state.errors.length ? submitQuestion(state) : state;
     case "ADVANCE_NARRATIVE":
       return advanceNarrative(state);
     case "ANIMATION_FINISHED":

@@ -240,7 +240,7 @@ export const chapterSix: StoryChapterSpec = {
         fields: [
           { id: "sense", label: "主要感知", correctValue: "sound", options: [{ value: "sound", label: "声音" }, { value: "vision", label: "视觉" }, { value: "smell", label: "气味" }], wrongMessages: { vision: "它没有眼球，齐夏据此判断它可能用声音寻找方位。", smell: "当前没有气味变化与行动同步的记录。" } },
           { id: "movement", label: "撤退动作", correctValue: "slow-silent", options: [{ value: "slow-silent", label: "缓慢、无声后退" }, { value: "shout-run", label: "大喊后冲刺" }, { value: "dash-dark", label: "冲入更深黑暗" }], wrongMessages: { "shout-run": "大喊会立刻提供精确声源。", "dash-dark": "黑暗中无法观察更多同类，也远离了光线边界。" } },
-          { id: "shelter", label: "临时庇护", correctValue: "lit-store", options: [{ value: "lit-store", label: "亮着灯的便利店" }, { value: "dark-alley", label: "无灯小巷" }, { value: "stay-open", label: "停在原地" }], wrongMessages: { "dark-alley": "小巷同时失去灯光与视野，不具备当前安全事实。", "stay-open": "怪物仍在持续搜索声源，原地不是可闭合的庇护。" } },
+          { id: "shelter", label: "临时庇护", correctValue: "lit-store", options: [{ value: "lit-store", label: "亮着灯的便利店" }, { value: "dark-alley", label: "无灯小巷" }, { value: "stay-open", label: "停在原地" }], wrongMessages: { "dark-alley": "小巷同时失去灯光与视野，不具备当前安全事实。", "stay-open": "它们在追着声响转头。停在街心，身后没有门。" } },
         ],
         fatalRules: [
           { fieldId: "movement", value: "shout-run", failureId: "insect-hears-you", reason: "你用喊声给空眼眶怪物标出了精确位置；它在你跑出光线前扑到身后。", checkpointSceneId: "c6-silent-retreat" },
@@ -273,7 +273,7 @@ export const chapterSix: StoryChapterSpec = {
         errorCost: 1,
         solvedText: "墙角符号继续标为未解；齐夏接受用挑战人猪换取李尚武与章晨泽行踪。",
         fields: [
-          { id: "fifty-two", label: "墙角符号当前状态", correctValue: "unresolved", options: [{ value: "unresolved", label: "未解符号" }, { value: "li-message", label: "李尚武的确定留言" }, { value: "exit-code", label: "逃生密码" }], wrongMessages: { "li-message": "两人只是因符号方向继续前进；此时没有留下者或指向对象的直接证据。", "exit-code": "原文此时没有任何逃生密码证据。" } },
+          { id: "fifty-two", label: "墙角符号当前状态", correctValue: "unresolved", options: [{ value: "unresolved", label: "未解符号" }, { value: "li-message", label: "李尚武的确定留言" }, { value: "exit-code", label: "逃生密码" }], wrongMessages: { "li-message": "两人只是因符号方向继续前进；此时没有留下者或指向对象的直接证据。", "exit-code": "墙面附近没有锁，没人知道这两个符号通向哪儿。" } },
           { id: "deal", label: "交换条件", correctValue: "play-for-info", options: [{ value: "play-for-info", label: "替老吕挑战人猪" }, { value: "rob-old-lu", label: "抢走老吕的道" }, { value: "leave", label: "放弃寻找同伴" }], wrongMessages: { "rob-old-lu": "杀人夺道规则仍在，且老吕掌握行踪。", leave: "齐夏此行目的就是找到李尚武和章晨泽。" } },
         ],
       },
@@ -319,7 +319,7 @@ export const chapterSeven: StoryChapterSpec = {
         errorCost: 1,
         solvedText: "先随机选碗，再从该碗随机摸子；五颗已确认门票从老吕个人账户扣除。",
         fields: [
-          { id: "random-order", label: "随机顺序", correctValue: "bowl-then-stone", options: [{ value: "bowl-then-stone", label: "先选碗，再摸子" }, { value: "stone-then-bowl", label: "先摸子，再选碗" }, { value: "pig-chooses-stone", label: "人猪直接指定棋子" }], wrongMessages: { "stone-then-bowl": "蒙眼后必须先在两只碗中随机选择一只。", "pig-chooses-stone": "人猪只打乱碗，棋子由玩家从所选碗中摸取。" } },
+          { id: "random-order", label: "随机顺序", correctValue: "bowl-then-stone", options: [{ value: "bowl-then-stone", label: "先选碗，再摸子" }, { value: "stone-then-bowl", label: "先摸子，再选碗" }, { value: "pig-chooses-stone", label: "人猪直接指定棋子" }], wrongMessages: { "stone-then-bowl": "蒙眼后必须先在两只碗中随机选择一只。", "pig-chooses-stone": "人猪只打乱碗，棋子得由我自己去摸。" } },
           { id: "ticket-owner", label: "门票账户", correctValue: "old-lu", options: [{ value: "old-lu", label: "老吕个人" }, { value: "qixia", label: "齐夏行动队" }, { value: "li-zhang", label: "李尚武/章晨泽" }], wrongMessages: { qixia: "齐夏当前一颗可支配“道”都没有。", "li-zhang": "李尚武的一颗仍在别处，老吕当场从自己口袋付款。" } },
         ],
       },
@@ -523,6 +523,7 @@ export const chapterEight: StoryChapterSpec = {
   completionText: "李尚武以右手和生命救下章晨泽。章晨泽把四颗“道”全部交给齐夏；老吕个人的十颗仍单独记账。三道问题后，四人准备前往地狗游戏。",
   completionDaoLedger: { qixiaParty: 4, liZhang: 0, oldLu: 10, burned: 96 },
   completionDaoLabel: "齐夏可支配4；老吕个人10",
+  nextChapterId: 9,
   scenes: [
     {
       id: "c8-empty-mask",
@@ -642,7 +643,7 @@ export const chapterEight: StoryChapterSpec = {
         fields: [
           { id: "before", label: "钟响前物证", correctValue: "moldy-plastic", options: [{ value: "moldy-plastic", label: "霉烟 + 绿色塑料火机" }, { value: "clean-zippo", label: "干净烟 + ZIPPO" }, { value: "nothing", label: "没有任何物品" }], wrongMessages: { "clean-zippo": "干净烟和ZIPPO是在钟响后的异常状态中出现。", nothing: "李尚武此前已拿出发霉香烟，并持有绿色塑料打火机。" } },
           { id: "after", label: "钟响后物证", correctValue: "clean-zippo", options: [{ value: "clean-zippo", label: "干净烟 + ZIPPO" }, { value: "moldy-plastic", label: "霉烟 + 绿色塑料火机" }, { value: "dao", label: "额外一颗道" }], wrongMessages: { "moldy-plastic": "这是钟响前被记录的物品组合。", dao: "这一幕没有出现额外“道”。" } },
-          { id: "mechanism", label: "机制结论", correctValue: "record-only", options: [{ value: "record-only", label: "只记录，机制未知" }, { value: "echo-explained", label: "已证明回响改写现实" }, { value: "li-trick", label: "李尚武手法掉包" }], wrongMessages: { "echo-explained": "本章没有给出“回响”机制说明。", "li-trick": "齐夏亲眼见到异常发生，且李尚武已濒死，没有掉包证据。" } },
+          { id: "mechanism", label: "机制结论", correctValue: "record-only", options: [{ value: "record-only", label: "只记录，机制未知" }, { value: "echo-explained", label: "已证明回响改写现实" }, { value: "li-trick", label: "李尚武手法掉包" }], wrongMessages: { "echo-explained": "我们听到了钟声，亲眼见到东西变了，可我们还不知道是谁做的。", "li-trick": "齐夏亲眼见到异常发生，且李尚武已濒死，没有掉包证据。" } },
         ],
       },
       animationId: "c8-evidence-swap",
@@ -702,7 +703,7 @@ export const chapterEight: StoryChapterSpec = {
         solvedText: "保留木棍 → 尝试脱腕失败且手铐收紧 → 舍弃右手脱铐 → 关水阀 → 击碎鱼缸 → 解开铁丝。",
         fields: [
           { id: "first-phase", label: "脱铐阶段", correctValue: "keep-fail-sacrifice", options: [{ value: "keep-fail-sacrifice", label: "留棍 → 失败 → 舍手" }, { value: "throw-stick", label: "先把木棍丢向鱼缸" }, { value: "wait", label: "等待人兔放人" }], wrongMessages: { "throw-stick": "木棍若未击碎玻璃就会落在远处，两人同时失去唯一工具。", wait: "水位持续上升，人兔没有主动终止装置。" } },
-          { id: "rescue-phase", label: "救援阶段", correctValue: "valve-glass-wire", options: [{ value: "valve-glass-wire", label: "关阀 → 碎缸 → 解铁丝" }, { value: "glass-wire-valve", label: "碎缸 → 解铁丝 → 关阀" }, { value: "wire-valve-glass", label: "解铁丝 → 关阀 → 碎缸" }], wrongMessages: { "glass-wire-valve": "先关阀可立即停止水位上升，且原文动作顺序明确。", "wire-valve-glass": "章晨泽仍隔着鱼缸，无法先解铁丝。" } },
+          { id: "rescue-phase", label: "救援阶段", correctValue: "valve-glass-wire", options: [{ value: "valve-glass-wire", label: "关阀 → 碎缸 → 解铁丝" }, { value: "glass-wire-valve", label: "碎缸 → 解铁丝 → 关阀" }, { value: "wire-valve-glass", label: "解铁丝 → 关阀 → 碎缸" }], wrongMessages: { "glass-wire-valve": "碎玻璃的声音传来时，注水声早就停了。", "wire-valve-glass": "章晨泽仍隔着鱼缸，无法先解铁丝。" } },
         ],
       },
       animationId: "c8-hand-sacrifice",
@@ -736,7 +737,7 @@ export const chapterEight: StoryChapterSpec = {
         fields: [
           { id: "questions", label: "三问顺序", correctValue: "exit-kill-mistake", options: [{ value: "exit-kill-mistake", label: "逃离 / 杀人夺道 / 人生错误" }, { value: "dao-mask-bell", label: "道 / 面具 / 钟声" }, { value: "job-age-home", label: "职业 / 年龄 / 家乡" }], wrongMessages: { "dao-mask-bell": "这些是线索，不是齐夏对章晨泽的三道入队问题。", "job-age-home": "齐夏问的是底线与动机，不是身份登记。" } },
           { id: "zhang-line", label: "章晨泽的底线", correctValue: "possible-but-illegal", options: [{ value: "possible-but-illegal", label: "可行，但违法所以不做" }, { value: "impossible", label: "杀人夺道绝不可能" }, { value: "willing", label: "愿意立刻实行" }], wrongMessages: { impossible: "她明确承认理论上可行。", willing: "她明确以法律为由拒绝这样做。" } },
-          { id: "oldlu-condition", label: "老吕加入条件", correctValue: "obey-in-game", options: [{ value: "obey-in-game", label: "游戏中服从齐夏" }, { value: "merge-ten", label: "先把十颗并入齐夏" }, { value: "leave", label: "独自离开" }], wrongMessages: { "merge-ten": "本章没有发生十颗转账；那仍是老吕个人钱包。", leave: "老吕提出地狗游戏并主动寻求留下。" } },
+          { id: "oldlu-condition", label: "老吕加入条件", correctValue: "obey-in-game", options: [{ value: "obey-in-game", label: "游戏中服从齐夏" }, { value: "merge-ten", label: "先把十颗并入齐夏" }, { value: "leave", label: "独自离开" }], wrongMessages: { "merge-ten": "老吕一直攥着自己的袋子。拿出筹码的是另一个人。", leave: "老吕提出地狗游戏并主动寻求留下。" } },
         ],
       },
       animationId: "c8-team-form",

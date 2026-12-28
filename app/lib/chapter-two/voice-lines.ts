@@ -8,17 +8,17 @@ export const CHAPTER_TWO_VOICE_PROFILES = {
   renshe: {
     label: "人蛇",
     model: "doubao-tts-2.0",
-    voiceId: "zh_male_dayi_uranus_bigtts",
+    voiceId: "zh_male_gaolengchenwen_uranus_bigtts",
     gender: "男",
-    timbre: "低温裁定者 2.0",
+    timbre: "高冷沉稳 2.0",
     deliveryDirection: "成年男性，平稳、冷淡、低温感，宣布规则时不提高音量。",
   },
   renlong: {
     label: "人龙",
     model: "doubao-tts-2.0",
-    voiceId: "zh_male_liufei_uranus_bigtts",
+    voiceId: "zh_male_cixingjieshuonan_uranus_bigtts",
     gender: "男",
-    timbre: "腐朽宣告者 2.0",
+    timbre: "磁性解说男声 2.0",
     deliveryDirection: "成年男性，低沉、缓慢、带轻微戏谑和腐朽感，不咆哮。",
   },
 } as const;
@@ -33,9 +33,11 @@ export const CHAPTER_TWO_VOICE_VERSIONS: Record<ChapterTwoVoiceSpeakerId, string
   li: "li-locked-v2",
   lin: "lin-locked-v2",
   qixia: "qixia-locked-v2",
-  renshe: "renshe-locked-v1",
-  renlong: "renlong-locked-v1",
+  renshe: "renshe-locked-v2",
+  renlong: "renlong-locked-v2",
 };
+
+export const CHAPTER_TWO_VOICE_INPUT_HASH_VERSION = 2 as const;
 
 export const CHAPTER_TWO_VOICE_LINES = [
   {
@@ -208,6 +210,28 @@ export const CHAPTER_TWO_VOICE_LINES = [
 }>;
 
 export type ChapterTwoVoiceLineId = typeof CHAPTER_TWO_VOICE_LINES[number]["id"];
+
+export function chapterTwoVoiceLockPayload(line: typeof CHAPTER_TWO_VOICE_LINES[number]) {
+  const profile = CHAPTER_TWO_VOICE_PROFILES[line.speakerId];
+  return {
+    inputHashVersion: CHAPTER_TWO_VOICE_INPUT_HASH_VERSION,
+    lineId: line.id,
+    sceneId: line.scene,
+    speakerId: line.speakerId,
+    text: line.text,
+    sourceRef: line.sourceRef,
+    voiceProfile: {
+      label: profile.label,
+      model: profile.model,
+      voiceId: profile.voiceId,
+      voiceVersion: CHAPTER_TWO_VOICE_VERSIONS[line.speakerId],
+      gender: profile.gender,
+      timbre: profile.timbre,
+      deliveryDirection: profile.deliveryDirection,
+      synthesisParams: "synthesisParams" in profile ? profile.synthesisParams : {},
+    },
+  };
+}
 
 export function voiceLinesForScene(scene: ChapterTwoSceneId) {
   return CHAPTER_TWO_VOICE_LINES.filter((line) => line.scene === scene);

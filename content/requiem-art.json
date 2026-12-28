@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "source": "OpenAI image generation / user-provided novel and project art direction",
+  "format": "WebP",
+  "files": [
+    {
+      "src": "/art/requiem/bear-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 474774,
+      "sha256": "9392897692cd58ec91c7de5fe7a2e492950cda916572636ba64b73440e304e2e",
+      "prompt": "Use case: high-end Chinese survival mystery roleplaying game scene. Paint a dramatic wide 16:9 interior action keyframe of a colossal dangerous Asian black bear coming out of a raised iron portcullis into a walled underground arena, roaring, long black fur and the distinctive sharp white crescent tuft of a moon bear on its chest. Bear crouching to charge, its entire head and paws inside frame at center-right with breathing space. A BIG isolated solid heavy circular flat dark iron plate with no handles, about the size of a dining table top, lying FLAT on empty dusty cracked concrete floor in left foreground catching streaks of golden light, no markings. Ominous ceiling lamps and a few canary yellow lights high on the walls, dusty rim light outlining movement. The viewer is at human height looking slightly down onto plate. Cinematic warm amber and black with petroleum blue shadow, dramatic painted detailed concept art, high end realistic brushwork with Chinese ink and dark oil texture. Clear readable light on subject and plate. No people, UI, text, numbering, logos, blood or graphic elements."
+    },
+    {
+      "src": "/art/requiem/bowls-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 440636,
+      "sha256": "61675058dbb9b67871dca858d66488749d39ce579f5b36d9416ae95fcae0642c",
+      "prompt": "Use case: interactive Chinese mystery puzzle game board, wide landscape 16:9, edge to edge illustration. EXACT bird’s eye TOP DOWN symmetrical view of a dark, deeply textured ancient black-brown walnut table. TWO identical EMPTY circular bowls of slightly crackled warm ivory porcelain, same size, both visible from directly above with full rim. Center the left bowl at x29% and y50%, the right at x71% and y50%; each diameter about 36% of picture WIDTH. Leave both interiors entirely clear, absolutely empty, unmarked cream glazed porcelain that can be used as a surface for rendering game pieces later. Distinct piles of small polished round black Go stones near bottom left extreme edge and warm white Go stones sprinkled near top right extreme edge OUTSIDE bowls only. Warm shafts of bronze light over aged wood, deep fine shadows around yellowed cream ceramic rims. Beautiful luxurious tactile painterly realism in dark oil and ink, premium tabletop game art. Strictly no symbols, text, partial bowls, decoration, metal, people, hands, markings, UI, board grid or extra vessels."
+    },
+    {
+      "src": "/art/requiem/box-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 403700,
+      "sha256": "936cbfb4f05b47b44eaf6dd8a513aa43274325f0f8536f59991a65213af4f9be",
+      "prompt": "Use case: video game art. 16:9 full-bleed landscape cinematic evidence scene for a premium Chinese psychological mystery roleplaying game. In a dusty dim old hotel with a red lamp and a long corridor behind, close-up three-quarter tabletop view of ONE small heavy CLOSED black wrought-iron rectangular courier box on the left center of a chipped dark mahogany desk. There is ONE visibly latched chunky GOLDEN brass padlock hanging on the box at its front. To the right on the desk, separate from the box, one open SILVER shiny padlock and one single small silver key lying beside it catching blue light, visible and large. Intense contrast between brass warm amber gold and cold silver light. Beautiful hand-painted textured ink and oil, nuanced realist brushwork, tactile scuffed metal. High legibility and shadows. Focus is the locks. No other items or keys, no paper, no visible contents, no human, no text, no writing, no UI, borders, symbols, arrows or logos."
+    },
+    {
+      "src": "/art/requiem/counter-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 623734,
+      "sha256": "fdd4ad95059680b2d15a2fe3ce35eaf441b888c89717220dbdd6424d999a54b4",
+      "prompt": "Use case: stylized-concept. Wide 16:9, full-bleed game environment, exceptional high-end oil and ink hand-painted cinematic illustration. Point and click detective landscape: a ruined corner convenience shop in a nearly abandoned Chinese city, with a red apocalyptic sky glimpsed through broken glass, aged eastern shopfronts and peeling paint. Indirect amber key light and rich desaturated teal shadows, eerie atmospheric dust, vermilion rim, immersive high contrast, dirty 1990s details. No people. NO words, NO lettering, NO logos or UI. Counter-height POV at the entrance. Group exactly four readable focal objects in the middle 72% area like a hidden object game: (1) at lower LEFT a reflective oily black puddle leaking over smashed linoleum tiles and scattered debris under a collapsed shelf; (2) at upper LEFT of center a sinister ajar store-room door, dim reddish light beyond; (3) at center bottom foreground HUGE, partially unspooled roll of aged turquoise fishing line and one clearly readable elegant rusty large curved J-shaped steel fishing hook glinting in a pool of tungsten light resting on a broad bare wood counter; (4) at right, on that countertop, a large steaming rusty metal soup pot with the lid ajar and blackened handles. The steam catches the light. Painterly materials with controlled soft shadows. Strong image clarity. Not a photo. No signage. Don't crop the pot or fishing hook. Wide enough to see the floor and shop."
+    },
+    {
+      "src": "/art/requiem/crank-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 513622,
+      "sha256": "3427281e38852729e41b893a4713aa55c8a61d8178806703f52116f58b501492",
+      "prompt": "Use case: stylized scene game illustration. Character-free sequel shot to reference 1, match same tiled teal room, warm metal and brown textures, red rim light, premium brush-and-ink cinematic artwork. Wide 16:9 point and click environment painting. The room has just turned into a dangerous mechanical trap. There are NO PEOPLE. Wide shot with a clear single round table centered in the foreground with the SAME mantel clock on the center of it, hands pointing to 1:05. Clear perspective of circular wooden tabletop, segmented dark grain, under its rim a chunky brass gear and heavy steel chains disappearing into the floor. NEW: open rectangular holes in tidy rows across ceiling and all three visible walls. From EACH peers a glinting, vicious barb-tipped harpoon attached to a rope and a chain, all aiming in towards table. Close enough that several of the harpoons are clear, including one very prominent silver-edged ancient spearhead coming towards us from a large recess on the left, with thick hemp rope attached to its base, at left third of image. Flecks of plaster. A leather journal on the right third of the table with a page of faint illegible scrawls and pencil. Tungsten lamp, dust motes. No words or numbers, no game interface, no humans, no printed markings. Strong contrast but readable brightness."
+    },
+    {
+      "src": "/art/requiem/earthquake-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 472300,
+      "sha256": "191b345117bb4aef03305b39863ac384e303a2b0c27b5d2ae844d831bcec1df0",
+      "prompt": "Use case: stylized concept art. 16:9 wide landscape, single full-bleed high-end Chinese detective game illustration, point of view of someone RUNNING right into the narrow concrete ENTRY OF A MODEST OLD APARTMENT BLOCK IN NORTHERN CHINA IN AN EARTHQUAKE at noon. You are at the threshold and can see the base of the stairs leading up, a dusty olive-green battered metal security door ajar against a wall, rusted metal banisters and old wall mailboxes. One terrifying HUGE angular chunk of the reinforced concrete canopy with exposed metal rebar breaks away, suspended in the warm shaft of light at top center a fraction of a second before impact right in front of viewer, a few tiny chips and grit falling, large ominous shadow falling at CENTER FOREGROUND on cracked tiled pavement. Clear lateral pathways of safety at the extreme left partly outdoors facing the small courtyard, and right. Gritty realistic opaque paint, dusty warm amber light, blue grey deep shadows, muted teal and russet. A strong illustrative finish, textured edges, breathtaking dynamic perspective, dust catching the sunlight, psychological survival horror. This is the moment BEFORE impact. Visually legible action; no disaster movie explosions. No people, no letters, no signage, no interface, no text, no watermarks, no effects overlay, no vehicles, no arrows. Wide 16:9 painting."
+    },
+    {
+      "src": "/art/requiem/fall-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 428738,
+      "sha256": "5e9244a9d54600a05953baf438453e12791c356823d3a317bd68535b9a11ae25",
+      "prompt": "Use case: identity-preserve. Reference image: character, room and lighting/style. Create a NEW cinematic image in this exact same chamber, just after a gunshot, for a point and click game, landscape 16:9. The same man is now collapsed on the table on his side, head to the right. Close framing, from slightly above at 40 degree tilt. His black suit lapels and chest run diagonally from the lower left corner, with a dark red stain on the jacket at x35 y59. Very readable centerpiece: side view of the ram-faced mask resting on the tabletop occupying a large portion of the image, the face visible at x62 y45, toward us, both horns entirely in frame, no cropping. The mask is intact and still being worn; no human face. A gloved hand hangs limply to the left, fingers open, a pistol on the wood just beyond reach. Tarnished brass clock near far upper left, leather folio and a few sheets of paper on the right. Tungsten warm dramatic pool of golden light grazing the aged wooden tabletop, atmospheric dust, black suit and tan curled horn highlights, contrasting cold blue shadows. A dark quiet detective scene with no visible open wounds, no gore, no flying blood. No other figures. Match the painting style of the reference exactly. No UI or typography."
+    },
+    {
+      "src": "/art/requiem/gatehouse-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 440498,
+      "sha256": "68212dbb62f2b5c65d2aadce67c327f7f3040d885100a139d236df566efced55",
+      "prompt": "Use case: stylized concept art. Wide landscape single background plate 16:9 ratio. A highly crafted psychological horror detective game, cinematic oil and ink painted environment in the ruins of an old Chinese city, antique interior, high readability of point and click objects. A musty windowless antechamber for a death game beneath a ruined gym. In the middle distance, on the facing wall are two very clearly different solid doors. A single large closed ochre YELLOW painted steel door on the left and a second single large worn emerald GREEN painted steel door on the right, matching each other exactly except for color, each glowing with its own colored light above. The doors are at x=25% and 75% horizontal position. Stained layered grey plaster, leaking pipes high up, deep atmospheric dust, one old dim lamp on the ceiling. Between the two doors in the center, standing upright, a clearly visible antique waist-high bronze coin-operated box with one large slit. In the room are neat rows of ominous worn wooden chairs with wide armrests facing the doors, a total of about twenty. Foreground low perspective from behind one pair of empty chairs with two tiny desk lamps (one amber and one emerald bulb) fixed to their wide armrests. Subtle chiaroscuro, symmetrical framing of the doors, sinister green and yellow illumination reflected on a parquet floor, deep black and antique gold, desaturated teal shadows and warm Sienna. Painterly texture, realistic material, NO text of any kind, no signage, no symbols, no labels, no added border, no interface, NO PEOPLE, no animals. Suspense and imminent fate. Do not make it look futuristic or abandoned beyond use. 16:9 wide image."
+    },
+    {
+      "src": "/art/requiem/inscription-v1.webp",
+      "width": 2172,
+      "height": 724,
+      "bytes": 703114,
+      "sha256": "5d0f7b9d22a7fb033667dab33ad921b879a1c29ff0fa7775947c20fc333b030c",
+      "prompt": "Use case: logo-brand. A transparent PNG game title wordmark, wide landscape aspect ratio about 3.2:1. Draw EXACTLY these FOUR large simplified Chinese characters left-to-right in ONE LINE: 十日终焉 . Check: 十 then 日 then 终 then 焉. Absolutely no other characters. Premium hand-painted Chinese thriller video game title card lettering, by a virtuosic calligrapher. Dry-brush semi-cursive xingkai calligraphy, strong powerful slanted brush sweeps, splintered flying white ink strokes, highly readable, balanced and dramatic, irregular high contrast thickness, weathered pale warm ivory bone-white paint with slight warm gold patina on the edges. One bold uplifting elongated vermilion red dry-brush slash underlining the final two characters. The LOGO including all flourishes is fully visible and near fills the canvas with a little padding. No background, TRUE TRANSPARENT alpha background, no big shadow, no accompanying icon, no border, no roman letters, no stamps, no subtitle."
+    },
+    {
+      "src": "/art/requiem/insects-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 478810,
+      "sha256": "6451bcd20e88deef9184001d7d4598cdfac0098d382fab550dafb06c96c58818",
+      "prompt": "Use case: narrative game background. Wide 16:9 detailed cinematic hand-painted dark concept art for a premium Chinese survival game. Abandoned Chinese side street at night under a pitch black sky, cracked brick concrete walls, shadowy shopfronts, overhead wires. At lower left a bright improvised hand torch with orange flames illuminates the wall and wet cobbles. An unsettling group of thin, pale, faceless eyeless humanoid NIGHT CREATURES in torn loose dark worker clothing, with long gangling pale limbs, are eerily clambering on all fours across the vertical wall on the right and crawling into the shadow, recoiling from torchlight. Main creature at right 70% width 45% height, blank dark eye hollows with no gore, listening. More faint silhouettes in the distance. Tense atmosphere of oppressive silence, masterful light and dark petrol teal shadow and warm amber reflected light, red accents, expressive ink wash and textured oil realistic brushstrokes. Restrained supernatural horror. No bare skin bodies, children, people in foreground, injuries, gore, no text, branding, signage, UI or lettering. High legibility, empty left upper corner for game title."
+    },
+    {
+      "src": "/art/requiem/interrogation-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 435376,
+      "sha256": "5287591ffeb2bf53c0784ba585d80c0ab3fa4fc5a852f35f4f8b647034466577",
+      "prompt": "Use case: identity-preserve. High-end illustrated adventure game point and click environment background, panoramic 16:9 full bleed. Reference portrait 1 is the precise identity, posture and clothing reference of the only person present, the severe man wearing a leathery goat skull mask with large curled ram horns, black worn suit and black gloves; reference 2 is the gloomy sealed room he stands in with greasy 1-meter square wall tiling. Paint a NEW immersive atmospheric medium wide eye-level shot from a seated person's POV, across a massive scratched round dark wooden table, its broad grainy surface occupies lower 33% edge-to-edge, under a dim single tungsten hanging bulb. On the far side, at exactly horizontal center x=50% is the same black suited masked man, both horns fully visible beginning 12% from the top, menacing eyes in mask pits, standing and leaning forward with both hands on the far rim, head, chest and arm silhouette big and sharply readable. Grim sidelighting catches colorful highlights of copper, ivory and a fine crimson rim. CENTER foreground at x=50%, y=75%, big ornate tarnished bronze French mantel clock on tabletop, dial with both hands at twelve, bright face, doesn't overlap the man's face. To the far right on table a wrinkled white paper sheet with an ink nib and one dark blood smear, far right wall is stained with crimson splashes. To the left a closed leather notebook, a few blank papers. Inky corners, quiet negative space either side of the man. Cracked grey-blue teal tile walls, dusty haze, soft striking shower of motes. Dramatic crimsons, warm gold light pouring across table, teal shadows, oil painted semi-realistic graphic novel, bold and detailed as premium video game splash art, weighty aged materials, heavy ink brushwork. Lighting rich enough to see on small phone screens. NO additional people, no signs, no words, no title, no interface, no door, no window, no extra clocks."
+    },
+    {
+      "src": "/art/requiem/last-smile-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 256334,
+      "sha256": "d22d7afb21ef1aaf3a12f4ea59fc1fda0e6f49aa330c9efe8d8149dff39a170c",
+      "prompt": "Use case: identity-preserving follow-up cutscene. Reference 1 is the exact lead for this shot. Reference 2 is the same setting, lighting and the masked host seen behind him. NEW cinematic wide 16:9 illustration in the same painterly realistic dark 2D mystery game style. Camera looking directly at the very same seated smiling adult man from reference 1, short black hair, dark brown dusty buttoned shirt. Compose his warmly lit joyous smiling face large, extremely important match expression, his hair and ears fully in frame. He is the center of the shot, his eyes at x=49%, y=36%, top of hair at y=17% and chin at y=57%. The camera has moved closer and one seat to the side from reference 2. Behind him in deep shadow on his right (viewer's right) is the dark torso of the black-suited masked host from reference 2, his right hand wearing a black leather glove resting gently on the BACK of the smiling man's head, not on his face, his other hand by his side. The host's head is off camera above top of frame; we see just his dark suit, sleeve and the glove against the young man's dusty hair. No other people. Dark teal square panels on walls on left, warm overhead light on young man's face and rough clothing, low contrast earthy tungsten glow. No table clock in this shot. Frame as one believable widescreen narrative composition, quiet unsettling, dramatic but a moment of stillness and calm before the action. Young man MUST BE SMILING, relaxed at peace, exactly like reference. No injury, no violence, no gore, no blood, no weapon. No text, no interface, no border, no captions, no split, no watermarks. Widescreen landscape aspect."
+    },
+    {
+      "src": "/art/requiem/lighter-v1.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 446290,
+      "sha256": "695cf4a8ced5db75827e8dde8f1944106c16497ac273c62731a84939dd361136",
+      "prompt": "A game prop evidence art sheet in a haunting narrative mystery, very detailed realistic painterly oil brushwork, amber Rembrandt chiaroscuro. Output one landscape 2:1 wide diptych, two EXACTLY equal square closeup photographs side by side, no border and no gutter. The left half and right half show the same beat-up dark mahogany counter in the same golden light, seen from directly overhead, objects diagonally aligned in each composition, leaving a safe margin to crop the sides. LEFT half at x=25%: TWO pale long unused cigarettes mottled in grey-green mold spots, orange tan filters clearly visible, beside them a single cheap translucent bright GREEN disposable plastic lighter with silver wheel top. RIGHT half at x=75%: TWO brand new spotless white long cigarettes with tan filters, beside them a single battered vintage silver METAL petrol lighter, rectangular with rounded corners, hinged lid CLOSED, a weathered scratched zippo-style pocket lighter. Each view has only these three discrete objects, matching arrangement, no flames, nothing crossing the middle, objects fully within each half, pronounced visual contrast of green plastic vs scratched metal, clean vs moldy. The entire image palette is dramatic bronze and amber except green of the left-hand lighter. No people, no hands, not advertising, no lettering, no text or logo, no branding, no watermarks, no other props. Filmic crime scene evidence insert."
+    },
+    {
+      "src": "/art/requiem/midnight-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 360232,
+      "sha256": "0793f7a26211f2b207644267ef4129c5b4af430f81c46098e05879a194317538",
+      "prompt": "Use case: identity-preserve, stylized concept art. Create the definitive 16:9 wide main-menu key art background only for a premium Chinese mystery visual novel, no text. The attached portrait is the character reference to preserve: same sinister man, same handmade decayed ram skull mask with wrinkled tan leather seams, same two elegant massive curled horns, pitch-black gloved hand holding his weathered gold pocket watch on its chain and black suit. Recompose this into an utterly striking painted cinematic panorama. Very large 3/4 bust of the ram masked host looking down toward us, cropped at his chest by the bottom of the picture, head tipped slightly toward screen left. On the RIGHT, mask eyes at 71% x and 36% y, both horns fully visible with some headroom below top edge; gold pocket watch catching bright brass highlights held in front of his jacket at x61%, y74%. His towering silhouette and the full head take up most of the right 57% of the image. A vast aged luminous blood crimson clock dial like a sunset halo rises BEHIND the horns and stays on the right, deeply distressed concentric engraving with thin radial antique brass lines and Roman hours in perspective, completely subordinate to the mask. On LEFT 40% is near-black moody smoky charcoal and extremely faint abandoned wall/no details, negative space for my game menu to be added later. Inky black dissolving fragments and curling red ink clouds at bottom edge. Deep Chinese hand-painted premium game illustration, textured opaque oil paint with bold fine ink hatching, rich black, vermilion, parchment, warm glinting antique gold highlights, dramatic crimson rim lighting, immaculate chiaroscuro. Ethereal, melancholy, psychological suspense, beautifully crafted faces of objects. Contrast: the bone-white mask and clock should leap out of dark like a spotlight. This is one single contiguous frameless full bleed 16:9 wide piece. NOT a mockup. NO game UI, NO title, NO captions, NO lettering, NO watermarks, no extra characters, no gore, no door."
+    },
+    {
+      "src": "/art/requiem/pharmacy-indoor-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 559610,
+      "sha256": "60eea4c032d69ec79c92c3550210f448e3d07842e9461f5adb74bb01915d9218",
+      "prompt": "Use case: realistic premium narrative mystery tabletop game painted environment art. A SINGLE wide cinematic 16:9 landscape scene of the interior of a tiny, long-abandoned Chinese pharmacy during a dusty red sunset. The setting is the same eerie end-of-the-world necropolis with a crimson sky as our previous backgrounds: environmental storytelling, highly detailed 2D digital oil painting using masterful visible brushwork and lavish textures, not a photograph, no characters. View from inside at seated eye level just above the floor: dusty cracked tiles and a faded plaster wall at lower center, an open medicine tin, old fallen amber pill bottles, scattered gauze and an overturned wooden stool below a distressed counter, one faint wisp of cigarette smoke catching the light. Two dark floor-to-ceiling cabinets at either side with broken glass and mostly empty shelves, dusty bottles and the silhouettes of old medicine cartons; a dull glowing green cross set in a dirty high transom pane at upper left or center. A worn narrow glass door on the right opens onto sunset rubble, with a long shaft of reddish light slicing diagonally across the tiles at lower center. Make the ominous room comfortably readable, rich midtone detail, patches of light, warm amber highlights against tarnished patina green-black shadows, deep perspective, melancholic dramatic composition for an emotional farewell. No visible people, no human figures, no bodies, no gore, no blood, no lettering, no legible labels, no user interface, no frame, no text, no watermark. No modern technology. Focus on a small, oppressive, deserted interior. Landscape full bleed wide 16:9."
+    },
+    {
+      "src": "/art/requiem/pharmacy-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 624296,
+      "sha256": "5e425c7726308b4d953ed576c4c75bfb54b70ffbfe3d678f851b75061f3a14b3",
+      "prompt": "Use case: stylized-concept. Premium Chinese noir mystery detective game, wide 16:9 environment illustration only. A view from the sidewalk outside a small abandoned police office in a Taiwanese/Chinese mainland style ruined city, toward the opposite sidewalk where a tiny storefront drugstore still has a large single vivid glowing jade green PLUS shaped cross over the cracked glass entrance. Narrow road. A clear and readable trail of small FRESH red droplets on the pale stone pavement begins in the foreground in the bottom left, meanders along to the center, and finishes at that half open glass door at x 62%, y 42%. Patches of bright reflected orange-red sunlight, mist and dust, abandoned dirty mid-rise apartment blocks and dark alleys. The interior of the drugstore is visible through glass: shelves of old medicine boxes blurred. Left side extreme foreground an abandoned security outpost railing and railing shadow. Beautiful detailed oil and ink painterly game background, psychological dread, earthy rust, deep black shadows, desaturated cyan green, soft smouldering red sky. Readable clues. No people, no gore, no skulls, no monsters. No signage except that green plus shape, NO words, NO text or numbers, no UI or watermark. Do not add floating icons. A real place. Single uninterrupted landscape."
+    },
+    {
+      "src": "/art/requiem/pit-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 466370,
+      "sha256": "0089603466a31f390aa19a9c790543780ab60d4836fbb7e7ac9bd21022c2d096",
+      "prompt": "Use case: cinematic adventure game environment. Create a single full-bleed 16:9 wide landscape HD keyframe, a dark realistic oil-painted Chinese mystery thriller, detailed expressive brush texture with sepia umber, soot black, tarnished brass, faded celadon shadows, and very little desaturated red. Looking steeply DOWN from the ceiling of a very deep narrow square dilapidated shaft about ten metres tall, from the hanging observer's point of view. Disorienting vertigo. Long stained old plaster walls recede down toward the floor far below. Rubble and broken ceramic floor slabs scattered on the bottom. On the far facing wall at ground level in the LOWER central third, a small heavy weathered brown timber door stands slightly ajar; a sliver of warm light streams through the crack. In the dim amber pool of light, just to the RIGHT of the door a single large iron industrial wall-mounted pull lever with handgrip in the upright position, clearly recognisable. One hanging low amber tungsten caged bulb. The smashed falling floor is gone, only chipped tile edges projecting from extreme sides at the very top, framing the walls, fine dust catching the light. Strong symmetrical perspective, lavish grounded in-world environmental storytelling. No figures, no people, no blood, no lettering, no UI, no readable symbols, no text, no watermark, no inset, no vignette overlay."
+    },
+    {
+      "src": "/art/requiem/ram-card-v1.webp",
+      "width": 512,
+      "height": 768,
+      "bytes": 213210,
+      "sha256": "e972e462274c500eb1f4a70709ed54be5dd796f79b0674c131fe963333fac486",
+      "prompt": "Use case: stylized-concept. Render a single premium occult playing card BACK ONLY, vertically oriented 2:3 print design for an immersive Chinese supernatural deduction tabletop game. Print artwork perfectly flat, fills canvas edge to edge. Antique blackened burgundy paper with the most exquisite detailed worn gold foil engraving of two sweeping weathered curved ram horns surrounding a tiny celestial astrolabe in the exact center, concentric circles, twisting wisps of black ink, antique clock tick marks, red silk sun and four compass points, subtle geometric Chinese corner filigree motifs. A perfectly balanced intricate and symmetrical slender gilded Art Deco double line rectangular border inset 5% on all four sides. Dramatic near-black and copper red center, contrast bright gold hand-engraved etched lines and gold leaf patina. Authentic aged hand crafted object. No tilt, no outside background, no hands, no desk, no legible writing, no numbers, no card rank, NO lettering at all. Cleanly composed as one centered printed texture."
+    },
+    {
+      "src": "/art/requiem/rubble-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 497248,
+      "sha256": "804030235b3c05e2ce30ee7b622093af0103f801debb0cd1898d1acdffdb6c93",
+      "prompt": "Use case: exact AFTER state of a premium game scene. Source #1 is the BEFORE room. Edit this picture by generating an identical camera angle, lights, composition and color palette. DO NOT MOVE OR ALTER ANYTHING ON THE RIGHT, BACK, FLOOR OR TOP. No daylight. KEEP THE BULB ON. The iron door, wall light switch at right and the pendant light bulb remain in exactly the same positions as #1, door still closed. Only change: the two racks on the left are now completely tipped OVER toward camera and the cardboard boxes have been dumped upside down on the ground, boxes are broken and crushed open. A lot of old red and silver **sealed** tins of beans have spilled out and rolled on the floor toward us like in image 2. ALL TINS are factory sealed with solid silver lids, NO opened can, contents invisible! Use image #2 only as a general reference for the debris on the floor and tipped over shelves, do NOT put any windows or daylight in this room. Return ONE WIDE 16:9 scene, breathtaking cinematic dark ink illustration with aged texture. No humans, no logos, no text, no UI, no split panels."
+    },
+    {
+      "src": "/art/requiem/shelves-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 503354,
+      "sha256": "60822a53127e770f83e9c08a3aa45f06709e627ac3bc389431a04003e3d20f48",
+      "prompt": "Use case: exact before state of environment for an interactive spot-the-difference tabletop game. Starting with the attached illustration of the small industrial storehouse, return ONE SINGLE WIDE 16:9 full-bleed background painting. It should be the same room, identical camera angle, EXACT same positions of the single closed steel door at 70% from left, the back wall and floor, toggle switch on column at 92% right and ceiling pendant light. Show it just BEFORE every shelf in the left foreground fell over. Rebuild TWO TALL VERTICAL METAL SHELVES along that wall, standing upright at left, heavy rusty steel angled away from viewer toward the rear, piled to the top with many CLOSED cardboard boxes. The boxes must sit tidily on the shelves, NOT on floor, none are open, no labels. Completely empty clean floor, zero cans visible anywhere, no loose tins, no clutter. The former windows are bricked up, absolutely no sunlight or other light leaks. For the main focal point have the single old incandescent bulb in the center of ceiling be lit, illuminating the room in a beautiful pale warm white downward light. Realistic dark graphic novel game environment, moody teal shadows, rust and warm ochre highlights with strong contrast, high artistic craft and wonderful textured details from the reference, legible on phone screens. NO people, NO logos, NO text, NO interface, no side-by-side or inset."
+    },
+    {
+      "src": "/art/requiem/stitch-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 567814,
+      "sha256": "6773839c164076ce459c653965b9a82aacb8569f8029cf7a8c381615bd0fc5bf",
+      "prompt": "Use case: a highly tactile, wordless interactive scene in a single player Chinese literary mystery game adapted from the user's supplied source and game images. Make ONE NEW WIDESCREEN 16:9 digital painting, looking almost straight DOWN at a single, shared battered wooden desk in the supplied first apartment. Dramatic late morning light rakes from the upper left across dust and drifting plaster particles. Painterly semi-realistic, quiet, evocative, intimate, richly textured, restrained sepia with cold late winter sea blue and muted reds. The desk fills the entire frame edge to edge; no other room, window, UI, panels, lettering, text, captions or logos.\n\nExactly THREE objects arranged deliberately in their own spaces, equal importance, each silhouette entirely visible, no overlap, natural physical scale:\nLEFT THIRD centered at x20%, y47%: one loose, slightly tilted old color print, worn ivory photo border, vertical portrait photograph taking most of the height. In this photograph ONLY, render the same Chinese adult man as in reference two, in a dark charcoal shirt, same face and black hair, waist up, standing at a grey-blue seashore staring blankly into camera, isolated against sea horizon. No other person. This is a real hand-held old print lying on the wooden desk with shadow, not a screen or a framed portrait.\nMIDDLE THIRD x48%, y53%: one charcoal, scuffed modest 2000s candybar mobile telephone with physical number buttons, a tiny blue-green backlit empty LCD, no lettering anywhere. It lies alone on bare desk. Easy to recognize.\nRIGHT THIRD x79%, y47%: an old cream-white folded very worn button-down shirt like the one in the first artwork, collar turned back. On its chest front, facing the viewer, one square sewn-on tan fabric patch with a charming simple embroidered cartoon lamb: white wool, black eyes, brown outline. Clearly recognizable as a cute little sheep. Render the edge of this patch and the individual red-brown running stitches in exquisite detail; the mended hole is underneath. The shirt can touch the frame but the patch must be squarely in the middle of the right third.\nSparse small debris from the cracking ceiling. No hands or figures outside the printed photo. No words. One continuous wood tabletop across whole wide image."
+    },
+    {
+      "src": "/art/requiem/stranger-v1.webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 407380,
+      "sha256": "c792b8776619b5b28d19ee392b7a4b9cdb6ba20f1ae42074411fcedbfa77a788",
+      "prompt": "Use case: single premium 2:3 portrait illustration for a Chinese narrative detective tabletop game based on a manuscript the player provided. Vertical 2:3, one sole unknown East Asian adult man in his mid-twenties, gentle face, very short dark hair slightly messy, no facial hair, wearing a nondescript faded dusty dark brown crew-neck shirt with button placket and shirt sleeves. This man is DIFFERENT from all other cast. A strange expression of serene absolute bliss on a very dusty face, slightly closed smiling eyes, visibly broad joyful smile, ivory teeth, but entirely human, pleasant, plausible, not a clown, not insane. Unease comes from his inappropriate happiness here, a fatalistic calm. His eyes are looking up toward his left at somebody out of frame. Seated at a dark wood round table, head, shoulders to elbows visible, top of head with 10% padding, face large and well-lit for a miniature. Single overhead tungsten bulb out of frame rakes light across face with honey warmth and ochre edge light. Backdrop just an out-of-focus grimy almost black wall, shadow and dust. Dramatic chiaroscuro, beautifully rendered eyes, tactile textured brushwork, fine-grained painterly dark mystery visual novel art, NO anime, not a photograph, semi-realistic adult faces in a moody 2D gothic survival game, charcoal bronze umber restrained deep earth palette, no halo. Frontal, centered, no other people or shadows of people, NO masks, no violence, no blood, no words, no letters, no numbers or watermark, no border, no UI, full bleed."
+    },
+    {
+      "src": "/art/requiem/sword-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 578124,
+      "sha256": "b1de098d6634258bbd21278a97c7af90e1454f7bd43363eda09bf26af7601b52",
+      "prompt": "Use case: premium stylized mystery visual novel game environment, wide 16:9. Set in a derelict small Chinese convenience store in the city at dawn, foreboding, polished hand-painted oil illustration with graphic novel ink hatching, ruined wood shelving, crushed boxes and cans on old grey tiles. Eerie dusty gold shafts of light from window upper left, deep teal black atmosphere, a streak of vermilion disappearing off the lower right. Big, amazingly heavy, ornate fantasy black ancient Chinese double-edged straight sword standing upright planted through a torn dark coat in the floor just right of center x57%, in dramatic low-angle sharp view. The entire sword, a thick pitch-black blade like obsidian with bright glint along edge, tiny gold engraving marks at back of pommel NOT readable, menacing large handle and huge realistic black metal crossguard at y31%. TOP 20% of canvas make a clearly visible unbroken ceiling with no damage or opening. Left side a broken shop counter and bending wood. This tells a story without people. No characters, NO visible victim, no wounds, no gore, no typography, no readable letters, no HUD. Excellent small screen clarity."
+    },
+    {
+      "src": "/art/requiem/warehouse-v1.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 462744,
+      "sha256": "6259d69bc2120f1a0c2bcc14cae9b869e09b71967c543d37e4e14707f63b7fd9",
+      "prompt": "Use case: narrative game environment. Create one wide landscape full-bleed 16:9 cinematic splash painting from a premium Chinese survival mystery adventure. A devastated gloomy 1980s warehouse storage room after a five-minute frantic search in a ruined inland Chinese city, low eye-level. Buckled shelving on its side on the left with heaps of open brown cardboard boxes spilling many identical small cylindrical dented old food tins, a few opened showing dull beans; a single amber beam catches their metal rims. A tall plain closed rusty door at the back at 65% image width, a thin line of cold light under it and a prominent old chunky ivory EXPOSED bakelite light switch at the right on a concrete pillar. A switched-off pendant bulb center. Worn scratched concrete floor littered with tins. Tense quiet; dark petrol teal shadows, muted tobacco and gold with a hint of red, textured oil and ink hand-painted animation background with detailed realistic architecture, not photographic. Beautiful legible midtones and strong silhouettes. No people or creature. No text, lettering, icons, coins, lights, watermark, film frames, UI or borders."
+    },
+    {
+      "src": "/art/requiem/wood-v1.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 553524,
+      "sha256": "4c8cc92ec4d012469181239b78b6dd2b0fb39bf12872e1b5f23f46dc905371ce",
+      "prompt": "Use case: the central playable round table of an illustrated Chinese mystery digital tabletop RPG. Make a SQUARE 1:1 richly textured, semi-realistic hand painted physical game board background. Camera is precisely vertical looking straight DOWN, NO perspective, radial symmetry. One enormous, perfectly circular antique walnut round tabletop occupies the entire image, centered at 50%,50%, edges 1 percent from each edge, corners outside the table are near black. Its edge has a very narrow worn bronze and black double rim, an engraved thin brass circle at 88 percent of diameter. Realistic old boards, beautiful wood grain, parquet seams, water rings, age splits, rubbed patina. In the EXACT center of the wood is one elaborate small round antique black and brass clock dial with delicate Roman numerals, both clock hands overlaid pointing straight UP to XII exactly. Only 27 percent of the image width. Dial embedded flush into the wood like a compass. Golden glowing light on the upper middle-left, shadow over the perimeter, especially at bottom; tactile and restrained tones, black, russet and worn copper. One tiny dark crimson dried blood stain, no gore. Mysterious high-end noir fine art like the attached game's room. No perspective distortion. No other objects. NO people, no cards, no seats, no tokens, no glyphs or interface, no words, ONLY numerals on the clock. The outer circle must be whole and perfectly round."
+    }
+  ]
+}

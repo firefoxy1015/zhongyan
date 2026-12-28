@@ -12,7 +12,7 @@ export const ANIMATION_SPECS: Record<ChapterTwoAnimationId, {
   "table-turn-right": { durationMs: 2600, skippableAfterMs: 500, sfxIds: ["chain-wind"], caption: "九人合力向右，桌内链条连续上弦。" },
   "table-split": { durationMs: 3400, skippableAfterMs: 650, sfxIds: ["clock-beam", "wood-split"], caption: "座钟射出八道细光，把桌面切成九小一大。" },
   "shield-lock": { durationMs: 2400, skippableAfterMs: 450, sfxIds: ["shield-lock"], caption: "九块小板尖端向内，磁吸般闭合成锥体。" },
-  "harpoon-volley": { durationMs: 3600, skippableAfterMs: 750, sfxIds: ["harpoon-volley", "injury-hit"], caption: "五个方向同时发射；斜面弹开大部分鱼叉，固定伤情仍然发生。" },
+  "harpoon-volley": { durationMs: 3600, skippableAfterMs: 750, sfxIds: ["harpoon-volley", "injury-hit"], caption: "五个方向同时发射；斜面弹开大部分鱼叉，甜甜的右掌和韩一墨的肩头被刺穿。" },
   "rope-retract": { durationMs: 2400, skippableAfterMs: 450, sfxIds: ["chain-wind"], caption: "所有绳索同时绷紧，墙洞开始回收鱼叉。" },
   "rope-cut-release": { durationMs: 3000, skippableAfterMs: 550, sfxIds: ["rope-snap", "chain-wind"], caption: "两股回收力互相牵制，绳索断裂，留下一枚鱼叉。" },
   "ceiling-holes-open": { durationMs: 2600, skippableAfterMs: 450, sfxIds: ["wall-morph"], caption: "墙洞消失，九个长方形孔在天花板中央张开。" },

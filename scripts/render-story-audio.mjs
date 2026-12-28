@@ -74,6 +74,9 @@ const bgmDefinitions = {
   "echo-grief": { duration: 24, roots: [48.99, 73.42, 98, 146.83], pulse: .92, seed: 606 },
   "probability-dread": { duration: 22, roots: [65.41, 98, 130.81, 196], pulse: .74, seed: 707 },
   "sacrifice-tension": { duration: 26, roots: [43.65, 65.41, 87.31, 130.81], pulse: 1.28, seed: 808 },
+  "double-agent-clock": { duration: 24, roots: [46.25, 69.3, 92.5, 138.59], pulse: .68, seed: 909 },
+  "infected-road": { duration: 26, roots: [41.2, 61.74, 82.41, 123.47], pulse: 1.46, seed: 1010 },
+  "second-cycle": { duration: 28, roots: [51.91, 77.78, 103.83, 155.56], pulse: 1.02, seed: 1111 },
 };
 
 const sfxDefinitions = {

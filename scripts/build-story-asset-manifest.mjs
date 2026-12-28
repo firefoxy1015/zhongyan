@@ -6,10 +6,7 @@ import { STORY_IMAGE_ASSETS } from "../app/lib/story-chapters/assets.ts";
 const root = new URL("../", import.meta.url);
 const referenceFile = "content/official-visual-reference.json";
 const audioManifest = "content/story-chapters-audio-manifest.json";
-const voiceManifestCandidates = [
-  "content/story-chapters-voice-manifest.json",
-  "content/chapter-03-05-voice-manifest.json",
-];
+const voiceManifest = "content/story-chapters-voice-manifest.json";
 
 function sha256(data) {
   return createHash("sha256").update(data).digest("hex");
@@ -22,20 +19,8 @@ function pngSize(data, src) {
   return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
 
-async function firstExisting(paths) {
-  for (const path of paths) {
-    try {
-      await access(new URL(path, root));
-      return path;
-    } catch {
-      // Try the next explicitly supported manifest location.
-    }
-  }
-  throw new Error(`No voice manifest found. Tried: ${paths.join(", ")}`);
-}
-
 await access(new URL(audioManifest, root));
-const voiceManifest = await firstExisting(voiceManifestCandidates);
+await access(new URL(voiceManifest, root));
 const references = JSON.parse(await readFile(new URL(referenceFile, root), "utf8"));
 const referenceIds = new Set(references.sources.map((source) => source.id));
 const provenanceIds = new Set(references.assetProvenance.map((entry) => entry.id));

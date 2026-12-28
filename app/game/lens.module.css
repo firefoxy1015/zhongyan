@@ -1,0 +1,24 @@
+.lens.lens > :global(.zy-modal-content) { flex:1; padding:0; display:flex; flex-direction:column; overflow:hidden }
+.lens.lens > header { padding-block:10px }
+.lens.lens > header h2 { font-size:clamp(19px,2.3vw,26px); letter-spacing:.06em }
+div.viewport {
+  display:grid; grid-template:1fr/1fr; align-items:center; justify-items:center; overflow:hidden;
+  background:#0b0807; position:relative; min-height:0; flex:1; touch-action:none; user-select:none; cursor:grab;
+}
+div.viewport:active { cursor:grabbing }
+.viewport > div { flex:none; background-size:100% 100%; position:absolute; pointer-events:none; transform-origin:center; will-change:transform }
+.reader { display:flex; align-items:center; justify-content:center; gap:clamp(6px,1.4vw,20px);
+  font:15px var(--sans); color:var(--gold); padding:8px 15px calc(8px + var(--bottom)); border-top:1px solid var(--edge) }
+.reader button { min-width:44px; min-height:44px; font-size:22px; border:1px solid var(--edge) }
+.reader button:last-child { display:flex; align-items:center; justify-content:center; font-size:14px; gap:5px; padding:0 10px }
+.reader output { min-width:54px; text-align:center }
+.reader small { margin-right:auto; color:var(--pale); font-size:14px }
+@media (max-width:750px) {
+  .reader { flex-wrap:wrap; padding-inline:4px }
+  .reader small { margin:0; text-align:center; width:100%; font-size:12px }
+}
+@media (max-height:500px) {
+  .lens.lens > header { padding-block:calc(2px + var(--top)) 2px }
+  .reader { padding-block:4px calc(4px + var(--bottom)) }
+  .reader small,.lens.lens > header small { display:none }
+}

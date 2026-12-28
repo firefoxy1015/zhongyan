@@ -1,11 +1,13 @@
 # 《十日终焉》单机剧情桌游技术交接文档
 
-- 最后核对日期：2026-08-10
+> **2026-12-28 单机全章重制交接**：请先读 [现行实现与存档不变量](solo-rebuild.md) 和 [浏览器验收步骤](e2e-smoke.md)。下文是旧版底稿，用于追溯剧情、音色、原始资产和规则；章节页面、交互、布局、测试数量及发布状态不能照搬。新实现未改变原著第 105 章的交接边界。本地重制与线上版本分开验证。
+
+- 旧版核对日期：2026-08-11
 - 项目目录：克隆仓库后的项目根目录
 - 代码仓库：`https://github.com/firefoxy1015/zhongyan`
 - 生产环境：`https://zhongyan.onrender.com`
 - 当前主分支：`main`
-- 本交接对应的游戏代码基线：第 1 至 8 章单机流程（以最新 `main` commit 为准）
+- 本交接对应的游戏代码基线：第 1 至 11 章单机流程（以交接所在 commit / 工作树为准；生产 `main` 是否已经包含同一版本必须另行验证）
 
 > 这是一份给下一位技术人员直接接手的实施说明，不是宣传稿。凡是本文与实际运行结果冲突，按“线上运行行为 > 当前代码 > 清单与测试 > 本文 > 旧计划”的顺序回查。
 
@@ -33,7 +35,7 @@
 - **静态语音**：固定对白只生成一次，保存为本地文件；运行时禁止临时 TTS、禁止每次点击重新生成、禁止失败后换音色。
 - **错误必须说明白**：游戏可以死亡，但错误提交必须指出具体错项与原因，不能只扣时间或直接判死。
 - **不泄露答案**：观察层只显示原始事实；答案只能由玩家在推演层闭合。
-- **移动端是正式平台**：必须单独验收 390px 宽度的遮挡、裁切、滚动、按钮可达和音频播放。
+- **移动端是正式平台**：必须按 9 视口矩阵验收 320-1920px 的遮挡、裁切、滚动、按钮可达和音频播放，不能只看 390px 单一截图。
 - **调试入口只能在首页**：测试入口不得覆盖房间、角色按钮、抽屉、投票或章节二界面。
 
 ---
@@ -116,24 +118,26 @@ npm.cmd run canon:manifest
 - 第二章“四面杀机”从原著第 11 章衔接至第 21 章前半。
 - 第二章 6 个主要推理/操作模块、检查点死亡和完整成功路线。
 - 第二章 16 个视觉资产、14 段动画、3 条 BGM、14 个 SFX、23 个固定对白文件。
-- 第三至第八章共 41 个可操作场景和完整正史成功路线；新增“极道”“百分百”“舍己”。
-- 第 3 至 8 章共享数据驱动 reducer、具体错项、压力死亡、正史死亡检查点、分账户“道”账本、旧存档迁移和逐章门禁。
-- 第 3 至 8 章共 34 段专属事件动画、6 条 BGM、27 个 SFX、77 个一次生成后永久复用的固定对白文件。
-- 首页测试人员调试入口可直接进入第一至第八章，并写入不含答案的合法测试档。
-- 自动测试覆盖仓库原文哈希与逐字引用、正史、引擎、存档、素材哈希、唯一音色锁、SSR 和联机房纯逻辑；另有真实 Chromium E2E。
+- 第三至第十一章共 71 个可操作场景（原 41 + 新增 30）和完整正史成功路线；第九至第十一章新增“上等零件”“不瞑目”“未曾改变”。
+- 第 3 至 11 章共享数据驱动 reducer、具体错项、全章压力、局部 `puzzleAttempts`、固定剧情死亡、可重试错误死亡、六账户“道”账本、旧存档迁移和逐章门禁。
+- 第 3 至 11 章共 64 段专属事件动画（原 34 + 新增 30）、9 条 BGM、27 个 SFX 和 114 个固定对白文件；第 9 至 11 章新增的 37 条对白已经一次生成并永久复用。
+- 第 9 章锁定原著第 72-82 章 / L9969-11438，第 10 章锁定第 83-90 章 / L11439-12582，第 11 章锁定第 91-105 章 / L12583-14736。
+- 首页测试人员调试入口可直接进入第一至第十一章，并写入不含答案的合法测试档。
+- 真实 Chromium E2E 使用 9 个视口：320×568、360×800、390×844、430×932、768×1024、1024×768、1366×768、1920×1080、844×390；超过四人的舞台使用横向人物 rail，不再把第五人以后叠到同一个槽位。
+- 自动测试覆盖仓库原文哈希与逐字引用、正史、引擎、存档、素材哈希、语音输入/文件哈希锁与已知冲突审计、SSR 和联机房纯逻辑；另有真实 Chromium E2E。
 - Render 生产站点已建立并从 GitHub `main` 部署。
 
 ### 3.2 尚未完成
 
-- 第九章及后续正史章节。
+- 第十二章及后续正史章节；第十二章当前制作中，正史起点固定为原著第 106 章 / L14737，不能建立复用第十一章完成状态的假页面。
 - 全剧情数据引擎。目前第一章主要由 React 局部状态驱动，第二章已有独立 reducer；两章架构尚未完全统一。
 - 完整角色圣经文件。目前角色锁分散在 `liar-game.ts`、`testimony-speech.ts`、`chapter-two/canon.ts`、语音清单和资产清单中。
-- 第一、二章与第 3 至 8 章仍使用两套状态模型；不要为了统一架构先破坏已验收章节。
-- 完整游玩流程 E2E 仍需逐章扩充；当前 `npm.cmd run e2e` 已固化调试入口、2→3 至 7→8 全部跨章链、`fresh=1`、刷新存档、390px 溢出与立绘边界回归。
+- 第一、二章与第 3 至 11 章仍使用不同状态模型；不要为了统一架构先破坏已验收章节。
+- 完整游玩流程 E2E 仍需随新章扩充；当前矩阵固化首页调试入口、fresh 进入、刷新存档、9 视口溢出、立绘边界和多人横向 rail 回归。
 
 ### 3.3 已知文档状态
 
-`docs/chapter-02-plan.md`、`docs/chapter-03-05-plan.md` 和 `docs/chapter-06-08-plan.md` 是已实现章节的详细契约。判断现状仍以当前代码、测试和线上版本为准。
+`docs/chapter-02-plan.md`、`docs/chapter-03-05-plan.md`、`docs/chapter-06-08-plan.md` 和 `docs/chapter-09-11-plan.md` 是已实现章节的详细契约。判断现状仍以当前代码、测试和线上版本为准。
 
 ---
 
@@ -191,6 +195,9 @@ app/
     SceneDialogue.tsx              场景对白播放器
     CinematicOverlay.tsx           14 段动画覆盖层
     chapter-two.module.css         第二章全部场景样式
+  chapter/3..11/page.tsx           第三至第十一章薄路由，只传 chapterId
+  chapter/StoryChapterGame.tsx     第三至第十一章共享客户端编排与 UI
+  chapter/story-chapter.module.css 320-1920px 布局、多人 rail 与事件动画
   lib/
     liar-game.ts                   第一章人物、证词、证据、结算
     deduction-game.ts              第一章观察、追问、四页草稿
@@ -209,16 +216,28 @@ app/
       audio.ts                     BGM、语音、SFX 音频导演
       voice-lines.ts               23 条对白与原文行号
       voice-assets.ts              23 个固定文件与哈希
+    story-chapters/
+      types.ts                     第三至第十一章场景、谜题、六账户和 schema 3 状态
+      canon.ts                     公共人物、第三至第五章正史与章节总注册表
+      canon-06-08.ts               第六至第八章正史数据
+      canon-09-11.ts               第九至第十一章 30 幕正史数据
+      engine.ts                    纯 reducer、局部尝试、动画、死亡与检查点
+      save.ts                      v3 envelope、内部 schema 1/2→3 迁移与门禁
+      assets.ts                    视觉资产注册与 provenance
+      animation.ts                 64 段事件动画注册
+      audio.ts                     9 BGM、27 SFX 与静态对白播放器
+      voice-assets.ts              现有 77 条本地固定语音锁
 content/                           正史、视觉、声音和资产审计清单
 public/art/                        第一章固定图
 public/art/chapter-02/             第二章固定图和解谜 SVG
-public/art/chapter-03..08/         第三至第八章固定场景和角色图
+public/art/chapter-03..11/         第三至第十一章固定场景和角色图
 public/audio/                      固定语音、BGM、SFX
 scripts/                           正史清单与离线音频生成脚本
 tests/                             Node 回归测试与真实浏览器 E2E
 docs/chapter-02-plan.md            第二章实现契约
 docs/chapter-03-05-plan.md         第三至第五章实现契约
 docs/chapter-06-08-plan.md         第六至第八章实现契约
+docs/chapter-09-11-plan.md         第九至第十一章实现契约
 docs/e2e-smoke.md                  真实浏览器验收说明
 ```
 
@@ -239,7 +258,7 @@ flowchart LR
   Tests --> Assets
 ```
 
-第九章继续沿用第 3 至 8 章方向：**正史数据 -> 纯 reducer -> UI 投影**，不要把规则堆进页面组件。
+第 9 至 11 章已经沿用第 3 至 8 章方向：**正史数据 -> 纯 reducer -> UI 投影**。第 12 章继续使用同一依赖方向，不要把规则堆进页面组件。
 
 ---
 
@@ -569,7 +588,7 @@ insertion = vertical-then-horizontal
 
 ---
 
-## 8. 第三至第八章：通用单机剧情引擎
+## 8. 第三至第十一章：通用单机剧情引擎
 
 ### 8.1 正史范围与场景数
 
@@ -581,45 +600,53 @@ insertion = vertical-then-horizontal
 | 第六章“极道” | 49-57 | 6745-8060 | 9 | 乔家劲、甜甜固定死亡；九十六颗全部焚毁 |
 | 第七章“百分百” | 58-64 | 8061-9016 | 7 | `74/99` 概率策略与真假话赌命闭合；老吕个人十颗 |
 | 第八章“舍己” | 65-71 | 9017-9968 | 7 | 李尚武舍手救人后死亡；章晨泽交付四颗，新四人队成立 |
+| 第九章“上等零件” | 72-82 | 9969-11438 | 8 | 地狗游戏结束；老吕死亡；江若雪说明她所知的回响边界后离开 |
+| 第十章“不瞑目” | 83-90 | 11439-12582 | 8 | 齐夏确认城市没有可见边缘，因肩伤、失血和感染固定死亡 |
+| 第十一章“未曾改变” | 91-105 | 12583-14736 | 14 | 第二轮九人加入天堂口，四颗“道”由李尚武暂持 |
 
-实现契约：`docs/chapter-03-05-plan.md` 与 `docs/chapter-06-08-plan.md`。正史数据位于 `app/lib/story-chapters/canon.ts`、`canon-06-08.ts`；全部来源坐标由 `tests/story-chapters-source.test.mjs` 对仓库原文自动核验。
+第 3 至 11 章合计 71 个场景（原 41 + 第 9 至 11 章新增 30）。连续边界必须保持：L9968→L9969、L11438→L11439、L12582→L12583；第 11 章止于 L14736，第 12 章从原著第 106 章 / L14737 开始。
+
+实现契约：`docs/chapter-03-05-plan.md`、`docs/chapter-06-08-plan.md` 与 `docs/chapter-09-11-plan.md`。正史数据位于 `app/lib/story-chapters/canon.ts`、`canon-06-08.ts`、`canon-09-11.ts`；全部来源坐标由 `tests/story-chapters-source.test.mjs` 对仓库原文自动核验。
 
 ### 8.2 通用章节架构
 
 ```text
-app/chapter/StoryChapterGame.tsx       第3至8章共享UI和音频编排
-app/chapter/story-chapter.module.css   桌面/390px布局和事件动画
+app/chapter/StoryChapterGame.tsx       第3至11章共享UI和音频编排
+app/chapter/story-chapter.module.css   320-1920px布局、多人横向rail和事件动画
 app/lib/story-chapters/types.ts        通用场景、谜题、观察、失败和状态类型
 app/lib/story-chapters/canon.ts        第3至5章正史与总注册表
 app/lib/story-chapters/canon-06-08.ts  第6至8章正史、对白、观察、答案和行号
-app/lib/story-chapters/engine.ts       纯reducer、错项、动画、死亡、检查点
-app/lib/story-chapters/save.ts         v3 envelope、schema1→2迁移、全前置门禁、调试解锁
+app/lib/story-chapters/canon-09-11.ts  第9至11章30幕正史、对白、观察、答案和行号
+app/lib/story-chapters/engine.ts       纯reducer、错项、局部尝试、动画、死亡、检查点
+app/lib/story-chapters/save.ts         v3 envelope、内部schema1/2→3迁移、全前置门禁、调试解锁
 app/lib/story-chapters/audio.ts        BGM/SFX/静态对白播放器
-app/lib/story-chapters/voice-assets.ts 77条本地固定语音及完整配置哈希
-content/story-chapters-asset-manifest.json 第3至8章视觉与关联声音清单
+app/lib/story-chapters/voice-assets.ts 现有77条本地固定语音及完整配置哈希
+content/story-chapters-asset-manifest.json 第3至11章视觉与关联声音清单
 content/story-chapters-voice-manifest.json 一次生成后永久复用的语音锁
 ```
 
-页面只传 `chapterId`，不复制规则：`/chapter/3` 至 `/chapter/8` 都渲染 `StoryChapterGame`。章节集合只从 `STORY_CHAPTER_IDS` 读取，禁止再次散落硬编码 3-5。
+页面只传 `chapterId`，不复制规则：`/chapter/3` 至 `/chapter/11` 都渲染 `StoryChapterGame`。章节集合只从 `STORY_CHAPTER_IDS` 读取，禁止再次散落硬编码章节数组。第 11 章不声明 `nextChapterId`；完成页只显示“第 12 章制作中”，不能把 `/chapter/12` 接到第 11 章完成状态。
 
 ### 8.3 玩家规则
 
-- 先点现场观察；未观察就提交会逐项提示“先检查什么”，同时增加压力。
+- 先点现场观察；未观察或未选完整时只逐项提示“先检查什么”，不消耗局部尝试次数。
 - 每个单选字段有独立错误文本，不能只显示“答案错误”。
 - 正确推演触发对应事件动画和 SFX；`skippableAfterMs` 到达前跳过按钮必须禁用，动画结束后才允许推进。
 - 非谜题正史事件也必须先播放动画，再自动进入下一幕。
-- 明确的致死选择保留死亡：第三章独自跟店员进里屋、第四章赌命后找错位置、第五章黑熊前装死等。
-- 死亡页必须显示失败 ID、具体原因和返回检查点；重试重建该检查点之前的正史账面。
+- 明确的玩家错误致死选择保留可重试死亡：第三章独自跟店员进里屋、第四章赌命后找错位置、第五章黑熊前装死等。死亡页必须显示失败 ID、具体原因和返回检查点；重试重建该检查点之前的正史账面。
+- 固定剧情死亡不是玩家失败：第十章齐夏死亡、第十一章公寓坍塌等通过 `canonicalEvent + animation + ADVANCE` 继续正史，不进入可重试死亡页。
+- 带次数限制的谜题使用 `puzzleAttempts`：只有“字段已填完整但答案错误”才累计；达到 `attemptLimit` 才按 `exhaustedFailure` 死亡，检查点恢复会清除当前谜题的局部次数。
 - 普通错误仍会累计压力；达到章节 `pressureLimit` 时死亡，但死亡原因必须包含最后一次具体错项。
-- “道”禁止再用单一总数覆盖。`qixiaParty`、`liZhang`、`oldLu`、`burned` 四个账户分别记账；场景 delta 计算结果必须与结算 ledger 完全相等，否则引擎直接报数据错误。
+- “道”禁止再用单一总数覆盖。六个账户分别是 `qixiaParty`、`liZhang`、`oldLu`、`burned`、`rewardBag`、`interviewGroup`；场景 delta 计算结果必须与结算 ledger 完全相等，否则引擎直接报数据错误。第十一章轮回重置不能把上轮账目带入新九人组。
+- 同幕人物超过四人时必须切换为可横向滚动的 portrait rail；每人保持独立槽位、完整 `contain` 立绘和可见标签，禁止把第五人以后全部堆在第四槽。
 
 ### 8.4 资产、语音和动画锁
 
-- 图片注册：`app/lib/story-chapters/assets.ts` 的 28 项运行时资产全部记录版本、尺寸、安全区、来源 ID 与 SHA-256；目录覆盖 `chapter-03` 至 `chapter-08`。
-- 静态对白：77 条，路径 `public/audio/story-chapters/voice/`，运行时不调用 TTS；完整 model、voiceId、voiceVersion、delivery、参数和文本共同进入 input hash。
-- 十九名角色的 `model + voiceId` 两两唯一；九名回归角色与第一章音色严格相同。乔家劲继续使用 MiniMax 港普克隆；齐夏固定成年男声；甜甜固定甜美女声。
-- 六章独立 BGM：`urban-dread`、`warehouse-deception`、`bear-pressure`、`echo-grief`、`probability-dread`、`sacrifice-tension`。
-- 34 段动画全部有独立 ID、专属 CSS 选择器、受保护的开头、字幕和本地 SFX；测试禁止退回统一红线占位。
+- 图片注册：`app/lib/story-chapters/assets.ts` 的运行时资产全部记录版本、尺寸、安全区、来源 ID 与 SHA-256；目录覆盖 `chapter-03` 至 `chapter-11`。
+- 现有静态对白：114 条，路径 `public/audio/story-chapters/voice/`，运行时不调用 TTS；完整 model、voiceId、voiceVersion、delivery、参数和文本共同进入 input hash。第 9 至 11 章新增 37 条均已落为本地哈希文件，现行 manifest 的 `pending` 为空。
+- 回归角色必须继续复用锁定音色。乔家劲保持 MiniMax 港普克隆；齐夏固定成年男声；甜甜固定甜美女声。人蛇 4 条与人龙 3 条已迁移到各自独立固定音色，不再与赵海博、李尚武共享 `model + voiceId`。
+- 九章 BGM：原六章 `urban-dread`、`warehouse-deception`、`bear-pressure`、`echo-grief`、`probability-dread`、`sacrifice-tension`，加第 9 至 11 章三条章节声场；SFX 仍为 27 个本地锁定文件。
+- 64 段动画（原 34 + 第 9 至 11 章新增 30）全部有独立 ID、专属 CSS 选择器、受保护的开头、字幕和本地 SFX；测试禁止退回统一红线占位。
 - 语音重新生成命令只用于离线制作；执行需要本机环境变量，API key 禁止进入代码、manifest、日志文档或 Git。
 
 ---
@@ -658,6 +685,14 @@ interface CharacterContinuity {
 - “回响”“招灾”“诅咒”“人狗”的完整含义仍未揭示。
 
 新章节不能把这些状态重置为默认值。
+
+### 9.3 第八至第十一章关键连续性
+
+- 第八章结算后齐夏、林檎、章晨泽、老吕组成行动队；李尚武固定死亡，章晨泽交付四颗“道”。
+- 第九章老吕用个人账户支付门票并固定死亡；尸身已知的“道”不能自动并入齐夏队。地狗二十颗奖励进入 `rewardBag`。
+- 第十章齐夏独自行动且不携带个人“道”；本章结尾的死亡是固定剧情事件，完成后进入下一轮，不允许玩家从死亡页撤销。
+- 第十一章以 `cycleReset` 开启第二轮，六账户先归零；人龙发放的四颗进入 `interviewGroup`，由李尚武暂持。
+- 第十一章完成后九人加入天堂口；第十二章从原著第 106 章 / L14737 继续，不能携带未由正史确认的旧轮回物品或账目。
 
 ---
 
@@ -752,27 +787,43 @@ object-position: center bottom;
 - 齐夏：`qixia-locked-v2`。
 - 乔家劲：`qiao-hk-clone-v1`。
 - 其余第一章角色：各自 `*-locked-v2`。
-- 人蛇：`renshe-locked-v1`。
-- 人龙：`renlong-locked-v1`。
+- 人蛇：`renshe-locked-v2`，`zh_male_gaolengchenwen_uranus_bigtts`。
+- 人龙：`renlong-locked-v2`，`zh_male_cixingjieshuonan_uranus_bigtts`。
 
-### 11.4 离线生成脚本
+上述版本均有完整 input hash 和本地文件 SHA-256。2026-08-11 已完成原有两组撞音迁移：
+
+- 人蛇 4 条、人龙 3 条均通过真实供应商 `task success`，重新下载为新哈希文件并一次性更新 manifest。
+- `auditChapterTwoVoiceCollisions()` 当前返回空数组；旧 7 个冲突音色文件已作为未引用 orphan 删除。
+- 完整清单位于 `docs/voice-asset-locks.md`。
+
+### 11.4 第三至第十一章语音
+
+- 当前现行真相源：`content/story-chapters-voice-manifest.json`。
+- 当前已锁且可播放：114 条，路径 `public/audio/story-chapters/voice/`。
+- 第九至第十一章新增的 37 条对白已完成整批一次性生成，现行 manifest 的 `pending` 为空。
+- 运行时必须明确报告文件缺失，不能以系统 TTS、旧角色声音或远程临时 URL 代替。
+- 返回人物继续复用既有 profile；新人物已经写入固定 profile、input hash 和输出 SHA-256，后续不得临时换声。
+
+### 11.5 离线生成脚本
 
 - 第一章：`scripts/warm-voice-assets.mjs`。
 - 第二章：`scripts/render-chapter-two-voices.mjs`。
+- 第三章起的共用章节：`scripts/render-story-voices.mjs`；校验使用 `npm.cmd run story:voices:check`。
 - 示例环境变量：`config/lingke-tts.example.env`。
 
 真实 API key 不能提交、不能写进文档、不能放在前端。生成只在新增或经批准重做台词时执行。
 
-### 11.5 第二章 BGM 与 SFX
+### 11.6 BGM 与 SFX
 
 - 3 条 BGM：`room-tension`、`harpoon-crisis`、`termination-reveal`。
 - 14 个 SFX：面具、墙体、链条、座钟光束、木裂、盾牌闭合、鱼叉雨、受伤、断绳、地板升降/坍塌、拉杆、门、钟声。
 - 文件与哈希：`content/chapter-02-audio-manifest.json`。
 - 音频导演会在语音播放时压低 BGM，结束后恢复。
+- 共用章节系统第 3 至 11 章合计 9 条 BGM、27 个 SFX；均为本地静态文件并进入资产清单。
 
 浏览器自动播放限制要求：第一次用户点击必须真正启动声音。不能在首次点击时因为状态反转而变成“静音”。
 
-### 11.6 第二章 14 段动画
+### 11.7 动画
 
 动画 ID：
 
@@ -802,6 +853,8 @@ city-reveal
 
 当系统启用 `prefers-reduced-motion` 时，逻辑仍完整，只把动画压缩到约 80ms，不能跳过状态转换。
 
+共用章节系统第 3 至 11 章合计 64 段事件动画：第 3 至 8 章原有 34 段，第 9 至 11 章新增 30 段。每个 ID 都必须有独立 CSS 选择器、字幕、跳过门槛和状态完成回调。
+
 ---
 
 ## 12. 单机存档
@@ -810,7 +863,7 @@ city-reveal
 
 ```text
 zhongyan:solo-save:v2  第一、二章旧档，继续读取
-zhongyan:solo-save:v3  第三至第八章主档（内部章节状态 schema 2）
+zhongyan:solo-save:v3  第三至第十一章主档（envelope version 3；内部章节状态 schema 3）
 ```
 
 envelope：
@@ -820,8 +873,8 @@ interface StorySaveEnvelope {
   version: 3;
   updatedAt: string;
   completedChapters: number[];
-  activeChapter: SoloChapterId; // 1..8
-  chapters: Partial<Record<StoryChapterId, StoryChapterState>>; // 3..8
+  activeChapter: SoloChapterId; // 1..11
+  chapters: Partial<Record<StoryChapterId, StoryChapterState>>; // 3..11
   lockedAssetVersions: {
     portraits: string;
     voices: string;
@@ -834,11 +887,13 @@ interface StorySaveEnvelope {
 - 第一章正确结算后 `completedChapters` 加入 `1`。
 - 第二章只允许在 `canEnterChapterTwo()` 为真时进入。
 - `loadStorySave()` 会迁移并持续合并 v2 的第一、二章完成标记，避免先创建 v3 后丢失旧进度。
-- 第三至第八章要求此前全部章节都出现在 `completedChapters`，不能只信任紧邻前一章标记。
+- 第三至第十一章要求此前全部章节都出现在 `completedChapters`，不能只信任紧邻前一章标记。
 - `saveStoryChapter()` 只在章节状态为 `complete` 时写入完成标记。
 - 调试解锁会写入合法章节状态和前置完成标记，但不写答案。
 - 畸形 JSON、未知场景或不匹配 schema 会回退到安全初始状态。
-- 章节状态已从 schema 1 的单一 `daoCount` 迁移为 schema 2 的分账户 ledger；后续再改 schema 必须继续向后兼容，不能直接覆盖旧玩家档案。
+- envelope 的版本仍为 3，不要与章节内部 `schemaVersion: 3` 混淆。章节状态迁移链为 schema 1 单一 `daoCount` → schema 2 分账户 ledger → schema 3 六账户 ledger + `puzzleAttempts`。
+- schema 1/2 旧档迁移时初始化 `puzzleAttempts = {}`；恢复时只接受当前章节可达谜题 ID 的非负整数，不能信任存档中伪造的未来谜题次数。
+- 第十一章的 `cycleReset` 必须把六账户归零后再记录第二轮账目，不能把第九、十章的奖励袋、尸身“道”或已焚毁数量带入新轮回。
 
 ---
 
@@ -849,8 +904,8 @@ interface StorySaveEnvelope {
 要求：
 
 - 首页显示“测试人员调试入口 / 普通用户请勿点击”。
-- 可直接进入第一至第八章。
-- 第二章沿用 v2 测试档；第三至第八章调用 `unlockStoryChapterForTesting()` 写入 v3 合法测试档。
+- 可直接进入第一至第十一章。
+- 第二章沿用 v2 测试档；第三至第十一章调用 `unlockStoryChapterForTesting()` 写入 v3 合法测试档。
 - 不显示谜底。
 - 不上传测试档。
 - **只在 `screen === "identity"` 渲染一次。**
@@ -902,14 +957,14 @@ interface StorySaveEnvelope {
 | `tests/chapter-two-engine.test.mjs` | 六段主流程、错误标记、地图、盾牌、逻辑分支、正史通关 |
 | `tests/chapter-two-save.test.mjs` | 门禁、畸形档、保存恢复 |
 | `tests/chapter-two-assets.test.mjs` | 16 图、3 BGM、14 SFX、23 语音、14 动画、齐夏男声、乔家劲港普 |
-| `tests/story-chapters-canon.test.mjs` | 第3至8章正史结果、角色立绘和固定音色身份 |
+| `tests/story-chapters-canon.test.mjs` | 第3至11章正史结果、角色立绘和固定音色身份 |
 | `tests/story-chapters-source.test.mjs` | 原文哈希、每个来源坐标所属章节、逐字 quote、adaptation/summary 契约、防泄题 |
-| `tests/story-chapters-integrity.test.mjs` | 连续边界、唯一 ID、谜题完整性、人物与立绘、34段专属动画、关键数值 |
-| `tests/story-chapters-engine.test.mjs` | 六章正史通关、分账户道账、所有非致命错项、压力死亡、全部致命分支与检查点 |
-| `tests/story-chapters-save.test.mjs` | schema1→2迁移、v3合并、全前置门禁、无答案测试档、3-8章恢复 |
-| `tests/story-chapters-assets.test.mjs` | 视觉 provenance、安全区、6 BGM、27 SFX、语音/图片文件哈希、音频竞态 |
-| `tests/story-chapters-voice.test.mjs` | 19角色唯一音色、9回归角色跨章不变、77条语音配置/文本/文件锁 |
-| `tests/e2e/e2e-smoke.test.mjs` | 真实 Chromium 点击、4→5/5→6 fresh、刷新恢复、首页和3-8章390px溢出 |
+| `tests/story-chapters-integrity.test.mjs` | 连续边界、唯一 ID、谜题完整性、人物与立绘、64段专属动画、关键数值 |
+| `tests/story-chapters-engine.test.mjs` | 九章正史通关、六账户道账、局部尝试、固定剧情死亡、可重试死亡与检查点 |
+| `tests/story-chapters-save.test.mjs` | 内部schema1/2→3迁移、v3 envelope合并、全前置门禁、无答案测试档、3-11章恢复 |
+| `tests/story-chapters-assets.test.mjs` | 视觉 provenance、安全区、9 BGM、27 SFX、语音/图片文件哈希、音频竞态 |
+| `tests/story-chapters-voice.test.mjs` | 回归角色跨章锁定、现有77条语音配置/文本/文件锁；第9-11章新增语音在完成离线生成后才纳入文件存在门禁 |
+| `tests/e2e/e2e-smoke.test.mjs` | 真实 Chromium 点击、fresh/刷新恢复、1-11章9视口溢出、立绘边界与多人横向rail |
 
 任何新章节至少增加四类测试：
 
@@ -936,15 +991,25 @@ interface StorySaveEnvelope {
 - 死亡后可回到正确检查点或起点。
 - 控制台无应用错误。
 
-### 16.2 手机 390×844
+### 16.2 响应式 9 视口矩阵
+
+真实 Chromium E2E 固定覆盖：
+
+```text
+320×568, 360×800, 390×844, 430×932,
+768×1024, 1024×768, 1366×768, 1920×1080,
+844×390
+```
 
 - 页面无横向溢出。
 - 顶部 HUD 不覆盖主要按钮。
 - 角色抽屉内图片完整，文本区域可继续纵向滚动。
+- 同幕超过四人时启用横向 portrait rail；所有角色都有独立卡位，rail 可触摸/滚轮滚动，标签与人物不重叠。
 - “齐夏即时思路/现场笔记”可触摸滚动，有可见滚动反馈。
 - 固定调试控件不进入 gameplay。
 - 浏览器音量不为零时，BGM、SFX、证词和追问均可听。
 - 系统音量浮层不应被误认为网页遮挡，但网页必须避开自身 fixed 控件覆盖。
+- 844×390 短高横屏中动画跳过按钮、死亡重试和完成页主按钮仍可滚动到达。
 
 ### 16.3 生产验证
 
@@ -960,7 +1025,7 @@ interface StorySaveEnvelope {
 2. 等待 Render 切换到新的 JS/CSS 资产哈希。
 3. 使用 cache-busting 新标签页，例如 `?qa=<commit>`。
 4. 验证本次修改的独特文本、类名或交互。
-5. 桌面和 390px 手机各走一次受影响路径。
+5. 本地先跑完整 9 视口矩阵；生产至少用代表性桌面和 390×844 手机各走一次受影响路径。
 6. 检查 console error/warn。
 
 ---
@@ -999,15 +1064,15 @@ https://zhongyan.onrender.com/?qa=<commit>
 
 ## 18. 新章节的标准制作流程
 
-下一位技术人员开始第九章时，按以下顺序，不要直接写 JSX。
+下一位技术人员继续第十二章时，按以下顺序，不要直接写 JSX。第十二章处于制作中；在正史、规则、资产和语音门禁全部完成前，不得把半成品路由列为已完成章节。
 
 ### 阶段 1：正史审计
 
-1. 从第八章终点（原文第 71 章 / L9968）继续定位原文。
+1. 从第十一章终点（原文第 105 章 / L14736）继续定位，第十二章起点必须是原著第 106 章 / L14737。
 2. 记录章节标题、起止行、场景、出场角色和事件。
 3. 列出所有不可提前解释的伏笔。
 4. 冻结开场和结束镜头。
-5. 生成第九章的 canon audit 文件。
+5. 生成第十二章的 canon audit 文件。
 
 ### 阶段 2：角色状态冻结
 
@@ -1038,9 +1103,10 @@ https://zhongyan.onrender.com/?qa=<commit>
 
 ### 阶段 4：数据与引擎
 
-建议新增：
+优先扩展现有共享模块：
 
 ```text
+app/lib/story-chapters/canon-12-*.ts
 app/lib/story-chapters/canon.ts
 app/lib/story-chapters/engine.ts
 app/lib/story-chapters/save.ts
@@ -1073,7 +1139,7 @@ app/chapter/StoryChapterGame.tsx
 1. 先写对白与 `sourceRef`。
 2. 决定说话者，不能把齐夏追问分配给证人。
 3. 复用锁定 voiceVersion。
-4. 离线生成一次。
+4. 使用有效供应商凭据仅在离线制作阶段生成一次；2026-08-11 已完成第二章 7 条迁移和第九至第十一章 37 条新增语音，凭据未写入仓库，运行时不请求供应商。
 5. 写入静态文件和哈希清单。
 6. 测试每句映射和所有文件存在。
 
@@ -1099,7 +1165,7 @@ app/chapter/StoryChapterGame.tsx
 4. 资产/语音哈希。
 5. SSR 和门禁。
 6. 桌面实机。
-7. 390×844 手机实机。
+7. 9 视口真实浏览器矩阵，生产再复验代表性桌面与 390×844 手机。
 8. 推送并等 Render 新资产。
 9. 线上再次走受影响路径。
 
@@ -1131,11 +1197,18 @@ app/chapter/StoryChapterGame.tsx
 
 1. 拉取 `main`。
 2. 跑 typecheck、lint、全部 Node 测试、真实浏览器 E2E 和 `git diff --check`。
-3. 本地走第一章、第二章以及第三至第八章调试入口。
+3. 本地走第一章、第二章以及第三至第十一章调试入口，并跑完整 9 视口矩阵。
 4. 确认 Render 当前包与 `main` 一致。
 5. 核对线上独有标题/资源哈希，而不是把 push 成功或 HTTP 200 当作上线完成。
 
-### P1：建立统一角色圣经
+### 已完成：解除语音阻塞
+
+1. 供应商凭据只在离线制作进程中使用，未进入仓库、前端、manifest 或日志。
+2. 人蛇 4 条与人龙 3 条已经重做，撞音审计返回空数组。
+3. 第 9 至 11 章新增 37 条对白已经整批生成，写入本地文件、完整 input hash 与输出 SHA-256。
+4. `chapter2:voices:check`、`story:voices:check` 和全套语音测试均已通过；现行 manifest 为 114 个 assets、0 pending。
+
+### P2：建立统一角色圣经
 
 把目前分散的角色信息集中到版本化数据模块，例如：
 
@@ -1146,13 +1219,13 @@ app/lib/characters.ts
 
 同时保留旧导出兼容，避免一次大重构破坏现有章节。
 
-### P2：第九章完整 PLAN
+### P3：第十二章完整 PLAN 与实现
 
-从第 71 章后续继续审计，提交计划给产品负责人确认；没有确认不要写第九章 UI。
+从原著第 106 章 / L14737 继续审计，提交计划给产品负责人确认；没有确认不要写第十二章 UI。当前“制作中”不等于可把 `/chapter/12` 暴露给普通玩家。
 
-### P3：统一章节框架
+### P4：继续收敛共享章节框架
 
-第 3 至 8 章共享框架已经稳定；后续只抽取真正重复且有测试保护的能力：
+第 3 至 11 章共享框架已经稳定；后续只抽取真正重复且有测试保护的能力：
 
 - 通用 HUD。
 - 通用检查点死亡页。
@@ -1171,14 +1244,14 @@ app/lib/characters.ts
 - [ ] 工作目录是 `zhongyan-online-tabletop`，不是 boardgame 项目。
 - [ ] 当前分支是 `main`。
 - [ ] 仓库内 `reference/canon/` 原文存在，且已确认 SHA-256。
-- [ ] 已阅读本文件、`docs/chapter-02-plan.md`、`docs/chapter-03-05-plan.md` 和 `docs/chapter-06-08-plan.md`。
+- [ ] 已阅读本文件、`docs/chapter-02-plan.md`、`docs/chapter-03-05-plan.md`、`docs/chapter-06-08-plan.md` 和 `docs/chapter-09-11-plan.md`。
 - [ ] `npm.cmd run typecheck` 通过。
 - [ ] `npm.cmd run lint` 通过。
 - [ ] `npm.cmd test` 全部通过且包含 source、integrity、voice 新测试。
 - [ ] `npm.cmd run e2e` 真实 Chromium 通过。
 - [ ] `git diff --check` 通过。
 - [ ] 第一章身份牌 -> 规则 -> 6 观察 -> 角色证词可操作。
-- [ ] 第一章九张立绘在桌面和 390px 手机均不裁头。
+- [ ] 第一章九张立绘在桌面和 9 视口矩阵均不裁头。
 - [ ] 第一章证词使用角色音色，追问使用齐夏男声。
 - [ ] 乔家劲保持港普方向。
 - [ ] 第一章错误会具体标错，60 分钟仍会死亡。
@@ -1193,10 +1266,17 @@ app/lib/characters.ts
 - [ ] 第六章九十六颗焚毁、乔家劲/甜甜固定死亡与静默撤退可完成。
 - [ ] 第七章 `74/99`、真假话嵌套与人猪固定死亡可完成。
 - [ ] 第八章空面具、异常物证、人兔残局、李尚武舍手与四颗转账可完成。
-- [ ] 第3至8章77条固定对白、6条BGM、27个SFX和34段独立事件动画可播放。
-- [ ] 2→3 至 7→8 点击完成页链接都会重开目标首场，观察后刷新仍保留。
+- [ ] 第九章身份牌、双锁递送、凯撒密码、走廊搏斗、老吕固定死亡、地狗结算与回响边界可完成。
+- [ ] 第十章伤口处理、李尚武旧债、错误天数、夜路出租车与无边城市可完成；齐夏固定死亡继续正史而非进入重试页。
+- [ ] 第十一章彩票账板、巨石可重试死亡、公寓固定剧情死亡、第二轮说谎者、鱼叉、两次配药与天堂口邀请可完成。
+- [ ] 第十一章轮回开始时六账户正确重置，结算后四颗“道”只进入 `interviewGroup`。
+- [ ] 第3至11章71幕、9条BGM、27个SFX和64段独立事件动画可进入；多人物舞台使用可滚动横向rail且不叠压。
+- [x] 第3至11章114条固定对白通过文件与哈希锁；第9至11章新增37条均为本地静态文件，manifest 为0 pending，没有运行时TTS。
+- [x] 人蛇4条与人龙3条已更换为各自独立固定音色，撞音审计为空，旧冲突文件已清理。
+- [ ] 2→3 至 10→11 点击完成页链接都会重开目标首场，观察后刷新仍保留；第11章完成页不出现假的第12章入口。
+- [ ] 320×568 至 1920×1080 的9视口E2E无横向溢出，844×390短高横屏的主按钮仍可达。
 - [ ] 首页调试入口不会出现在 gameplay DOM。
 - [ ] 生产站点加载的资源哈希与当前部署一致。
 - [ ] 没有把任何真实 API key 提交进仓库。
 
-完成以上检查后，再开始新章节。
+语音阻塞已经解除；完成其余发布检查后，下一项为第十二章的正史 PLAN 与可发布实现。

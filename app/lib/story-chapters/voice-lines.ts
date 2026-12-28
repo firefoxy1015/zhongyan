@@ -1,4 +1,8 @@
 import { CHARACTER_VOICE_PROFILES } from "../testimony-speech.ts";
+import {
+  CHAPTER_TWO_VOICE_PROFILES,
+  CHAPTER_TWO_VOICE_VERSIONS,
+} from "../chapter-two/voice-lines.ts";
 import { STORY_CHAPTERS } from "./canon.ts";
 import type { StorySpeakerId } from "./types.ts";
 
@@ -18,6 +22,34 @@ export interface StoryVoiceProfile {
   catalogUrl: string;
   synthesisParams: StorySynthesisParams;
 }
+
+export const STORY_VOICE_IDENTITY_REUSE = {
+  "human-snake": {
+    source: "chapter-02:renshe",
+  },
+  "human-dragon": {
+    source: "chapter-02:renlong",
+  },
+} as const satisfies Readonly<
+  Partial<Record<StorySpeakerId, { source: string }>>
+>;
+
+export const STORY_FIRST_RENDER_PROFILE_IDS = [
+  "ground-dog",
+  "jiang-ruoxue",
+  "a-mu",
+  "gold-hair",
+  "bald",
+  "zhang-huanan",
+  "xiao-liu",
+  "chu-tianqiu",
+  "yun-yao",
+  "jin-yuanxun",
+  "xu-liunian",
+  "taxi-driver",
+  "lottery-clerk",
+  "human-sheep",
+] as const satisfies ReadonlyArray<StorySpeakerId>;
 
 function doubaoProfile(
   base: {
@@ -189,6 +221,142 @@ export const STORY_VOICE_PROFILES: Readonly<Record<StorySpeakerId, StoryVoicePro
       deliveryDirection: "成年女性，妩媚轻佻、带危险的玩笑感；故意拖长关键词，但不能说成少女或儿童。",
     },
     { voiceVersion: "human-rabbit-locked-v1", providerVoiceLabel: "魅力女友 2.0", speedRatio: 0.91 },
+  ),
+  "ground-dog": doubaoProfile(
+    {
+      label: "地狗",
+      voiceId: "zh_male_dongfanghaoran_uranus_bigtts",
+      deliveryDirection: "成年男性，隔着犬首面具仍浑厚威严；宣读赌命规则时冷硬、精准，不咆哮也不带笑意。",
+    },
+    { voiceVersion: "ground-dog-locked-v1", providerVoiceLabel: "东方浩然 2.0", speedRatio: 0.86 },
+  ),
+  "jiang-ruoxue": doubaoProfile(
+    {
+      label: "江若雪",
+      voiceId: "zh_female_gaolengyujie_uranus_bigtts",
+      deliveryDirection: "成年女性，清冷警惕、思路敏捷；谈判时始终留有退路，解释回响时克制，不使用柔弱腔。",
+    },
+    { voiceVersion: "jiang-ruoxue-locked-v1", providerVoiceLabel: "高冷御姐 2.0", speedRatio: 0.95 },
+  ),
+  "a-mu": doubaoProfile(
+    {
+      label: "阿目",
+      voiceId: "zh_male_fanjuanqingnian_uranus_bigtts",
+      deliveryDirection: "成年男性，精明、市侩、出价时带压迫感；说话直接而短促，不使用滑稽或少年声线。",
+    },
+    { voiceVersion: "a-mu-locked-v1", providerVoiceLabel: "反卷青年 2.0", speedRatio: 1.02 },
+  ),
+  "gold-hair": doubaoProfile(
+    {
+      label: "金毛",
+      voiceId: "zh_male_huolixiaoge_uranus_bigtts",
+      deliveryDirection: "年轻男性，街头感强、急躁好斗；短句带挑衅和狠劲，但保持自然口语，不表演成卡通反派。",
+    },
+    { voiceVersion: "gold-hair-locked-v1", providerVoiceLabel: "活力小哥 2.0", speedRatio: 1.08 },
+  ),
+  bald: doubaoProfile(
+    {
+      label: "光头",
+      voiceId: "zh_male_wennuanahu_uranus_bigtts",
+      deliveryDirection: "壮年男性，粗粝厚实、寡言戒备；威胁时压低声线而不是吼叫，不使用温柔陪伴腔。",
+    },
+    { voiceVersion: "bald-locked-v1", providerVoiceLabel: "温暖阿虎 2.0", speedRatio: 0.9 },
+  ),
+  "zhang-huanan": doubaoProfile(
+    {
+      label: "张华南",
+      voiceId: "zh_male_xuanyijieshuo_uranus_bigtts",
+      deliveryDirection: "成年男性，油滑狠毒、惯于勒索；谈及萱萱时把威胁藏在平静口气里，不使用正义或警察腔。",
+    },
+    { voiceVersion: "zhang-huanan-locked-v1", providerVoiceLabel: "悬疑解说 2.0", speedRatio: 0.96 },
+  ),
+  "xiao-liu": doubaoProfile(
+    {
+      label: "小刘",
+      voiceId: "zh_male_linjiananhai_uranus_bigtts",
+      deliveryDirection: "年轻男警员，认真、青涩、服从纪律；第一次执行任务略显紧张，但吐字清楚，不使用老成低音。",
+    },
+    { voiceVersion: "xiao-liu-locked-v1", providerVoiceLabel: "邻家男孩 2.0", speedRatio: 1.01 },
+  ),
+  "chu-tianqiu": doubaoProfile(
+    {
+      label: "楚天秋",
+      voiceId: "zh_male_youyoujunzi_uranus_bigtts",
+      deliveryDirection: "成年男性，沉稳自信、掌控全局；隔门判断时语速从容、结论干脆，不故作神秘或拖长尾音。",
+    },
+    { voiceVersion: "chu-tianqiu-locked-v1", providerVoiceLabel: "悠悠君子 2.0", speedRatio: 0.89 },
+  ),
+  "yun-yao": doubaoProfile(
+    {
+      label: "云瑶",
+      voiceId: "zh_female_qingchezizi_uranus_bigtts",
+      deliveryDirection: "年轻女性，清澈冷静、执行力强；转述题目时客观利落，不撒娇，也不带客服式热情。",
+    },
+    { voiceVersion: "yun-yao-locked-v1", providerVoiceLabel: "清澈梓梓 2.0", speedRatio: 0.98 },
+  ),
+  "jin-yuanxun": doubaoProfile(
+    {
+      label: "金元勋",
+      voiceId: "zh_male_yangguangqingnian_uranus_bigtts",
+      deliveryDirection: "少年男性，爽朗但守规矩；负责接待和传话时清楚直接，不能使用女性声线或过分幼态的童声。",
+    },
+    { voiceVersion: "jin-yuanxun-locked-v1", providerVoiceLabel: "阳光青年 2.0", speedRatio: 1.03 },
+  ),
+  "xu-liunian": doubaoProfile(
+    {
+      label: "许流年",
+      voiceId: "zh_female_xiaohe_uranus_bigtts",
+      deliveryDirection: "成年女性，疲惫温和、带长期驾驶后的迟钝感；意识到两年空白时逐渐失控，但不尖叫表演。",
+    },
+    { voiceVersion: "xu-liunian-locked-v1", providerVoiceLabel: "小何 2.0", speedRatio: 0.91 },
+  ),
+  "taxi-driver": doubaoProfile(
+    {
+      label: "墨镜出租车司机",
+      voiceId: "zh_male_jieshuoxiaoming_uranus_bigtts",
+      deliveryDirection: "中年男性，普通职业司机的务实口吻；报里程和路况时略显不耐烦，清楚自然，不使用许流年的声线。",
+    },
+    { voiceVersion: "taxi-driver-locked-v1", providerVoiceLabel: "解说小明 2.0", speedRatio: 1.0 },
+  ),
+  "lottery-clerk": doubaoProfile(
+    {
+      label: "彩票中心工作人员",
+      voiceId: "zh_female_kailangjiejie_uranus_bigtts",
+      deliveryDirection: "成年女性，专业平稳的窗口工作人员；核验金额时清楚中性，不带悬疑暗示，也不使用甜美角色腔。",
+    },
+    { voiceVersion: "lottery-clerk-locked-v1", providerVoiceLabel: "开朗姐姐 2.0", speedRatio: 0.97 },
+  ),
+  "human-sheep": doubaoProfile(
+    {
+      label: "人羊",
+      voiceId: "zh_male_aojiaobazong_uranus_bigtts",
+      deliveryDirection: "成年男性，低沉压迫、像没有感情的规则宣告者；隔着羊首面具保持缓慢清晰，不咆哮、不显露善恶。",
+    },
+    { voiceVersion: "human-sheep-locked-first-voice-v1", providerVoiceLabel: "傲娇霸总 2.0", speedRatio: 0.82 },
+  ),
+  "human-snake": doubaoProfile(
+    {
+      label: CHAPTER_TWO_VOICE_PROFILES.renshe.label,
+      voiceId: CHAPTER_TWO_VOICE_PROFILES.renshe.voiceId,
+      deliveryDirection: CHAPTER_TWO_VOICE_PROFILES.renshe.deliveryDirection,
+    },
+    {
+      voiceVersion: CHAPTER_TWO_VOICE_VERSIONS.renshe,
+      providerVoiceLabel: CHAPTER_TWO_VOICE_PROFILES.renshe.timbre,
+      speedRatio: 1,
+    },
+  ),
+  "human-dragon": doubaoProfile(
+    {
+      label: CHAPTER_TWO_VOICE_PROFILES.renlong.label,
+      voiceId: CHAPTER_TWO_VOICE_PROFILES.renlong.voiceId,
+      deliveryDirection: CHAPTER_TWO_VOICE_PROFILES.renlong.deliveryDirection,
+    },
+    {
+      voiceVersion: CHAPTER_TWO_VOICE_VERSIONS.renlong,
+      providerVoiceLabel: CHAPTER_TWO_VOICE_PROFILES.renlong.timbre,
+      speedRatio: 1,
+    },
   ),
 };
 

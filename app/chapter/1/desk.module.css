@@ -1,0 +1,62 @@
+.hint {
+  grid-column:1/-1; color:#ffe2c9; padding:9px 12px; background:#76231677; border-left:2px solid #d56046;
+  font:15px/1.6 var(--sans);
+}
+.fan { display:none }
+@media (max-width:720px) {
+  .fan { display:block }
+}
+.caseBoard,.air,.memories,.reverse {
+  margin:18px auto; display:grid; gap:16px; position:relative; max-width:940px; isolation:isolate;
+}
+.caseFiles,.facts,.tie,.gallery { display:grid; gap:10px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+.tie { grid-template-columns:repeat(2,minmax(0,1fr)); position:relative }
+.photo { display:block; height:clamp(85px,17cqw,148px); width:100%; object-fit:contain; background:#0b0807c9 }
+.caseFiles button { text-align:center; padding:6px; gap:3px; justify-content:flex-start; align-items:center; min-width:0 }
+.caseFiles button small,.gallery button small { font-size:clamp(15px,2.2cqw,20px); font-family:var(--serif) }
+.caseFiles button span,.gallery button span { font-size:clamp(15px,2.2cqw,18px); line-height:1.4 }
+.caseBoard { gap:30px }
+.tie svg { display:block; width:100%; height:30px; position:absolute; bottom:100%; left:0; stroke:#ac4032; stroke-width:1.6px; fill:none; pointer-events:none }
+.tie svg:last-child { top:100%; bottom:auto }
+.caseBoard > button,.air > button { align-items:center; text-align:center; min-height:76px; background-color:#2919119e }
+.gallery { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.gallery button { display:grid; grid-template-columns:32% minmax(0,1fr); grid-template-rows:auto 1fr; text-align:left; column-gap:10px;
+  padding:6px; min-height:107px; align-items:center }
+.gallery .photo { grid-row:1/-1; height:clamp(86px,11.6cqw,119px); background:none }
+.gallery button small { align-self:end; padding-top:5px }
+.gallery button span { align-self:start; min-width:0 }
+.air { gap:10px }
+.air .line { display:grid; gap:9px; align-items:center; grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) minmax(95px,auto); color:#b9986d }
+.air .line b { font-size:15px; font-weight:400; color:#ddc298 }
+.air .line > span,.air .line output { color:#efce9c; font:20px Georgia,var(--serif); text-align:center }
+.air .line output { text-align:right; padding-right:6px }
+.air .line button { align-items:center; text-align:center; gap:1px; padding:5px }
+.air .line button span { font:24px/1.25 Georgia,var(--serif); min-height:30px }
+.reverse { gap:28px; padding:clamp(10px,3.3cqw,32px); background:#2013099c; border:1px solid var(--edge);
+  box-shadow:inset 0 0 0 4px #0d0806,inset 0 0 0 5px #956f4d55 }
+.speaker { display:grid; grid-template-columns:minmax(0,26%) minmax(0,1fr); gap:16px }
+.speaker img { width:100%; height:100%; min-height:125px; max-height:35dvh; object-fit:contain; background:#120e09 }
+.speaker > div { display:grid; gap:12px; grid-template-rows:repeat(2,1fr) }
+.speaker span { line-height:1.8 }
+@container (max-width:620px) {
+  .facts,.gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .air .line { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); gap:5px; border-top:1px solid var(--edge); padding-top:7px }
+  .air .line b { grid-column:1/3; grid-row:1 }
+  .air .line output { grid-row:1; grid-column:3/-1; font-size:19px }
+  .air .line button { padding:4px 2px }
+  .air .line button small { font-size:13px }
+  .caseFiles button span { font-size:15px }
+}
+@container (max-width:445px) {
+  .caseBoard,.air,.memories,.reverse { gap:10px; margin:10px auto }
+  .caseFiles { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .caseFiles button,.gallery button { text-align:left; display:grid; grid-template-columns:33% minmax(0,1fr); grid-template-rows:auto 1fr; padding:4px; gap:3px 6px; min-height:80px }
+  .caseFiles .photo,.gallery .photo { grid-row:1/-1; height:72px }
+  .tie svg { display:none }
+  .caseFiles button span,.gallery button span { font-size:14px; align-self:start }
+  .caseFiles button small,.gallery button small { font-size:15px; padding-top:3px }
+  .caseFiles,.gallery,.facts,.tie { gap:7px }
+  .speaker { grid-template-columns:1fr; gap:7px }
+  .speaker img { min-height:0; height:100px }
+  .speaker > div { gap:6px; grid-template-rows:auto auto }
+}

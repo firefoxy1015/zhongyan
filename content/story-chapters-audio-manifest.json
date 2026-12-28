@@ -31,6 +31,21 @@
       "src": "/audio/story-chapters/bgm/sacrifice-tension.df570babd1f7.wav",
       "sha256": "df570babd1f7265bfeac201b2f33b970389a268fd18e3b51e1b116ccc9c2b1d4",
       "durationMs": 26000
+    },
+    "double-agent-clock": {
+      "src": "/audio/story-chapters/bgm/double-agent-clock.0b3dce02ebca.wav",
+      "sha256": "0b3dce02ebcadb78d522d3e15d686b0c6b9bbee7c26af21909673a7031fe6883",
+      "durationMs": 24000
+    },
+    "infected-road": {
+      "src": "/audio/story-chapters/bgm/infected-road.acc7a54525f8.wav",
+      "sha256": "acc7a54525f82a37f2bb54008334d5e98f1634f7debd5bcdf61f2982a0f9abf3",
+      "durationMs": 26000
+    },
+    "second-cycle": {
+      "src": "/audio/story-chapters/bgm/second-cycle.a449bfbc8d16.wav",
+      "sha256": "a449bfbc8d16fabbd27aa87186bb55eced2ab4ec4b83ad31bdf7c5089c3cf759",
+      "durationMs": 28000
     }
   },
   "sfx": {

@@ -8,6 +8,7 @@ import { STORY_IMAGE_ASSETS } from "../app/lib/story-chapters/assets.ts";
 import { bgmForStoryChapter, StoryAudioDirector } from "../app/lib/story-chapters/audio.ts";
 import { STORY_CHAPTERS, STORY_PORTRAITS } from "../app/lib/story-chapters/canon.ts";
 import { STORY_VOICE_ASSETS } from "../app/lib/story-chapters/voice-assets.ts";
+import { STORY_CHAPTER_IDS } from "../app/lib/story-chapters/types.ts";
 
 function diskUrl(publicPath) {
   assert.match(publicPath, /^\//, `asset path must be root-relative: ${publicPath}`);
@@ -31,13 +32,22 @@ function pngDimensions(data) {
   return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
 
-test("registers every chapter 3-8 image once with provenance, references and a safe area", async () => {
+function wavDurationMs(data, source) {
+  assert.equal(data.subarray(0, 4).toString("ascii"), "RIFF", `${source} is not RIFF audio`);
+  assert.equal(data.subarray(8, 12).toString("ascii"), "WAVE", `${source} is not WAVE audio`);
+  const byteRate = data.readUInt32LE(28);
+  const payloadBytes = data.readUInt32LE(40);
+  assert.ok(byteRate > 0 && payloadBytes > 0, `${source} has no decodable PCM payload`);
+  return Math.round((payloadBytes / byteRate) * 1000);
+}
+
+test("registers every shared story image once with provenance, references and a safe area", async () => {
   const references = await readJson("content/official-visual-reference.json");
   const referenceIds = new Set(references.sources.map((source) => source.id));
   const provenanceIds = new Set(references.assetProvenance.map((entry) => entry.id));
   const assets = Object.values(STORY_IMAGE_ASSETS);
 
-  assert.equal(assets.length, 28);
+  assert.equal(assets.length, 57);
   assert.equal(new Set(assets.map((asset) => asset.assetId)).size, assets.length);
   assert.equal(new Set(assets.map((asset) => asset.src)).size, assets.length);
 
@@ -59,7 +69,7 @@ test("registers every chapter 3-8 image once with provenance, references and a s
     assert.deepEqual(pngDimensions(data), { width: asset.width, height: asset.height }, `${asset.assetId} dimensions drifted`);
   }
 
-  for (const chapterId of [3, 4, 5, 6, 7, 8]) {
+  for (const chapterId of STORY_CHAPTER_IDS) {
     const folder = `chapter-${String(chapterId).padStart(2, "0")}`;
     const diskSources = (await readdir(new URL(`../public/art/${folder}/`, import.meta.url), { withFileTypes: true }))
       .filter((entry) => entry.isFile() && entry.name.endsWith(".png"))
@@ -135,6 +145,9 @@ test("links to locked audio and voice manifests whose files match their hashes",
   ]) {
     const data = await readFile(diskUrl(asset.src));
     assert.equal(digest(data), asset.sha256, asset.src);
+    if (asset.src.endsWith(".wav")) {
+      assert.ok(Math.abs(wavDurationMs(data, asset.src) - asset.durationMs) <= 2, `${asset.src} duration metadata drifted`);
+    }
   }
 });
 
@@ -146,18 +159,21 @@ test("maps every declared scene animation to an implementation", () => {
 
 test("renders decisive events with scene-specific motion instead of one placeholder", async () => {
   const css = await readFile(new URL("../app/chapter/story-chapter.module.css", import.meta.url), "utf8");
-  for (const animationId of ["c3-bell-sword", "c4-warehouse-dark", "c4-zhuque-arrival", "c5-bear-gate", "c5-plate-formation", "c5-final-twenty", "c5-dao-settlement"]) {
+  for (const animationId of ["c3-bell-sword", "c4-warehouse-dark", "c4-zhuque-arrival", "c5-bear-gate", "c5-plate-formation", "c5-final-twenty"]) {
     assert.match(css, new RegExp(`data-animation=\\"${animationId}\\"`));
   }
-  for (const keyframe of ["swordDrop", "warehouseBlackout", "featherWarp", "gateRise", "plateRoll", "countdownPulse", "daoSpill"]) {
+  const staged = await readFile(new URL("../app/chapter/Reenactment.tsx", import.meta.url), "utf8");
+  assert.match(staged, /case "c5-dao-settlement"/);
+  assert.match(staged, /Tokens count=\{19\}/);
+  for (const keyframe of ["swordDrop", "warehouseBlackout", "featherWarp", "gateRise", "plateRoll", "lastSeconds", "daoSpill"]) {
     assert.match(css, new RegExp(`@keyframes ${keyframe}`));
   }
 });
 
 test("assigns a dedicated locked background track to every shared story chapter", () => {
   assert.deepEqual(
-    [3, 4, 5, 6, 7, 8].map((chapterId) => bgmForStoryChapter(chapterId)),
-    ["urban-dread", "warehouse-deception", "bear-pressure", "echo-grief", "probability-dread", "sacrifice-tension"],
+    STORY_CHAPTER_IDS.map((chapterId) => bgmForStoryChapter(chapterId)),
+    ["urban-dread", "warehouse-deception", "bear-pressure", "echo-grief", "probability-dread", "sacrifice-tension", "double-agent-clock", "infected-road", "second-cycle"],
   );
 });
 

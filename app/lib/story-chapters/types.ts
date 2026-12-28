@@ -1,7 +1,7 @@
 import type { StoryAnimationId } from "./animation.ts";
 import type { StoryImageAssetId } from "./assets.ts";
 
-export const STORY_CHAPTER_IDS = [3, 4, 5, 6, 7, 8] as const;
+export const STORY_CHAPTER_IDS = [3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 export const SOLO_CHAPTER_IDS = [1, 2, ...STORY_CHAPTER_IDS] as const;
 
 export type StoryChapterId = typeof STORY_CHAPTER_IDS[number];
@@ -63,6 +63,13 @@ export interface StoryPuzzle {
   errorCost: number;
   solvedText: string;
   fatalRules?: readonly StoryFatalRule[];
+  attemptLimit?: number;
+  initialAttemptsUsed?: number;
+  exhaustedFailure?: {
+    failureId: string;
+    reason: string;
+    checkpointSceneId: string;
+  };
 }
 
 export type StorySpeakerId =
@@ -84,7 +91,23 @@ export type StorySpeakerId =
   | "xiaoxiao"
   | "old-lu"
   | "human-pig"
-  | "human-rabbit";
+  | "human-rabbit"
+  | "ground-dog"
+  | "jiang-ruoxue"
+  | "a-mu"
+  | "gold-hair"
+  | "bald"
+  | "zhang-huanan"
+  | "xiao-liu"
+  | "chu-tianqiu"
+  | "yun-yao"
+  | "jin-yuanxun"
+  | "xu-liunian"
+  | "taxi-driver"
+  | "lottery-clerk"
+  | "human-sheep"
+  | "human-snake"
+  | "human-dragon";
 
 export interface StoryDialogueLine {
   id: string;
@@ -94,8 +117,18 @@ export interface StoryDialogueLine {
   offscreen?: boolean;
 }
 
-export type StoryDaoAccountId = "qixiaParty" | "liZhang" | "oldLu" | "burned";
-export type StoryDaoLedger = Readonly<Record<StoryDaoAccountId, number>>;
+export type StoryDaoAccountId =
+  | "qixiaParty"
+  | "liZhang"
+  | "oldLu"
+  | "burned"
+  | "rewardBag"
+  | "interviewGroup";
+type LegacyStoryDaoAccountId = Exclude<StoryDaoAccountId, "rewardBag" | "interviewGroup">;
+type ExtendedStoryDaoAccountId = Extract<StoryDaoAccountId, "rewardBag" | "interviewGroup">;
+export type StoryDaoLedger = Readonly<
+  Record<LegacyStoryDaoAccountId, number> & Partial<Record<ExtendedStoryDaoAccountId, number>>
+>;
 export type StoryDaoDelta = Readonly<Partial<Record<StoryDaoAccountId, number>>>;
 
 export interface StoryScene {
@@ -130,6 +163,9 @@ export interface StoryChapterSpec {
   completionText: string;
   completionDaoLedger: StoryDaoLedger;
   completionDaoLabel: string;
+  daoAccountLabels?: Readonly<Partial<Record<StoryDaoAccountId, string>>>;
+  cycleReset?: boolean;
+  continuationStatus?: string;
   nextChapterId?: StoryChapterId;
 }
 
@@ -145,7 +181,7 @@ export interface StoryHistoryEntry {
 }
 
 export interface StoryChapterState {
-  schemaVersion: 2;
+  schemaVersion: 3;
   chapterId: StoryChapterId;
   sceneId: string;
   checkpointSceneId: string;
@@ -155,6 +191,9 @@ export interface StoryChapterState {
   observedIds: string[];
   solvedSceneIds: string[];
   answers: Record<string, string>;
+  lastRejection?: string;
+  pieces: Record<string, string>;
+  puzzleAttempts: Record<string, number>;
   errors: StoryFieldError[];
   history: StoryHistoryEntry[];
   eventSequence: number;
@@ -165,6 +204,7 @@ export type StoryChapterAction =
   | { type: "RESTORE"; state: StoryChapterState }
   | { type: "OBSERVE"; observationId: string }
   | { type: "SET_FIELD"; fieldId: string; value: string }
+  | { type: "MOVE_PIECE"; key: string; raw: string }
   | { type: "SUBMIT_PUZZLE" }
   | { type: "ADVANCE" }
   | { type: "ANIMATION_FINISHED"; animationId: StoryAnimationId }

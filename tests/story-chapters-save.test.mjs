@@ -38,9 +38,9 @@ test("merges later legacy progress even when a v3 save already exists", () => {
   assert.equal(canEnterStoryChapter(storage, 3), true);
 });
 
-test("never imports chapter three through eight completion markers from a v2 save", () => {
+test("never imports chapter three through eleven completion markers from a v2 save", () => {
   const storage = new MemoryStorage();
-  storage.setItem(SOLO_SAVE_KEY, JSON.stringify(legacySave([1, 2, 3, 4, 5, 6, 7, 8])));
+  storage.setItem(SOLO_SAVE_KEY, JSON.stringify(legacySave([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])));
   const save = loadStorySave(storage);
   assert.deepEqual(save.completedChapters, [1, 2]);
   assert.equal(canEnterStoryChapter(storage, 3), true);
@@ -97,7 +97,7 @@ test("requires every predecessor instead of trusting only the immediately previo
   assert.equal(canEnterStoryChapter(storage, 6), false);
 });
 
-test("parses chapter eight saves and migrates embedded schema-one chapter state", () => {
+test("parses chapter eleven saves and migrates embedded schema-one chapter state", () => {
   const storage = new MemoryStorage();
   const legacyChapter = {
     ...initialStoryChapterState(6),
@@ -107,11 +107,22 @@ test("parses chapter eight saves and migrates embedded schema-one chapter state"
   storage.setItem(STORY_SAVE_KEY, JSON.stringify({
     ...createEmptyStorySave(),
     completedChapters: [1, 2, 3, 4, 5],
-    activeChapter: 8,
-    chapters: { 6: legacyChapter, 8: initialStoryChapterState(8) },
+    activeChapter: 11,
+    chapters: { 6: legacyChapter, 11: initialStoryChapterState(11) },
   }));
   const save = loadStorySave(storage);
-  assert.equal(save.activeChapter, 8);
-  assert.equal(save.chapters[6].schemaVersion, 2);
-  assert.equal(save.chapters[8].chapterId, 8);
+  assert.equal(save.activeChapter, 11);
+  assert.equal(save.chapters[6].schemaVersion, 3);
+  assert.deepEqual(save.chapters[6].puzzleAttempts, {});
+  assert.equal(save.chapters[11].chapterId, 11);
+});
+
+test("debug-unlocks every runtime chapter through eleven without fabricating progress", () => {
+  const storage = new MemoryStorage();
+  unlockStoryChapterForTesting(storage, 11);
+  const save = loadStorySave(storage);
+  assert.deepEqual(Object.keys(save.chapters), ["3", "4", "5", "6", "7", "8", "9", "10", "11"]);
+  assert.deepEqual(save.chapters[11].puzzleAttempts, {});
+  assert.equal(save.chapters[11].status.kind, "playing");
+  assert.equal(canEnterStoryChapter(storage, 11), true);
 });

@@ -251,6 +251,160 @@
       "bytes": 2350093,
       "sha256": "a614b348387dab9f994faa7f77163c3e880f655a16de2b1243c9779b96666dc6"
     },
+    "shared-interview-room": {
+      "assetId": "shared-interview-room",
+      "src": "/art/interview-room-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2159654,
+      "sha256": "a1c9a6226534968f8fb152277cdcbdd2050166d190fe87bbedd6c2617c32f647"
+    },
+    "shared-human-sheep": {
+      "assetId": "shared-human-sheep",
+      "src": "/art/renyang-v1.png",
+      "width": 864,
+      "height": 1821,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 1944113,
+      "sha256": "88885768af17086e895d63171f0a9221ecf80c9cac841bd8e5fc9494698914eb"
+    },
+    "shared-interview-room-damaged": {
+      "assetId": "shared-interview-room-damaged",
+      "src": "/art/chapter-02/interview-room-damaged-v2.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v2",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2327735,
+      "sha256": "f59e2603a1177e9a78455b988ff871da9a2bf59520277d7cee001e4e4c17bb0a"
+    },
+    "shared-harpoon-wall-rig": {
+      "assetId": "shared-harpoon-wall-rig",
+      "src": "/art/chapter-02/harpoon-wall-rig-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2327735,
+      "sha256": "f59e2603a1177e9a78455b988ff871da9a2bf59520277d7cee001e4e4c17bb0a"
+    },
+    "shared-human-snake": {
+      "assetId": "shared-human-snake",
+      "src": "/art/chapter-02/renshe-v1.png",
+      "width": 864,
+      "height": 1820,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 1901699,
+      "sha256": "84410850a6d20168be6ce32140acf76c90068d328241e97ab521a5fb7f2cb5da"
+    },
+    "shared-human-dragon": {
+      "assetId": "shared-human-dragon",
+      "src": "/art/chapter-02/renlong-v1.png",
+      "width": 864,
+      "height": 1821,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2011738,
+      "sha256": "28c2da078bcc346201355993b33d2667417b5e0d144eb07573e3d42eebeff517"
+    },
+    "shared-zodiac-corridor": {
+      "assetId": "shared-zodiac-corridor",
+      "src": "/art/chapter-02/zodiac-corridor-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2293491,
+      "sha256": "4a9e2374b22894fecebdf17b83c93cbba17bbcb1fefeb90dba61b64f6fbd7041"
+    },
     "c3-store-background": {
       "assetId": "c3-store-background",
       "src": "/art/chapter-03/ruined-convenience-store-v1.png",
@@ -624,6 +778,490 @@
       },
       "bytes": 2204662,
       "sha256": "d80fc13c9c80309134f76abb58ccd92b61812437264516b60385a6edd0e23462"
+    },
+    "c9-dog-hotel-corridor": {
+      "assetId": "c9-dog-hotel-corridor",
+      "src": "/art/chapter-09/dog-hotel-corridor-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1937729,
+      "sha256": "77556f722fe445e294707e87f19e87d7654031e8e3bd02acf2723f8df631f302"
+    },
+    "c9-ground-dog": {
+      "assetId": "c9-ground-dog",
+      "src": "/art/chapter-09/ground-dog-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2144517,
+      "sha256": "f7c1b9697ea6979278a5d0f5bb7828919531228a86e08e8d0252b047dcd12d57"
+    },
+    "c9-jiang-ruoxue": {
+      "assetId": "c9-jiang-ruoxue",
+      "src": "/art/chapter-09/jiang-ruoxue-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 1972456,
+      "sha256": "e2cb2b641c7b7c43872706295c83c2c6e8c98529f4a020915a393705891fc5f2"
+    },
+    "c9-a-mu": {
+      "assetId": "c9-a-mu",
+      "src": "/art/chapter-09/a-mu-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2110906,
+      "sha256": "888ade29c8be01d7378c1816bb156e34165b8ddf49265e1351f9788b7b427b67"
+    },
+    "c9-qixia-wounded": {
+      "assetId": "c9-qixia-wounded",
+      "src": "/art/chapter-09/qixia-shoulder-wound-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2116216,
+      "sha256": "74646066d6bad4b8892c687c3d7ca83748e660a3653098d54c3e1bf1f75d20fb"
+    },
+    "c9-old-lu-injured": {
+      "assetId": "c9-old-lu-injured",
+      "src": "/art/chapter-09/old-lu-injured-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2215700,
+      "sha256": "a3b7b7acd719ec09e158cca2bb6c86e1c2145f2f0ee4536a5a99b67d3e1e90df"
+    },
+    "c9-zhang-trauma": {
+      "assetId": "c9-zhang-trauma",
+      "src": "/art/chapter-09/zhang-wet-bloody-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2244627,
+      "sha256": "878941d89f54c2d441ba730d691974a27eb303a9afe2d234cac37fcf8c3b80dc"
+    },
+    "c10-massage-shop": {
+      "assetId": "c10-massage-shop",
+      "src": "/art/chapter-10/massage-shop-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1971747,
+      "sha256": "68a8b6ac66e153ed4034f53d0dc2f274fa942108d5b09bee99c2783103948060"
+    },
+    "c10-heaven-mouth-school": {
+      "assetId": "c10-heaven-mouth-school",
+      "src": "/art/chapter-10/heaven-mouth-school-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1959908,
+      "sha256": "711b25367a934b3f0b845f4884cce9702c6505d58b77e003f349c8e205bc6847"
+    },
+    "c10-police-car": {
+      "assetId": "c10-police-car",
+      "src": "/art/chapter-10/police-car-2010-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2168001,
+      "sha256": "0061535dc4ba088b51f1d03f6dba2bb8c5a1dee0bcb82c495e5e15c0ea3d24ef"
+    },
+    "c10-night-road-taxi": {
+      "assetId": "c10-night-road-taxi",
+      "src": "/art/chapter-10/night-road-taxi-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1891158,
+      "sha256": "aca79da2d06a3e7318b24cc90c7e63fa57e83d4ee146ce984405547e451147b3"
+    },
+    "c10-termination-highway": {
+      "assetId": "c10-termination-highway",
+      "src": "/art/chapter-10/termination-highway-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 2025971,
+      "sha256": "6534b5a2e10a57843a0f6ae7d34697cd410a0f754f521ef6ec209df26b79b06c"
+    },
+    "c10-zhang-huanan": {
+      "assetId": "c10-zhang-huanan",
+      "src": "/art/chapter-10/zhang-huanan-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2135296,
+      "sha256": "166c25ee35f9acb0c2508c8218503ee707aaacbce9b9070dec79ce1ce441d837"
+    },
+    "c10-xiao-liu": {
+      "assetId": "c10-xiao-liu",
+      "src": "/art/chapter-10/xiao-liu-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2160776,
+      "sha256": "f577aea3456ea10ea14ce81842b8569b798fb6dab5dcd271a4b0530c7a5d9cc8"
+    },
+    "c10-chu-tianqiu": {
+      "assetId": "c10-chu-tianqiu",
+      "src": "/art/chapter-10/chu-tianqiu-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2075725,
+      "sha256": "020987b620896c4fff8c8c9f1722fb5bbd2e1d892189b4878424f2be6a43379a"
+    },
+    "c10-yun-yao": {
+      "assetId": "c10-yun-yao",
+      "src": "/art/chapter-10/yun-yao-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 1953878,
+      "sha256": "c54eda11415c25f076f2ea4027f70cbcc16a48681d781604af9d0801a889619e"
+    },
+    "c10-jin-yuanxun": {
+      "assetId": "c10-jin-yuanxun",
+      "src": "/art/chapter-10/jin-yuanxun-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2310793,
+      "sha256": "a0d0111f407b5e4fc25f58c8021cb924a8013b410d087ae6b6bd1a8b9789a69d"
+    },
+    "c10-xu-liunian": {
+      "assetId": "c10-xu-liunian",
+      "src": "/art/chapter-10/xu-liunian-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 4,
+        "right": 7,
+        "bottom": 3,
+        "left": 7
+      },
+      "bytes": 2135589,
+      "sha256": "98c8d89f92d42227931e8483816f0ae641d147e780e28464c696ba5278c87b5a"
+    },
+    "c11-reality-taxi": {
+      "assetId": "c11-reality-taxi",
+      "src": "/art/chapter-11/reality-taxi-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1536300,
+      "sha256": "9beda34949be158f68f79a44cb85e8e3c7c04ac53e647ce7c9a61507e4feeb13"
+    },
+    "c11-lottery-center": {
+      "assetId": "c11-lottery-center",
+      "src": "/art/chapter-11/lottery-center-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1663214,
+      "sha256": "193eb4f4c68725274bc917f839b6d215eb4706683b6fd88645fb296801933a16"
+    },
+    "c11-qingyin-sky-rift": {
+      "assetId": "c11-qingyin-sky-rift",
+      "src": "/art/chapter-11/qingyin-sky-rift-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1911077,
+      "sha256": "30d132582bc7d08cf81d3062427092b4fa3230fe59d0b2232458f12876b8f5b8"
+    },
+    "c11-qixia-apartment": {
+      "assetId": "c11-qixia-apartment",
+      "src": "/art/chapter-11/qixia-apartment-v1.png",
+      "width": 1672,
+      "height": 941,
+      "version": "v1",
+      "provenanceId": "project-generated-companion-art",
+      "generationMode": "ai-generated-original",
+      "referenceIds": [
+        "source-text",
+        "animation-pv",
+        "drama-announcement"
+      ],
+      "safeArea": {
+        "top": 6,
+        "right": 6,
+        "bottom": 8,
+        "left": 6
+      },
+      "bytes": 1811370,
+      "sha256": "6284b8128a44b93592204dea3f913a0d6437415f45e457463437777792698e94"
     }
   }
 }

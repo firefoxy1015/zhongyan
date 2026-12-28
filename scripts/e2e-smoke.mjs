@@ -99,13 +99,27 @@ async function serveStaticFile(request, response, clientDir, pathname) {
   }
   if (!metadata.isFile()) return false;
 
-  response.writeHead(200, {
+  const requestRange = request.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+  const start = requestRange ? Number(requestRange[1]) : 0;
+  const end = requestRange?.[2] ? Math.min(Number(requestRange[2]), metadata.size - 1) : metadata.size - 1;
+  if (requestRange && (start > end || start >= metadata.size)) {
+    response.writeHead(416, { "Content-Range": "bytes */" + metadata.size });
+    response.end();
+    return true;
+  }
+  response.writeHead(requestRange ? 206 : 200, {
     "Cache-Control": decoded.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "public, max-age=3600",
-    "Content-Length": String(metadata.size),
+    "Accept-Ranges": "bytes",
+    ...(requestRange ? { "Content-Range": `bytes ${start}-${end}/${metadata.size}` } : {}),
+    "Content-Length": String(end - start + 1),
     "Content-Type": CONTENT_TYPES.get(path.extname(candidate).toLowerCase()) ?? "application/octet-stream",
   });
   if (request.method === "HEAD") response.end();
-  else createReadStream(candidate).pipe(response);
+  else {
+    const stream = createReadStream(candidate, requestRange ? { start, end } : undefined);
+    response.on("close", () => stream.destroy());
+    stream.on("error", error => response.destroy(error)).pipe(response);
+  }
   return true;
 }
 

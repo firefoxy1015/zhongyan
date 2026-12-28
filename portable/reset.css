@@ -1,0 +1,5 @@
+@import "tailwindcss/preflight.css";
+
+:root { --ink:#d8d0bd; background:#090a0b }
+body { min-width:320px; margin:0 }
+button { font:inherit }

@@ -1,0 +1,762 @@
+{
+  "/art/chapter-02/collapse-shaft-v1.png": {
+    "sha256": "21d0c92b72b8eee8175b272d64a1eaa6fe873993165b1fb05aa0a3f2612665e5",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/collapse-shaft-v1.webp",
+      "bytes": 298224,
+      "sha256": "97f44f4828a689602ffa6accbe1bafcd5e844543fc2bf3d053c423e768edc57f"
+    }
+  },
+  "/art/chapter-02/harpoon-wall-rig-v1.png": {
+    "sha256": "f59e2603a1177e9a78455b988ff871da9a2bf59520277d7cee001e4e4c17bb0a",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/harpoon-wall-rig-v1.webp",
+      "bytes": 388792,
+      "sha256": "af071c58835d8a2c0e334fac1927b714aaccee59b8bd51e93e622a79e396e3d0"
+    }
+  },
+  "/art/chapter-02/interview-room-damaged-v2.png": {
+    "sha256": "f59e2603a1177e9a78455b988ff871da9a2bf59520277d7cee001e4e4c17bb0a",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/interview-room-damaged-v2.webp",
+      "bytes": 388792,
+      "sha256": "af071c58835d8a2c0e334fac1927b714aaccee59b8bd51e93e622a79e396e3d0"
+    }
+  },
+  "/art/chapter-02/renlong-v1.png": {
+    "sha256": "28c2da078bcc346201355993b33d2667417b5e0d144eb07573e3d42eebeff517",
+    "width": 864,
+    "height": 1821,
+    "full": {
+      "path": "/art/display/chapter-02/renlong-v1.webp",
+      "bytes": 269810,
+      "sha256": "b03b7658f10f2c36d38d7494fee81b2db25a730da89d079d150aa5c0db4aafb3"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-02/renlong-v1-s.webp",
+      "bytes": 27820,
+      "sha256": "763e1d2009de56123ef883f3ba5d136a2bc520ce0dd698a820aeee2d68822260"
+    }
+  },
+  "/art/chapter-02/renshe-v1.png": {
+    "sha256": "84410850a6d20168be6ce32140acf76c90068d328241e97ab521a5fb7f2cb5da",
+    "width": 864,
+    "height": 1820,
+    "full": {
+      "path": "/art/display/chapter-02/renshe-v1.webp",
+      "bytes": 247070,
+      "sha256": "8edbf129027692a23a96b30d7441e735ace339f42ae07f7bd1cbb6ac52b2f8d8"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-02/renshe-v1-s.webp",
+      "bytes": 21288,
+      "sha256": "5aadc019dffbad8bc9ea07203e334ee45a43a1590063cffc6eb688188b57fd1a"
+    }
+  },
+  "/art/chapter-02/termination-city-v1.png": {
+    "sha256": "a614b348387dab9f994faa7f77163c3e880f655a16de2b1243c9779b96666dc6",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/termination-city-v1.webp",
+      "bytes": 406018,
+      "sha256": "5c5b3359debe052ecb1028c6232e7c0bebf6661f47fc85c583bc89a4424d8abd"
+    }
+  },
+  "/art/chapter-02/termination-plaza-v1.png": {
+    "sha256": "a614b348387dab9f994faa7f77163c3e880f655a16de2b1243c9779b96666dc6",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/termination-plaza-v1.webp",
+      "bytes": 406018,
+      "sha256": "5c5b3359debe052ecb1028c6232e7c0bebf6661f47fc85c583bc89a4424d8abd"
+    }
+  },
+  "/art/chapter-02/zodiac-corridor-v1.png": {
+    "sha256": "4a9e2374b22894fecebdf17b83c93cbba17bbcb1fefeb90dba61b64f6fbd7041",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-02/zodiac-corridor-v1.webp",
+      "bytes": 366198,
+      "sha256": "ef18073bd260dfa703d19c27f8d7264bbc6dbacf112764c51f5b92050d55af11"
+    }
+  },
+  "/art/chapter-03/ruined-convenience-store-v1.png": {
+    "sha256": "5fb69c99e399cb3e3b81de396bd9e2a5bac475248e6fb2fa1a649de3054885d2",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-03/ruined-convenience-store-v1.webp",
+      "bytes": 367646,
+      "sha256": "ec68c77ef88abb224c047c4b0fac84da15c574cf0cda2b44cc6abee0999177ed"
+    }
+  },
+  "/art/chapter-03/store-clerk-v1.png": {
+    "sha256": "8730ab86fccf30dd1b8cb39de2a920e6c87180450d7dddfcec552cd9e6b32653",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-03/store-clerk-v1.webp",
+      "bytes": 218622,
+      "sha256": "def08003522abcfe44711ffa5323f71db4c1a22627391412445426e8121d426a"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-03/store-clerk-v1-s.webp",
+      "bytes": 27556,
+      "sha256": "f6ee4abaac4ec23fc0e2380f1d1e118acd8bd637ad34b510a464af6a0aa4a66b"
+    }
+  },
+  "/art/chapter-04/human-rat-v1.png": {
+    "sha256": "dacfa4ff574ee4ae64107322760a2ab69729954266fd282b2fd6b3500c7406cd",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-04/human-rat-v1.webp",
+      "bytes": 190124,
+      "sha256": "14b1d6b6c77bc471e0169bc1fb7224b2c28bfd486aa83e1ad30a3ffab49ad4ff"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-04/human-rat-v1-s.webp",
+      "bytes": 23494,
+      "sha256": "192c1072110a4ddcc0d84ebf85562294be36c5a0669215b95d7adfe7fba9de0c"
+    }
+  },
+  "/art/chapter-04/warehouse-v1.png": {
+    "sha256": "8f7b829f92654ae971200b29a27b4192853886e6722c92446cbd39e804a886ab",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-04/warehouse-v1.webp",
+      "bytes": 213860,
+      "sha256": "3fc8b733a190386b0a93accd7f39a6877ec9368426e796207f2b46550c96fe7b"
+    }
+  },
+  "/art/chapter-04/zhuque-v1.png": {
+    "sha256": "328c18940680f3b770ca9ccd0e534bf3000b22716b11e4a204d2e37a4afa04c8",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-04/zhuque-v1.webp",
+      "bytes": 295150,
+      "sha256": "18a597389123d54885e6337a930343ad611136a7ff2fa7380f635db6761926bc"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-04/zhuque-v1-s.webp",
+      "bytes": 36754,
+      "sha256": "f2c0564da74297e95107ba30bbe449e25d764e364a78b680c0188c5db7616117"
+    }
+  },
+  "/art/chapter-05/ground-ox-v1.png": {
+    "sha256": "aef7c9c796eb6bc5b43b5f5522d766bd7ae17ca7166d57670bfbf91eef7f22cc",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-05/ground-ox-v1.webp",
+      "bytes": 168172,
+      "sha256": "d9a79f6fa26bcc5b654f6c00423f35c0503b689cd811d6473d6a2837d2d70cde"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-05/ground-ox-v1-s.webp",
+      "bytes": 23024,
+      "sha256": "91da8bae957c5ce33179059b7cfbd2da588575d96f0fdcd59de83ee697f0e37c"
+    }
+  },
+  "/art/chapter-05/underground-arena-v1.png": {
+    "sha256": "82ab9c2bbbc2bed366493052b20d564185f3df4e88297103db17ee80567dd0fa",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-05/underground-arena-v1.webp",
+      "bytes": 438808,
+      "sha256": "f5c358e75ca2fd67a59f1bc92e7f8652205d87ed0d6557ee92994dce6248ccee"
+    }
+  },
+  "/art/chapter-05/zhang-shan-v1.png": {
+    "sha256": "b406e5da1fcde116ea46b2e75bb369c4026a7639da960b817775368ee69b9f9e",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-05/zhang-shan-v1.webp",
+      "bytes": 211852,
+      "sha256": "ec3aaa5bf263743bd6bc03d2d1fedb1699785336199444fa5e161d1d97ba50ca"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-05/zhang-shan-v1-s.webp",
+      "bytes": 29130,
+      "sha256": "d79885019e72545dfef08e0f90a8c4d8475290a17ed45354170382476e53bbb6"
+    }
+  },
+  "/art/chapter-06/abandoned-restaurant-v1.png": {
+    "sha256": "9734e4b8c1957d70eed5e736ebb2e4d45734c4965eb1ec2b89225fa7bdcfa7d4",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-06/abandoned-restaurant-v1.webp",
+      "bytes": 301102,
+      "sha256": "ab7b01c25a6f1af8099d7f65d9360802be3130c9b9468291f0b8a92100825c57"
+    }
+  },
+  "/art/chapter-06/xiaoxiao-v1.png": {
+    "sha256": "d0aacb3135f79626ec52d18903d84e0c8f5e1a3b78b83dd78e07b2f103ba7676",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-06/xiaoxiao-v1.webp",
+      "bytes": 209444,
+      "sha256": "23c6e983d9b1ab81f282d6880ea9caad162751e26662611aec666f128fb1c717"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-06/xiaoxiao-v1-s.webp",
+      "bytes": 33714,
+      "sha256": "357fec8f75490723fa70e87b47264d30aaae4d2fe0a677acf8992be471e9dc88"
+    }
+  },
+  "/art/chapter-07/go-club-v1.png": {
+    "sha256": "15fcc3fe71c87b77259ce481e873dcb052fd45f6fbb25f87e764c38e89bd7f21",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-07/go-club-v1.webp",
+      "bytes": 204368,
+      "sha256": "a27b7459ed85019cfe479f5e5d2db8e08b1850ab8015470b77e53fea04504e89"
+    }
+  },
+  "/art/chapter-07/human-pig-unmasked-v1.png": {
+    "sha256": "ef261344f5159fc97115b33c04807ccfef6792f07d4541cfe1e034310f9d6e9e",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-07/human-pig-unmasked-v1.webp",
+      "bytes": 200408,
+      "sha256": "35b65d3055dfccb4caf7d77a953c6c472c440ecff8db9c4d5e3653dedba86f5c"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-07/human-pig-unmasked-v1-s.webp",
+      "bytes": 24858,
+      "sha256": "2e531ef8f5b251ceaa63e76620d845684af416de6a1e1b3bfb23bee29266215f"
+    }
+  },
+  "/art/chapter-07/human-pig-v1.png": {
+    "sha256": "125bb13fe112c08ee67ee7f6269e8b8004ca17b250274066504d8a78918753c4",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-07/human-pig-v1.webp",
+      "bytes": 175464,
+      "sha256": "b312e24794269db03e3ec8973eebefbf22c0c153556bd55d4c7e064b9fce0555"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-07/human-pig-v1-s.webp",
+      "bytes": 29574,
+      "sha256": "342d57c0c85bbee0f1d495f733d2ec194ddff9737e149a8ca90263257be5b484"
+    }
+  },
+  "/art/chapter-07/old-lu-v1.png": {
+    "sha256": "4484164d9acb676e2c84fb4ea57335045d0795c6215aa2acc8a10c86f71702ba",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-07/old-lu-v1.webp",
+      "bytes": 275746,
+      "sha256": "fcb63fa0e0aa21d628cd4ce461751467db22c6b22ccd18487b96fc3a3a4b2931"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-07/old-lu-v1-s.webp",
+      "bytes": 45200,
+      "sha256": "e8f8056485132181958b0ee903a76d2a5dfcef6247683b7466b4bc4d547a0ec9"
+    }
+  },
+  "/art/chapter-08/human-pig-mask-v1.png": {
+    "sha256": "25bf8238be71979539ed651654025b19ba86737badb44553426b82436dff4c1d",
+    "width": 1254,
+    "height": 1254,
+    "full": {
+      "path": "/art/display/chapter-08/human-pig-mask-v1.webp",
+      "bytes": 181132,
+      "sha256": "a7d68e38f5fb57f255b0659bcc59f78753009bf0c880e881db178794e5b6281a"
+    }
+  },
+  "/art/chapter-08/human-rabbit-v1.png": {
+    "sha256": "d80fc13c9c80309134f76abb58ccd92b61812437264516b60385a6edd0e23462",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-08/human-rabbit-v1.webp",
+      "bytes": 282390,
+      "sha256": "0381ce7c29bc16aad511001669e5d0723e6bf5cfa36c0251728df30bf053ec33"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-08/human-rabbit-v1-s.webp",
+      "bytes": 41640,
+      "sha256": "d783ddeb9bf0bce798f3188215d9861fe61c2036fdb90f570fe140119fcbc76d"
+    }
+  },
+  "/art/chapter-08/rabbit-escape-room-v1.png": {
+    "sha256": "501ccb42328efab48e96fc5bdb44932c4cbafc2dbfd43f76b5192c898e076486",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-08/rabbit-escape-room-v1.webp",
+      "bytes": 428416,
+      "sha256": "fcaa774dc232674eaa73466ba61a24a1365f555bd43f05d3ef6ceb228cc25830"
+    }
+  },
+  "/art/chapter-09/a-mu-v1.png": {
+    "sha256": "888ade29c8be01d7378c1816bb156e34165b8ddf49265e1351f9788b7b427b67",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/a-mu-v1.webp",
+      "bytes": 252218,
+      "sha256": "3afe35618bc5eabc9cf497c25a3075eee91fd38fa275cce4bf6430f57e858b24"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/a-mu-v1-s.webp",
+      "bytes": 33128,
+      "sha256": "5580a2d73c4ebd5d0c58bf91548dc0e6bc4954fa49f5a1591ef4463cd80ad1bd"
+    }
+  },
+  "/art/chapter-09/dog-hotel-corridor-v1.png": {
+    "sha256": "77556f722fe445e294707e87f19e87d7654031e8e3bd02acf2723f8df631f302",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-09/dog-hotel-corridor-v1.webp",
+      "bytes": 245590,
+      "sha256": "db6926bb918bdac7d256a87a5d03332dfe62ee054a05c3cf9250570073c33016"
+    }
+  },
+  "/art/chapter-09/ground-dog-v1.png": {
+    "sha256": "f7c1b9697ea6979278a5d0f5bb7828919531228a86e08e8d0252b047dcd12d57",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/ground-dog-v1.webp",
+      "bytes": 285324,
+      "sha256": "d49a4ff71a976eab0b597622f91637cf9a4914443c27a500d2ad8917a4a36a18"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/ground-dog-v1-s.webp",
+      "bytes": 37268,
+      "sha256": "1bd0dd44ff2926c88ef1b334a9c78689016c0452e770f0341e6c0789ee4b80d2"
+    }
+  },
+  "/art/chapter-09/jiang-ruoxue-v1.png": {
+    "sha256": "e2cb2b641c7b7c43872706295c83c2c6e8c98529f4a020915a393705891fc5f2",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/jiang-ruoxue-v1.webp",
+      "bytes": 235042,
+      "sha256": "c2af34fee7fd2470d5f5093dacc3e12c995fd5410b4e5e6bf73ae1d8e6afe7cd"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/jiang-ruoxue-v1-s.webp",
+      "bytes": 40574,
+      "sha256": "197c6b3ce6d92cc2cee4a68c40a79ad2b81a5d24a3db2dd3b30598a83e1ab6f8"
+    }
+  },
+  "/art/chapter-09/old-lu-injured-v1.png": {
+    "sha256": "a3b7b7acd719ec09e158cca2bb6c86e1c2145f2f0ee4536a5a99b67d3e1e90df",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/old-lu-injured-v1.webp",
+      "bytes": 271228,
+      "sha256": "8bf892c103dc97f263c33cfd686cf1f25cfa07bbe37246f5ae78ce75d3204248"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/old-lu-injured-v1-s.webp",
+      "bytes": 38708,
+      "sha256": "c79d0bc88b9ccf7ff833ea4521d23cfe74fd6aa66f1aa594c9c802467f5761a3"
+    }
+  },
+  "/art/chapter-09/qixia-shoulder-wound-v1.png": {
+    "sha256": "74646066d6bad4b8892c687c3d7ca83748e660a3653098d54c3e1bf1f75d20fb",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/qixia-shoulder-wound-v1.webp",
+      "bytes": 200074,
+      "sha256": "b433d4a10dd8518e2d29ae06f3e2b37ad32f9c4455d75f2d24dae23829833519"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/qixia-shoulder-wound-v1-s.webp",
+      "bytes": 26292,
+      "sha256": "a6c03b9cb6a447d6f2b1e66f8bf3fee9d9cd3b4fe4d6e8b7ab225a85166f8057"
+    }
+  },
+  "/art/chapter-09/zhang-wet-bloody-v1.png": {
+    "sha256": "878941d89f54c2d441ba730d691974a27eb303a9afe2d234cac37fcf8c3b80dc",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-09/zhang-wet-bloody-v1.webp",
+      "bytes": 281984,
+      "sha256": "f3ce589cb691c6342509e5a77aa7ad6b7bc21574f3606fb4a5d5700182d9d59c"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-09/zhang-wet-bloody-v1-s.webp",
+      "bytes": 30210,
+      "sha256": "52c76c813f26f50876dfda5a57a35ecd9ffd8157a961534811ba764f6e553e9b"
+    }
+  },
+  "/art/chapter-10/chu-tianqiu-v1.png": {
+    "sha256": "020987b620896c4fff8c8c9f1722fb5bbd2e1d892189b4878424f2be6a43379a",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/chu-tianqiu-v1.webp",
+      "bytes": 214258,
+      "sha256": "ee0e62f5c2ddaa53c83863d171f95e828a80cf04720ef0545558bebb6343d759"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/chu-tianqiu-v1-s.webp",
+      "bytes": 31532,
+      "sha256": "9ddfc0d793e71929f4fe428d2ae2fe66e5b4bb2318205a3bec405c17f1184af1"
+    }
+  },
+  "/art/chapter-10/heaven-mouth-school-v1.png": {
+    "sha256": "711b25367a934b3f0b845f4884cce9702c6505d58b77e003f349c8e205bc6847",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-10/heaven-mouth-school-v1.webp",
+      "bytes": 240690,
+      "sha256": "f8b7f84f42d74e9751353bd91464358597ea392189b541b93c5b546c9cc522d4"
+    }
+  },
+  "/art/chapter-10/jin-yuanxun-v1.png": {
+    "sha256": "a0d0111f407b5e4fc25f58c8021cb924a8013b410d087ae6b6bd1a8b9789a69d",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/jin-yuanxun-v1.webp",
+      "bytes": 287078,
+      "sha256": "e0f13953c1d9c12d972b7f1ab5477a34a83a71871e895cbde4febe67af96772a"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/jin-yuanxun-v1-s.webp",
+      "bytes": 44830,
+      "sha256": "53a92e2f52dd9dea9ea1cba95044305db2eef9e2d74f90a8334f7f2df8cf7a8d"
+    }
+  },
+  "/art/chapter-10/massage-shop-v1.png": {
+    "sha256": "68a8b6ac66e153ed4034f53d0dc2f274fa942108d5b09bee99c2783103948060",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-10/massage-shop-v1.webp",
+      "bytes": 256354,
+      "sha256": "204d4d476b7004a6398930f6726349680742a6a68f052c18c02b8c70a74a203f"
+    }
+  },
+  "/art/chapter-10/night-road-taxi-v1.png": {
+    "sha256": "aca79da2d06a3e7318b24cc90c7e63fa57e83d4ee146ce984405547e451147b3",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-10/night-road-taxi-v1.webp",
+      "bytes": 246198,
+      "sha256": "f2af4832475419d4c4e974ec42a16c5f5909f02e462d194358c0310c6fc7744f"
+    }
+  },
+  "/art/chapter-10/police-car-2010-v1.png": {
+    "sha256": "0061535dc4ba088b51f1d03f6dba2bb8c5a1dee0bcb82c495e5e15c0ea3d24ef",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-10/police-car-2010-v1.webp",
+      "bytes": 271830,
+      "sha256": "229608666dd8dec79bdcf1a5bb7fb0193b19f348f85f4c6893abc93b7bc9cc1f"
+    }
+  },
+  "/art/chapter-10/termination-highway-v1.png": {
+    "sha256": "6534b5a2e10a57843a0f6ae7d34697cd410a0f754f521ef6ec209df26b79b06c",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-10/termination-highway-v1.webp",
+      "bytes": 270792,
+      "sha256": "43aafe152a5b81b98d43a4f8f9c876e91b6c5eb893a51cd54f5afa5017739a51"
+    }
+  },
+  "/art/chapter-10/xiao-liu-v1.png": {
+    "sha256": "f577aea3456ea10ea14ce81842b8569b798fb6dab5dcd271a4b0530c7a5d9cc8",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/xiao-liu-v1.webp",
+      "bytes": 238502,
+      "sha256": "5c9cd2aae4f71d150f13fb79a27b64559825ce2ba3b384b383a0d75a27dc89f7"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/xiao-liu-v1-s.webp",
+      "bytes": 33554,
+      "sha256": "c1eb9fc8b3515eb5755a86e0a6c2f8cf7083cc5cdcdd6d27cea08467e3d3c8f7"
+    }
+  },
+  "/art/chapter-10/xu-liunian-v1.png": {
+    "sha256": "98c8d89f92d42227931e8483816f0ae641d147e780e28464c696ba5278c87b5a",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/xu-liunian-v1.webp",
+      "bytes": 257468,
+      "sha256": "7729e45afd4a471a9c58286331b3ddf84c027c70453cd39bb89900ca9366eea9"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/xu-liunian-v1-s.webp",
+      "bytes": 32300,
+      "sha256": "c8b17f118008f90fa729dd6e9862ff43ac4719e8227171352e5ace4d7b7c414b"
+    }
+  },
+  "/art/chapter-10/yun-yao-v1.png": {
+    "sha256": "c54eda11415c25f076f2ea4027f70cbcc16a48681d781604af9d0801a889619e",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/yun-yao-v1.webp",
+      "bytes": 179638,
+      "sha256": "d48fcd88b26f2ff812f146593a848e96d590547993c86d1fb01bb6734c10fd77"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/yun-yao-v1-s.webp",
+      "bytes": 29834,
+      "sha256": "efdb12c2a79b829428f11f1a46d5e554439254ab760fc4ddc7bdd9d78967bdd0"
+    }
+  },
+  "/art/chapter-10/zhang-huanan-v1.png": {
+    "sha256": "166c25ee35f9acb0c2508c8218503ee707aaacbce9b9070dec79ce1ce441d837",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/chapter-10/zhang-huanan-v1.webp",
+      "bytes": 221552,
+      "sha256": "28eff8b116715282061bec0072c247b308cd83676a4984ea4093760fc575d143"
+    },
+    "thumb": {
+      "path": "/art/display/chapter-10/zhang-huanan-v1-s.webp",
+      "bytes": 22230,
+      "sha256": "1650a75bb1f86f398bda5113964751cdb64666f947675ce7afab5a12f497be2a"
+    }
+  },
+  "/art/chapter-11/lottery-center-v1.png": {
+    "sha256": "193eb4f4c68725274bc917f839b6d215eb4706683b6fd88645fb296801933a16",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-11/lottery-center-v1.webp",
+      "bytes": 149894,
+      "sha256": "0d51b108adb950d7578a9dc8a3bfdfc6d7894e8a73b54a33988374c423b2e8a3"
+    }
+  },
+  "/art/chapter-11/qingyin-sky-rift-v1.png": {
+    "sha256": "30d132582bc7d08cf81d3062427092b4fa3230fe59d0b2232458f12876b8f5b8",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-11/qingyin-sky-rift-v1.webp",
+      "bytes": 211624,
+      "sha256": "c5d366ea90234c5dd7d798a1a20fd683c5e1d8bc11bf8eec3062cbb752fd0c4f"
+    }
+  },
+  "/art/chapter-11/qixia-apartment-v1.png": {
+    "sha256": "6284b8128a44b93592204dea3f913a0d6437415f45e457463437777792698e94",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-11/qixia-apartment-v1.webp",
+      "bytes": 188210,
+      "sha256": "bf2e5e677affff4d5f3a3480ec8b72a6d0dadda86e541cbb14124fa96685383e"
+    }
+  },
+  "/art/chapter-11/reality-taxi-v1.png": {
+    "sha256": "9beda34949be158f68f79a44cb85e8e3c7c04ac53e647ce7c9a61507e4feeb13",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/chapter-11/reality-taxi-v1.webp",
+      "bytes": 123702,
+      "sha256": "5c17b4cb649ec5f9b9d5b4d9c69aade23bd5f54f4a050296aa647dbfbff2b13b"
+    }
+  },
+  "/art/hanyimo-v1.png": {
+    "sha256": "8f968f3598d69d49cb2a0642aa1a70a5f859a48d3d0fdcebf54f91d15381d4c8",
+    "width": 1023,
+    "height": 1537,
+    "full": {
+      "path": "/art/display/hanyimo-v1.webp",
+      "bytes": 181912,
+      "sha256": "935977d5ab64b7bdee90eef52acaa8be832d7a84162d17013b55956cb6f7bbbb"
+    },
+    "thumb": {
+      "path": "/art/display/hanyimo-v1-s.webp",
+      "bytes": 26154,
+      "sha256": "910ffca8b5089c3ee4d3955254fc1b97ae86a594d9825a784f1fdcedb356485f"
+    }
+  },
+  "/art/interview-room-v1.png": {
+    "sha256": "a1c9a6226534968f8fb152277cdcbdd2050166d190fe87bbedd6c2617c32f647",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/interview-room-v1.webp",
+      "bytes": 334046,
+      "sha256": "80b2d5c9f0a97ca883d63a8408ee1753983da2642d020829dca09661254c5e74"
+    }
+  },
+  "/art/liar-tableau-v1.png": {
+    "sha256": "48adeefce23c93f950a35ac915dcc1247c4761b0ce4c2a9aa2ac979f87158750",
+    "width": 1672,
+    "height": 941,
+    "full": {
+      "path": "/art/display/liar-tableau-v1.webp",
+      "bytes": 329952,
+      "sha256": "eb9dd836fc7c304835bc042699c1a76b1d5f0c45b6f40fabb7a67bcd988522a5"
+    }
+  },
+  "/art/linqin-v1.png": {
+    "sha256": "fc34bcad530cb982844874493e4d7cc3510fb7996262a3302a717595c46ad96f",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/linqin-v1.webp",
+      "bytes": 160176,
+      "sha256": "dff4b63b9aa9446d3f66f8dc3ee754f39210305534b3af6e8978742853b8a00b"
+    },
+    "thumb": {
+      "path": "/art/display/linqin-v1-s.webp",
+      "bytes": 23798,
+      "sha256": "bef95c1f22d9f64d6c98d0bd1432aa376fc4c3ec817697d34c71fbbd2e3be5c6"
+    }
+  },
+  "/art/lishangwu-v1.png": {
+    "sha256": "dee214e027ca719bba1d5609f67b4db2c67221e1709c59cbdb076e5cad7ca397",
+    "width": 864,
+    "height": 1821,
+    "full": {
+      "path": "/art/display/lishangwu-v1.webp",
+      "bytes": 225248,
+      "sha256": "abc5f4b87d9381cb6677008c6e4cb5a0bb530c6de7c09988bb74ffc7cd5ca745"
+    },
+    "thumb": {
+      "path": "/art/display/lishangwu-v1-s.webp",
+      "bytes": 22174,
+      "sha256": "0338bb39006b6f7fea1a4f1714e8ae7877309ec2c7ba204b2518dced27594569"
+    }
+  },
+  "/art/qiaojiajin-v1.png": {
+    "sha256": "9f1a0db72f59290b9cae974dc7b6f1c23c18c7e49255c0d4d3eeda89d3a72426",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/qiaojiajin-v1.webp",
+      "bytes": 214794,
+      "sha256": "2e48ad264495571e1a8a0ff0c5b35430b55dd9261daf990054b66e284e4446c7"
+    },
+    "thumb": {
+      "path": "/art/display/qiaojiajin-v1-s.webp",
+      "bytes": 30064,
+      "sha256": "e90280ab5c67288f7a637452cac1ad411a239874e297509d74a36cbdb44e6295"
+    }
+  },
+  "/art/qixia-v1.png": {
+    "sha256": "6f3051f55f1a4d25f4509bdeafd60159cd3eeb94b7575e66f298316d22e7390a",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/qixia-v1.webp",
+      "bytes": 192442,
+      "sha256": "fa94bf6d6aab71a21d352842005b8403ea5799e1b0fdb8c9d92f0a5d849c0296"
+    },
+    "thumb": {
+      "path": "/art/display/qixia-v1-s.webp",
+      "bytes": 24892,
+      "sha256": "c4cbe0da77faaf2f03b6968d1f656881268b0e4ac4e038dbfc22b9fd265fc651"
+    }
+  },
+  "/art/renyang-v1.png": {
+    "sha256": "88885768af17086e895d63171f0a9221ecf80c9cac841bd8e5fc9494698914eb",
+    "width": 864,
+    "height": 1821,
+    "full": {
+      "path": "/art/display/renyang-v1.webp",
+      "bytes": 215610,
+      "sha256": "d94506f0886e6568c7b022fcf48375d5d494ab5d622b622cbc810bbe10a85680"
+    },
+    "thumb": {
+      "path": "/art/display/renyang-v1-s.webp",
+      "bytes": 22892,
+      "sha256": "45c891cd17d1964ab920e985ec0387161f0c970025fb33a91671290fe2ea9aa5"
+    }
+  },
+  "/art/tiantian-v2.png": {
+    "sha256": "644b6c9241c9066b591a6ca15fd83f8c4c004475cd5e7ef88f3d789dc984d6fe",
+    "width": 1086,
+    "height": 1448,
+    "full": {
+      "path": "/art/display/tiantian-v2.webp",
+      "bytes": 202224,
+      "sha256": "c52c673623d807bd1f3bb12a29687fd6c640f756075716915aec61e90ab543ff"
+    },
+    "thumb": {
+      "path": "/art/display/tiantian-v2-s.webp",
+      "bytes": 33520,
+      "sha256": "c33a33ea95d6e7d9452e96c67b5dedb800d359be0a0a3156ab1f7fa3c3714227"
+    }
+  },
+  "/art/xiaoran-v1.png": {
+    "sha256": "14ceafefa77a7ff219dd36bad56c8e21255d0218b09956db97a65e770479054d",
+    "width": 864,
+    "height": 1821,
+    "full": {
+      "path": "/art/display/xiaoran-v1.webp",
+      "bytes": 218838,
+      "sha256": "068726b44f55dd6c04911fdd0b94ca9d1d368c73bbda89aa3ff93d8f46099d13"
+    },
+    "thumb": {
+      "path": "/art/display/xiaoran-v1-s.webp",
+      "bytes": 19860,
+      "sha256": "b531874b02f75a850aba401e8126081d95303fd737437bc31a6979121921d87e"
+    }
+  },
+  "/art/zhangchenze-v1.png": {
+    "sha256": "5215f0023a4c143b1481135c327569308012f749906f2c9783c2ccfd67874ece",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/zhangchenze-v1.webp",
+      "bytes": 235444,
+      "sha256": "3add4f3d75b4d1f05ed68efb3a94a96426cf8ab485a1e441492f9c40b15503c3"
+    },
+    "thumb": {
+      "path": "/art/display/zhangchenze-v1-s.webp",
+      "bytes": 25698,
+      "sha256": "8e7560198b1836aa7e55986d419fa3daae76d563750dd25c3edda8e3d292bdb6"
+    }
+  },
+  "/art/zhaohaibo-v1.png": {
+    "sha256": "f14c02c57a7fbd0da6371df34894e3e9a046d44cf35c2d1638e186443a19d1b5",
+    "width": 1024,
+    "height": 1536,
+    "full": {
+      "path": "/art/display/zhaohaibo-v1.webp",
+      "bytes": 222698,
+      "sha256": "b0f2338a8c5013440ae266d410512433ef7d7b5d0588f91a63eec599f653f664"
+    },
+    "thumb": {
+      "path": "/art/display/zhaohaibo-v1-s.webp",
+      "bytes": 31204,
+      "sha256": "519ba724d6eff72d201997ce38ddcc043081267990bc3019476be9c8ba396d63"
+    }
+  }
+}

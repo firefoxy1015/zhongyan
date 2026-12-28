@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./game/game.css";
 
 export const metadata: Metadata = {
   title: "十日终焉：单机剧情 RPG",

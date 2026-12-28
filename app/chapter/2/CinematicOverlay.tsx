@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { texture } from "../../game/art";
 import { useEffect, useState } from "react";
 import { ANIMATION_SPECS } from "../../lib/chapter-two/animation.ts";
 import { assetFor } from "../../lib/chapter-two/assets.ts";
@@ -19,7 +20,7 @@ const MASK_LINES = [
 
 function FullAsset({ assetId, contain = false }: { assetId: Parameters<typeof assetFor>[0]; contain?: boolean }) {
   const asset = assetFor(assetId);
-  return <Image alt="" className={contain ? styles.cinematicContain : styles.cinematicCover} fill sizes="100vw" src={asset.src} unoptimized />;
+  return <Image alt="" className={contain ? styles.cinematicContain : styles.cinematicCover} fill sizes="100vw" src={texture(asset.src)} unoptimized />;
 }
 
 function AnimationVisual({ animationId }: { animationId: ChapterTwoAnimationId }) {

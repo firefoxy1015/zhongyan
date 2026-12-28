@@ -3,6 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { storyChapterSpec } from "../app/lib/story-chapters/canon.ts";
+import { chapterPath, prepareTestChapter, readJourney } from "../app/lib/journey.ts";
 import { STORY_CHAPTER_IDS } from "../app/lib/story-chapters/types.ts";
 
 async function render(path = "/", env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } }) {
@@ -24,12 +25,12 @@ test("server-renders the solo liar investigation entry", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>十日终焉：单机剧情 RPG<\/title>/i);
-  assert.match(html, /说谎者/);
-  assert.match(html, /女娲游戏\s*\/\s*第一场/);
-  assert.match(html, /九个人依次讲述最后发生的事/);
-  assert.match(html, /翻开身份牌/);
-  assert.match(html, /点此开启紧迫声场/);
-  assert.match(html, /有且只有一个说谎者/);
+  assert.match(html, /开始游戏/);
+  assert.match(html, /章节目录/);
+  assert.match(html, /游戏设置/);
+  assert.match(html, /inscription-v1.webp/);
+  assert.match(html, /开启声音/);
+  assert.doesNotMatch(html, /你的身份|有且只有一个说谎者/);
   assert.doesNotMatch(html, /创建\s*\/\s*加入真人房/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Building your site/i);
 });
@@ -52,66 +53,63 @@ test("keeps a clearly warned chapter debug portal on the homepage", async () => 
 
   assert.match(html, /测试人员调试入口/);
   assert.match(html, /普通用户请勿点击/);
-  assert.match(html, /直接进入第一章/);
-  assert.match(html, /直接进入第二章/);
-  assert.match(html, /直接进入第三章/);
-  assert.match(html, /直接进入第四章/);
-  assert.match(html, /直接进入第五章/);
-  assert.match(html, /直接进入第六章/);
-  assert.match(html, /直接进入第七章/);
-  assert.match(html, /直接进入第八章/);
-  assert.match(pageSource, /markChapterOneComplete\(window\.localStorage\)/);
-  assert.match(pageSource, /createFreshChapterTwoSave\(window\.localStorage\)/);
-  assert.match(pageSource, /STORY_CHAPTER_IDS\.map/);
-  assert.equal((pageSource.match(/<ChapterDebugPortal \/>/g) ?? []).length, 1);
-  assert.match(
-    pageSource,
-    /if \(screen === "identity"\)[\s\S]*?<ChapterDebugPortal \/>[\s\S]*?if \(screen === "vote"\)/,
-  );
-  assert.doesNotMatch(html, /假如我的下一个问题是你会不会拉下拉杆/);
+  assert.doesNotMatch(html, /直接进入第一章/);
+  assert.match(pageSource, /prepareTestChapter\(gameStorage\(true\), id\)/);
+  assert.match(pageSource, /chapterPath\(id, true, true\)/);
+  const entries = new Map();
+  const trial = {getItem:k=>entries.get(k) ?? null, setItem:(k,v)=>entries.set(k,v)};
+  prepareTestChapter(trial, 11);
+  assert.equal(readJourney(trial).unlocked.includes(11), true);
+  assert.equal(readJourney({getItem:()=>null}).unlocked.includes(11), false);
 });
 
-test("server-renders the second chapter entry before the local solo save is hydrated", async () => {
-  const response = await render("/chapter/2");
-  assert.equal(response.status, 200);
-  const html = await response.text();
-  assert.match(html, /正在读取单机档案/);
-});
-
-test("server-renders chapters three through eight before local saves hydrate", async () => {
-  for (const chapterId of STORY_CHAPTER_IDS) {
-    const path = `/chapter/${chapterId}`;
-    const response = await render(path);
+test("server-renders both opening chapters without unearned identity or spoilers", async () => {
+  for (const id of [1,2]) {
+    const response = await render("/chapter/"+id);
     assert.equal(response.status, 200);
-    assert.match(await response.text(), /正在读取单机档案/);
+    const html = await response.text();
+    assert.match(html, /返回终焉之地/);
+    assert.doesNotMatch(html, /你的身份|九张白纸，一个名字/);
   }
 });
 
-test("chapter completion links start the next chapter instead of reopening its completed save", async () => {
-  const [sharedChapterSource, chapterTwoSource] = await Promise.all([
-    readFile(new URL("../app/chapter/StoryChapterGame.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/chapter/2/ChapterTwoGame.tsx", import.meta.url), "utf8"),
-  ]);
-  assert.match(chapterTwoSource, /href="\/chapter\/3\?fresh=1"/);
-  assert.match(sharedChapterSource, /nextChapterId\}\?fresh=1/);
-  assert.match(sharedChapterSource, /freshStartRequested[\s\S]*?createFreshStoryChapterSave/);
-  assert.equal(storyChapterSpec(5).nextChapterId, 6);
-
-  const response = await render("/chapter/3?fresh=1");
-  assert.equal(response.status, 200);
-  assert.match(await response.text(), /正在读取单机档案/);
+test("server-renders chapters three through eleven before local saves hydrate", async () => {
+  for (const id of STORY_CHAPTER_IDS) {
+    const response = await render("/chapter/"+id);
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /返回终焉之地/);
+  }
 });
 
-test("shared story UI explains risk, renders the full dao ledger, and locks early animation skips", async () => {
-  const source = await readFile(new URL("../app/chapter/StoryChapterGame.tsx", import.meta.url), "utf8");
+test("chapter completion links start the next chapter with the correct save scope", async () => {
+  for (let chapter=2;chapter<=11;chapter++) {
+    assert.equal(chapterPath(chapter,true,false),"/chapter/"+chapter+"?fresh=1");
+    assert.equal(chapterPath(chapter,true,true),"/chapter/"+chapter+"?fresh=1&trial=1");
+    assert.equal(chapterPath(chapter,false,false),"/chapter/"+chapter);
+  }
+  for (const id of STORY_CHAPTER_IDS) assert.equal(storyChapterSpec(id).nextChapterId, id===11 ? undefined : id+1);
+  const response = await render("/chapter/3?fresh=1");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /返回终焉之地/);
+  const source = await readFile(new URL("../app/game/Adventure.tsx",import.meta.url),"utf8");
+  assert.match(source,/chapterPath\(next,true,stage\.trial\)/);
+});
 
-  assert.match(source, /先观察，再推演，最后推进正史/);
-  assert.match(source, /错误项会在原位置写明错因，不会只扣压力/);
+test("shared story UI explains risk, distinguishes Dao accounts, and locks early animation skips", async () => {
+  const source = await readFile(new URL("../app/chapter/StoryChapterGame.tsx", import.meta.url), "utf8");
+  const surface = await readFile(new URL("../app/game/Adventure.tsx", import.meta.url), "utf8");
+  assert.match(source, /先查看现场发光的标记/);
+  assert.match(source, /一般失误会标出冲突和原因/);
+  assert.match(source, /到达上限会死亡/);
   assert.match(source, /state\.daoLedger/);
-  assert.match(source, /<StoryChapterSession chapterId=\{chapterId\} key=\{chapterId\} \/>/);
-  assert.match(source, /animation\.skippableAfterMs/);
-  assert.match(source, /disabled=\{!canSkip\}/);
-  assert.doesNotMatch(source, /state\.daoCount|completionDaoCount/);
+  for (const name of ["liZhang","oldLu","qixiaParty","interviewGroup","rewardBag","burned"]) assert.ok(source.includes(name));
+  assert.match(surface, /data-portrait-count/);
+  assert.match(surface, /data-portrait-index/);
+  assert.match(source, /<StoryChapterSession key=\{chapterId\}/);
+  const cinematic = await readFile(new URL("../app/chapter/StoryCinematic.tsx", import.meta.url), "utf8");
+  assert.match(source, /<StoryCinematic/);
+  assert.match(cinematic, /animation\.skippableAfterMs/);
+  assert.match(cinematic, /disabled=\{!canSkip\}/);
 });
 
 test("ships the full first-trial visual set", async () => {
@@ -136,28 +134,34 @@ test("ships the full first-trial visual set", async () => {
 
   await Promise.all(assets.map((asset) => access(new URL(`../public/art/${asset}`, import.meta.url))));
 
-  const pageSource = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
-  const globalCss = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const pageSource = await readFile(new URL("../app/chapter/1/ChapterOneGame.tsx", import.meta.url), "utf8");
+  const chapterCss = await readFile(new URL("../app/chapter/1/chapter-one.module.css", import.meta.url), "utf8");
   const voiceProfiles = await readFile(new URL("../app/lib/testimony-speech.ts", import.meta.url), "utf8");
 
-  assert.match(pageSource, /fetchPriority="high"/);
-  assert.match(pageSource, /height=\{activeVoice\.portraitHeight\}/);
-  assert.match(pageSource, /width=\{activeVoice\.portraitWidth\}/);
-  assert.match(globalCss, /\.witness-portrait\s*\{[\s\S]*?grid-template-rows:\s*minmax\(0,\s*1fr\)\s+auto;/);
-  const portraitImageBlocks = [...globalCss.matchAll(/\.witness-portrait img\s*\{([^}]*)\}/g)];
-  assert.ok(portraitImageBlocks.length >= 2);
-  for (const [, block] of portraitImageBlocks) assert.doesNotMatch(block, /(?:^|\n)\s*height:\s*0;/);
+  assert.match(pageSource, /loading="eager"/);
+  assert.match(pageSource, /height=\{voice\.portraitHeight\}/);
+  assert.match(pageSource, /width=\{voice\.portraitWidth\}/);
+  assert.match(chapterCss, /\.portrait\s*\{[^}]*height:clamp/);
+  const portraitImageBlock = chapterCss.match(/\.portrait img\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(portraitImageBlock, /object-fit:\s*contain;/);
+  assert.match(portraitImageBlock, /object-position:\s*center top/);
+  assert.doesNotMatch(portraitImageBlock, /(?:^|\n)\s*height:\s*0;/);
   assert.equal((voiceProfiles.match(/portraitWidth:/g) ?? []).length, 9);
   assert.equal((voiceProfiles.match(/portraitHeight:/g) ?? []).length, 9);
 });
 
-test("explains the investigation order and action clock before play", async () => {
-  const pageSource = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
+test("explains the tabletop investigation order and action costs before play", async () => {
+  const [pageSource, chapterCss] = await Promise.all([
+    readFile(new URL("../app/chapter/1/ChapterOneGame.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/chapter/1/chapter-one.module.css", import.meta.url), "utf8"),
+  ]);
 
-  assert.match(pageSource, /60分钟内完成四步/);
-  assert.match(pageSource, /观察房间里的六个发光点/);
-  assert.match(pageSource, /它<strong>不会随现实时间流逝<\/strong>/);
-  assert.match(pageSource, /错误追问.*\+3分钟/);
-  assert.match(pageSource, /错误提交草稿.*\+4分钟并标错/);
-  assert.match(pageSource, /此项错误/);
+  assert.match(pageSource, /记下六处线索/);
+  assert.match(pageSource, /点选九个席位，记录证词/);
+  assert.match(pageSource, /在草稿上点选空位，再点手牌/);
+  assert.match(pageSource, /完成四页推演后在纸上写下一个名字/);
+  assert.match(pageSource, /错问用时 3 分钟/);
+  assert.match(pageSource, /推演错误用时 4 分钟并标出错处/);
+  assert.match(pageSource, /座钟到一点即死/);
+  assert.match(chapterCss, /\.slot\[data-invalid=true\]/);
 });

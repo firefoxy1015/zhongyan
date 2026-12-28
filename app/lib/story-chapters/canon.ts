@@ -1,5 +1,6 @@
 import type { StoryChapterId, StoryChapterSpec, StorySourceRef, StorySpeakerId } from "./types.ts";
 import { STORY_CHAPTERS_06_08 } from "./canon-06-08.ts";
+import { STORY_CHAPTERS_09_11 } from "./canon-09-11.ts";
 
 const sourceRef = (
   kind: StorySourceRef["kind"],
@@ -38,11 +39,30 @@ export const STORY_SPEAKER_NAMES: Record<StorySpeakerId, string> = {
   "old-lu": "老吕",
   "human-pig": "人猪",
   "human-rabbit": "人兔",
+  "ground-dog": "地狗",
+  "jiang-ruoxue": "江若雪",
+  "a-mu": "阿目",
+  "gold-hair": "金毛",
+  bald: "光头",
+  "zhang-huanan": "张华南",
+  "xiao-liu": "小刘",
+  "chu-tianqiu": "楚天秋",
+  "yun-yao": "云瑶",
+  "jin-yuanxun": "金元勋",
+  "xu-liunian": "许流年",
+  "taxi-driver": "墨镜出租车司机",
+  "lottery-clerk": "彩票中心工作人员",
+  "human-sheep": "人羊",
+  "human-snake": "人蛇",
+  "human-dragon": "人龙",
 };
 
 export const STORY_PORTRAIT_NAMES: Record<string, string> = {
   ...STORY_SPEAKER_NAMES,
   "human-pig-unmasked": "人猪",
+  "qixia-wounded": "齐夏（左肩重伤）",
+  "old-lu-injured": "老吕（肋部重伤）",
+  "zhang-trauma": "章晨泽（湿衣血手）",
 };
 
 export const STORY_PORTRAITS: Record<string, string> = {
@@ -65,6 +85,21 @@ export const STORY_PORTRAITS: Record<string, string> = {
   "human-pig": "/art/chapter-07/human-pig-v1.png",
   "human-pig-unmasked": "/art/chapter-07/human-pig-unmasked-v1.png",
   "human-rabbit": "/art/chapter-08/human-rabbit-v1.png",
+  "ground-dog": "/art/chapter-09/ground-dog-v1.png",
+  "jiang-ruoxue": "/art/chapter-09/jiang-ruoxue-v1.png",
+  "a-mu": "/art/chapter-09/a-mu-v1.png",
+  "qixia-wounded": "/art/chapter-09/qixia-shoulder-wound-v1.png",
+  "old-lu-injured": "/art/chapter-09/old-lu-injured-v1.png",
+  "zhang-trauma": "/art/chapter-09/zhang-wet-bloody-v1.png",
+  "zhang-huanan": "/art/chapter-10/zhang-huanan-v1.png",
+  "xiao-liu": "/art/chapter-10/xiao-liu-v1.png",
+  "chu-tianqiu": "/art/chapter-10/chu-tianqiu-v1.png",
+  "yun-yao": "/art/chapter-10/yun-yao-v1.png",
+  "jin-yuanxun": "/art/chapter-10/jin-yuanxun-v1.png",
+  "xu-liunian": "/art/chapter-10/xu-liunian-v1.png",
+  "human-sheep": "/art/renyang-v1.png",
+  "human-snake": "/art/chapter-02/renshe-v1.png",
+  "human-dragon": "/art/chapter-02/renlong-v1.png",
 };
 
 const chapterThree: StoryChapterSpec = {
@@ -171,7 +206,7 @@ const chapterThree: StoryChapterSpec = {
         solvedText: "韩一墨在看不到铭文的位置说出了剑名。他很可能早已认识七黑剑；叫出齐夏不能单独证明齐夏杀人。",
         fields: [
           { id: "physical", label: "凶器的物理事实", correctValue: "heavy-intact-ceiling", options: [{ value: "fell-from-ceiling", label: "巨剑从天花板坠落" }, { value: "hidden-by-qixia", label: "齐夏把巨剑藏在身上" }, { value: "heavy-intact-ceiling", label: "剑极重，且天花板完整" }], wrongMessages: { "fell-from-ceiling": "天花板没有任何破口。", "hidden-by-qixia": "一百五十斤的一人高巨剑无法藏在普通衣物内。" } },
-          { id: "knowledge", label: "最关键的矛盾", correctValue: "knew-unseen-name", options: [{ value: "called-qixia", label: "死者叫了齐夏" }, { value: "knew-unseen-name", label: "死者说出视线外的剑名" }, { value: "no-last-words", label: "死者没有留下任何信息" }], wrongMessages: { "called-qixia": "叫出齐夏只证明他想和齐夏说话，不能证明刺杀者。", "no-last-words": "原文明确留下了“七黑剑不可能”。" } },
+          { id: "knowledge", label: "最关键的矛盾", correctValue: "knew-unseen-name", options: [{ value: "called-qixia", label: "死者叫了齐夏" }, { value: "knew-unseen-name", label: "死者说出视线外的剑名" }, { value: "no-last-words", label: "死者没有留下任何信息" }], wrongMessages: { "called-qixia": "叫出齐夏只证明他想和齐夏说话，不能证明刺杀者。", "no-last-words": "再听一遍。他在最后一口气里，还重复了那把剑的名字。" } },
           { id: "inference", label: "当前能成立的结论", correctValue: "han-knew-sword", options: [{ value: "qixia-killer", label: "齐夏就是凶手" }, { value: "clerk-proven", label: "店员已被证明是凶手" }, { value: "han-knew-sword", label: "韩一墨此前认识七黑剑" }], wrongMessages: { "qixia-killer": "证据不足；这是肖冉的情绪判断。", "clerk-proven": "店员有力量，但现有线索没有证明她实施了刺杀。" } },
         ],
       },
@@ -265,7 +300,7 @@ const chapterFour: StoryChapterSpec = {
         errorCost: 1,
         solvedText: "甜甜推倒货架、踩开纸箱、关灯寻找微光，最后检查罐头，但五分钟到时仍一无所获。",
         fields: [
-          { id: "tester", label: "第一位参与者", correctValue: "tiantian", options: [{ value: "qixia", label: "齐夏" }, { value: "qiao", label: "乔家劲" }, { value: "tiantian", label: "甜甜" }], wrongMessages: { qixia: "原著中齐夏先在门外观察规则漏洞。", qiao: "乔家劲想第二次进入，但被齐夏拦住。" } },
+          { id: "tester", label: "第一位参与者", correctValue: "tiantian", options: [{ value: "qixia", label: "齐夏" }, { value: "qiao", label: "乔家劲" }, { value: "tiantian", label: "甜甜" }], wrongMessages: { qixia: "我在门外才能看见她宣读规则后去了哪儿。", qiao: "乔家劲想第二次进入，但被齐夏拦住。" } },
           { id: "method", label: "搜索方法", correctValue: "scatter-dark-cans", options: [{ value: "one-box-at-time", label: "逐箱慢慢翻找" }, { value: "scatter-dark-cans", label: "推倒货架、关灯找光、再看罐头" }, { value: "grab-rat", label: "开局抓住人鼠" }], wrongMessages: { "one-box-at-time": "上百个箱子无法在五分钟内逐个检查。", "grab-rat": "第一次参与者是甜甜，她还没有确认裁判与“道”的关系。" } },
         ],
       },
@@ -297,7 +332,7 @@ const chapterFour: StoryChapterSpec = {
         errorCost: 1,
         solvedText: "“现在”只覆盖人鼠仍在房间内的时刻。她关门离开时把“道”一起带走；开局瞬间应从她的上衣口袋取出目标。",
         fields: [
-          { id: "wording", label: "规则漏洞", correctValue: "now-only", options: [{ value: "five-minutes", label: "五分钟其实只有十秒" }, { value: "now-only", label: "“现在”只保证宣读时存在" }, { value: "cans", label: "所有罐头都需要打开" }], wrongMessages: { "five-minutes": "甜甜实际得到完整五分钟。", cans: "罐头没有解释人鼠为何不用查看就知道失败。" } },
+          { id: "wording", label: "规则漏洞", correctValue: "now-only", options: [{ value: "five-minutes", label: "五分钟其实只有十秒" }, { value: "now-only", label: "“现在”只保证宣读时存在" }, { value: "cans", label: "所有罐头都需要打开" }], wrongMessages: { "five-minutes": "甜甜实际得到完整五分钟。", cans: "只圈出物件没用。留意这句话在关门前后是不是都成立。" } },
           { id: "location", label: "第二局开局目标", correctValue: "rat-pocket", options: [{ value: "rat-pocket", label: "人鼠的上衣口袋" }, { value: "sealed-can", label: "密封蚕豆罐头" }, { value: "light-switch", label: "灯开关内部" }], wrongMessages: { "sealed-can": "关门后仓库中根本没有“道”。", "light-switch": "开关只帮助验证黑暗中没有微光。" } },
           { id: "wager", label: "下注", correctValue: "life", options: [{ value: "one-dao", label: "再付一颗道" }, { value: "life", label: "赌上齐夏的命" }, { value: "none", label: "要求免费重赛" }], wrongMessages: { "one-dao": "一换一不会产生净收益，也无法迫使裁判承担同等赌注。", none: "人鼠没有义务免费重赛。" } },
         ],
@@ -306,7 +341,6 @@ const chapterFour: StoryChapterSpec = {
           { fieldId: "location", value: "light-switch", when: { wager: "life" }, failureId: "empty-warehouse", reason: "你赌上性命后拆开灯钮。真正的“道”已经随人鼠离开房间。", checkpointSceneId: "c4-deduction" },
         ],
       },
-      daoLedgerDeltaOnSolve: { qixiaParty: 4 },
       animationId: "c4-pocket-reveal",
       advanceLabel: "面对赌命的结果",
     },
@@ -328,6 +362,7 @@ const chapterFour: StoryChapterSpec = {
         { id: "c04-rat-002", speakerId: "human-rat", text: "这里谁又不是参与者呢……我宁可从未戴上鼠的面具。", sourceRef: adaptation(33, 33, 4705, 4705) },
       ],
       canonicalEvent: "人鼠死亡并交出返还门票与三颗自有“道”，队伍总数达到五颗。",
+      daoLedgerDeltaOnAdvance: { qixiaParty: 4 },
       animationId: "c4-zhuque-arrival",
       advanceLabel: "整理新规则",
     },
@@ -543,7 +578,7 @@ const chapterFive: StoryChapterSpec = {
         solvedText: "乔家劲顶膝打断扑杀，小眼镜主动嘲讽引走黑熊，倒计时归零后铁门将黑熊吸回。",
         fields: [
           { id: "first", label: "第一步", correctValue: "qiao-knee", options: [{ value: "rebuild", label: "重新抬起铁板" }, { value: "qiao-knee", label: "乔家劲侧面顶膝" }, { value: "qixia-run", label: "齐夏立刻冲刺" }], wrongMessages: { rebuild: "铁板压在地上，二十秒内来不及恢复完整阵型。", "qixia-run": "齐夏胸口撞伤，反复起身失败。" } },
-          { id: "second", label: "第二步", correctValue: "glasses-taunt", options: [{ value: "glasses-taunt", label: "小眼镜出声引走黑熊" }, { value: "everyone-silent", label: "所有人保持安静" }, { value: "old-lu-bait", label: "再次推出老吕" }], wrongMessages: { "everyone-silent": "黑熊当前目标就是倒地的齐夏。", "old-lu-bait": "原著中主动站出来的是小眼镜。" } },
+          { id: "second", label: "第二步", correctValue: "glasses-taunt", options: [{ value: "glasses-taunt", label: "小眼镜出声引走黑熊" }, { value: "everyone-silent", label: "所有人保持安静" }, { value: "old-lu-bait", label: "再次推出老吕" }], wrongMessages: { "everyone-silent": "黑熊当前目标就是倒地的齐夏。", "old-lu-bait": "老吕已经跑不动了。谁还在对着黑熊吸气？" } },
           { id: "third", label: "第三步", correctValue: "call-zero", options: [{ value: "fight-bear", label: "徒手杀死黑熊" }, { value: "call-zero", label: "盯住计时器并叫停" }, { value: "open-gate", label: "手动抬起铁门" }], wrongMessages: { "fight-bear": "黄队没有张山，目标是坚持到十分钟。", "open-gate": "铁门只能由场外机制开启。" } },
         ],
         fatalRules: [{ fieldId: "second", value: "everyone-silent", failureId: "last-seconds", reason: "没有新的目标打断扑杀，黑熊在计时归零前抓住了倒地的齐夏。", checkpointSceneId: "c5-final" }],
@@ -567,8 +602,8 @@ const chapterFive: StoryChapterSpec = {
         { id: "c05-ox-002", speakerId: "ground-ox", text: "每人十九颗道，游戏结束。", sourceRef: adaptation(45, 45, 6241, 6241) },
         { id: "c05-zhang-001", speakerId: "zhang-shan", text: "干……老牛，你还真是不客气，熊这种东西都准备好了？", sourceRef: adaptation(44, 44, 6233, 6233) },
       ],
-      canonicalEvent: "队伍四人得到七十六颗，齐夏依据交易取得小眼镜与老吕的三十八颗，再归还小眼镜一袋十九颗；连同赛前剩余一颗，净持有九十六颗。",
-      daoLedgerDeltaOnAdvance: { qixiaParty: 95 },
+      canonicalEvent: "四人的奖励共七十六颗，连同赛前剩余的一颗，共七十七颗。小眼镜与老吕的报酬尚未交割。",
+      daoLedgerDeltaOnAdvance: { qixiaParty: 76 },
       animationId: "c5-dao-settlement",
       advanceLabel: "处理张山的来意",
     },
@@ -601,6 +636,7 @@ const chapterFive: StoryChapterSpec = {
           { id: "stopper", label: "终止冲突", correctValue: "ground-ox", options: [{ value: "ground-ox", label: "地牛" }, { value: "little-glasses", label: "小眼镜" }, { value: "tiantian", label: "甜甜" }], wrongMessages: { "little-glasses": "小眼镜劝架失败。", tiantian: "甜甜只在事后扶起乔家劲。" } },
         ],
       },
+      daoLedgerDeltaOnAdvance: { qixiaParty: 38 },
       animationId: "c5-brain-fist",
       advanceLabel: "听完逃离者笔记",
     },
@@ -614,11 +650,25 @@ const chapterFive: StoryChapterSpec = {
       portraitIds: ["zhang-shan", "qixia", "qiao"],
       observations: [
         { id: "c5-escape-note", label: "逃离者笔记", text: "张山没有见过逃离者本人，只找到一份笔记，并以此相信多人可以一起离开。", note: "“只有一人能出去”从未被生肖明确说过。", sourceRef: summary(48, 48, 6621, 6643) },
-        { id: "c5-woman", label: "独活的弱女子", text: "她声称八名队友全死在面试中，自己却独自存活至今并主动接近大量“道”。", note: "齐夏只记录高风险，不宣称已经证明她的身份。", sourceRef: summary(48, 48, 6691, 6739) },
+        { id: "c5-bags", label: "两个布袋", text: "老吕说只要熊吃了我和乔家劲，他们就安全了。小眼镜只犹豫了一秒，便开口把熊引向自己。", note: "谁在最后二十秒冒险救了我们？", sourceRef: summary(43, 43, 6053, 6077) },
       ],
       dialogue: [
         { id: "c05-qixia-004", speakerId: "qixia", text: "我是个骗子。我的话不要信。", sourceRef: adaptation(48, 48, 6661, 6661) },
       ],
+      puzzle: {
+        id: "c5-return-the-favor",
+        prompt: "一个人情还一份报酬。把那一袋扔回去。",
+        requiredObservationIds: ["c5-escape-note", "c5-bags"],
+        errorCost: 0,
+        fields: [{
+          id: "return-purse", label: "还一份人情", correctValue: "little-glasses",
+          options: [{ value: "old-lu", label: "老吕" }, { value: "little-glasses", label: "小眼镜" }],
+          wrongMessages: { "old-lu": "老吕要等黑熊吃掉我们。铁板翻倒时，是谁冒着被咬死的风险喊了那一嗓子？" },
+        }],
+        solvedText: "我把小眼镜那袋扔了回去。张山接住，把一条熊臂抛给了我们。四人加上老吕那份，一共五袋，再算上剩下的一颗，正好九十六颗。一个自称独自活下来的女人盯上了我们的布袋。我没让她跟上来。",
+      },
+      canonicalEvent: "齐夏只收一半，退回小眼镜的十九颗。张山回赠一条熊臂，队伍净持有九十六颗「道」。",
+      daoLedgerDeltaOnSolve: { qixiaParty: -19 },
       advanceLabel: "带着收获离开",
     },
   ],
@@ -629,6 +679,7 @@ export const STORY_CHAPTERS: Record<StoryChapterId, StoryChapterSpec> = {
   4: chapterFour,
   5: chapterFive,
   ...STORY_CHAPTERS_06_08,
+  ...STORY_CHAPTERS_09_11,
 };
 
 export function storyChapterSpec(chapterId: StoryChapterId) {

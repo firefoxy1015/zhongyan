@@ -105,7 +105,7 @@ test("every story chapter source reference resolves to its declared canon chapte
   }
 });
 
-test("chapters six through eight keep evidence inside the scene that presents it", () => {
+test("chapters six through eleven keep evidence inside the scene that presents it", () => {
   for (const chapter of auditedChapters.filter(({ id }) => id >= 6)) {
     for (const scene of chapter.scenes) {
       const childReferences = [
@@ -127,7 +127,7 @@ test("chapters six through eight keep evidence inside the scene that presents it
   }
 });
 
-test("chapters six through eight present canon scenes in strict source order", () => {
+test("chapters six through eleven present canon scenes in strict source order", () => {
   for (const chapter of auditedChapters.filter(({ id }) => id >= 6)) {
     for (let index = 1; index < chapter.scenes.length; index += 1) {
       const previous = chapter.scenes[index - 1];
@@ -178,4 +178,78 @@ test("observation notes do not disclose the audited puzzle conclusions", () => {
       }
     }
   }
+});
+
+function visibleSceneText(scene) {
+  return [
+    scene.title,
+    scene.eyebrow,
+    scene.lead,
+    ...scene.observations.flatMap((observation) => [
+      observation.label,
+      observation.text,
+      observation.note,
+    ]),
+    ...scene.dialogue.map((dialogue) => dialogue.text),
+  ].join("\n");
+}
+
+test("chapter nine delays the cipher and complete double-lock solution until their canon scenes", () => {
+  const chapter = STORY_CHAPTERS[9];
+  const cipherIndex = chapter.scenes.findIndex(({ id }) => id === "c9-caesar-rescue");
+  assert.ok(cipherIndex > 0);
+  const beforeCipher = chapter.scenes.slice(0, cipherIndex).map(visibleSceneText).join("\n");
+  assert.doesNotMatch(beforeCipher, /MLGDRZDQVXL|JIDAOWANSUI|极道万岁/);
+
+  const ruleScene = chapter.scenes.find(({ id }) => id === "c9-spy-rules");
+  assert.ok(ruleScene);
+  const ruleEvidence = ruleScene.observations.map(({ text, note }) => `${text}\n${note}`).join("\n");
+  assert.doesNotMatch(ruleEvidence, /加银锁|拆金锁|银钥匙开|两把锁的往返/);
+
+  const cipherScene = chapter.scenes.find(({ id }) => id === "c9-caesar-rescue");
+  assert.ok(cipherScene);
+  const preSolveEvidence = cipherScene.observations.map(({ text, note }) => `${text}\n${note}`).join("\n");
+  assert.doesNotMatch(preSolveEvidence, /(?:^|\D)-3(?:\D|$)|JIDAOWANSUI|极道万岁/);
+  assert.match(preSolveEvidence, /凯撒密码/);
+});
+
+test("chapter ten preserves both delayed identity answers", () => {
+  const chapter = STORY_CHAPTERS[10];
+  const allText = JSON.stringify(chapter);
+  assert.doesNotMatch(allText, /肉身第十一天|精神第四天/);
+
+  const dayField = chapter.scenes
+    .find(({ id }) => id === "c10-wrong-day")
+    ?.puzzle?.fields.find(({ id }) => id === "correct-day");
+  assert.equal(dayField?.correctValue, "unresolved");
+
+  const driverField = chapter.scenes
+    .find(({ id }) => id === "c10-two-year-taxi")
+    ?.puzzle?.fields.find(({ id }) => id === "driver-status");
+  assert.equal(driverField?.correctValue, "unresolved");
+});
+
+test("chapter eleven reveals evidence only at the scene that owns it", () => {
+  const chapter = STORY_CHAPTERS[11];
+  const heavenIndex = chapter.scenes.findIndex(({ id }) => id === "c11-heaven-mouth-invite");
+  assert.ok(heavenIndex > 0);
+  const beforeAnswer = chapter.scenes.slice(0, heavenIndex).map(visibleSceneText).join("\n");
+  assert.doesNotMatch(beforeAnswer, /肉身第十一天|精神第四天/);
+
+  const lotteryScene = chapter.scenes.find(({ id }) => id === "c11-lottery-ledger");
+  assert.ok(lotteryScene);
+  const lotteryEvidence = visibleSceneText(lotteryScene);
+  for (const amount of ["200", "190", "38", "152"]) {
+    assert.match(lotteryEvidence, new RegExp(amount));
+  }
+
+  const contractScene = chapter.scenes.find(({ id }) => id === "c11-contract-and-cone");
+  assert.ok(contractScene);
+  assert.match(visibleSceneText(contractScene), /生肖飞升对赌合同/);
+  assert.doesNotMatch(visibleSceneText(contractScene), /合同规定|合同条款|必须签署|违约|甲方|乙方/);
+
+  const handoff = chapter.scenes
+    .find(({ id }) => id === "c11-human-dragon")
+    ?.puzzle?.fields.find(({ id }) => id === "handoff");
+  assert.equal(handoff?.correctValue, "unknown");
 });

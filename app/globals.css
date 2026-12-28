@@ -394,7 +394,7 @@
   color: #a99a84;
   cursor: pointer;
   font-size: 12px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 13px;
 }
 
@@ -1841,7 +1841,7 @@
 
   .thought-ticker {
     bottom: 92px;
-    left: 10px;
+    left: 108px;
     max-width: none;
     padding: 10px 12px;
     right: 10px;
@@ -6910,6 +6910,7 @@ button:focus-visible {
   gap: 8px;
   letter-spacing: 0.08em;
   margin-top: 12px;
+  min-height: 44px;
   padding: 6px 9px;
 }
 
@@ -6946,5 +6947,11 @@ button:focus-visible {
   .deduction-game .identity-card {
     height: 196px;
     width: 132px;
+  }
+}
+
+@media (max-width: 380px) {
+  .room-hotspot--wall-grid {
+    left: 17%;
   }
 }

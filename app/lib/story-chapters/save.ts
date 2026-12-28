@@ -52,7 +52,7 @@ export function parseStorySave(value: unknown): StorySaveEnvelope | null {
   const chapters: Partial<Record<StoryChapterId, StoryChapterState>> = {};
   for (const chapterId of STORY_CHAPTER_IDS) {
     const candidate = value.chapters[String(chapterId)];
-    if (isRecord(candidate) && [1, 2].includes(candidate.schemaVersion as number) && candidate.chapterId === chapterId) {
+    if (isRecord(candidate) && [1, 2, 3].includes(candidate.schemaVersion as number) && candidate.chapterId === chapterId) {
       chapters[chapterId] = sanitizeStoryChapterState(candidate, chapterId);
     }
   }

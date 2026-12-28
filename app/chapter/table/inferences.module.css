@@ -1,0 +1,45 @@
+.page {
+  max-width:600px; margin:0 auto; padding:clamp(12px,3vw,28px);
+  background:radial-gradient(ellipse at 46% 22%,#f1dec0,#cbae80 90%,#a58859);
+  color:#2f211a; box-shadow:0 12px 28px #0905037d,inset 0 0 0 5px #5c381324;
+}
+.page h3 { margin-bottom:10px; font-size:clamp(19px,1.5vw,26px); padding-left:8px; line-height:1.5; font-weight:500 }
+.page button {
+  width:100%; min-height:54px; padding:14px 6px; display:grid; grid-template-columns:20px 1fr 18px;
+  text-align:left; align-items:center; gap:6px 10px; font-size:var(--copy); line-height:1.6;
+  border-top:1px solid #79563966; color:inherit;
+}
+.page button small { color:#795533; font:13px Georgia,serif; font-style:italic }
+.page button:hover,.page button:focus-visible { background:#bf923948; outline-color:#7d230e }
+.page.page button[aria-pressed=true] { color:#5e4b39; background:none; border-color:#79563966; box-shadow:none }
+.page button span { justify-self:start }
+.page button[aria-pressed=true] span {
+  color:#725642; background:linear-gradient(transparent 47%,#8d2815 50% 56%, transparent 59%);
+  background-size:0% 1.56em; background-repeat:repeat-y;
+  animation:cross .22s ease-out forwards;
+}
+@keyframes cross { to { background-size:100% 1.56em } }
+.page button[data-miss=true] svg { color:#891206 }
+.page button em { grid-column:2 / -1; color:#751708; font:14px/1.6 var(--sans) }
+.ledger { display:grid; gap:1px; background:#78523266; border-block:1px solid var(--edge); container-type:inline-size }
+.ledger > div { display:grid; grid-template-columns:minmax(0,1fr) 26% 26%; gap:7px; align-items:center; padding:13px 10px; background:#130f0e }
+.ledger span { font-size:var(--copy); padding:0 4px; line-height:1.5 }
+.ledger button,.thread button { min-height:44px; padding:6px; font-size:15px; border:1px solid var(--edge); color:var(--pale) }
+@container (max-width:460px) {
+  .ledger > div { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ledger span { grid-column:1/-1 }
+}
+.case { display:grid; gap:12px; text-align:center }
+.case h3 { font:normal var(--copy) var(--serif); color:var(--gold) }
+.thread { display:grid; grid-template-columns:1fr minmax(116px,33%) 1fr; align-items:center }
+.thread button { min-width:0; padding:0 }
+.thread > button:nth-child(2) { grid-column:3; grid-row:1 }
+.relations { display:grid; gap:4px }
+.relations button { display:flex; align-items:center; justify-content:space-between; border-inline:none; background:#1c140eb0; min-height:44px; color:#ead4b3; font-size:clamp(14px,1.2vw,20px) }
+.thread i { color:#eda053; width:20%; font:clamp(17px,1.6vw,26px) Arial,sans-serif }
+.relations button[data-link=true] { background:linear-gradient(90deg,transparent,#8f512947,transparent); color:var(--gold); animation:stroke .26s }
+@keyframes stroke { from { opacity:.35 } }
+.calendar { width:100%; display:grid; grid-template-columns:1fr 1fr; row-gap:10px; color:var(--gold); background:#27170f47; padding:20px 0; font:var(--copy)/1.6 var(--serif) }
+.calendar div { display:grid; gap:4px }
+.calendar small { letter-spacing:.3em; color:#d3ae80; font-size:14px }
+.calendar span { grid-column:span 2; font-size:clamp(20px,2vw,32px); background:linear-gradient(#c59459,#c59459) left center / 22% 1px no-repeat,linear-gradient(#c59459,#c59459) right center / 22% 1px no-repeat }

@@ -61,6 +61,13 @@ export const STORY_IMAGE_ASSETS = {
   "portrait-xiao-ran": generatedAsset("portrait-xiao-ran", "/art/xiaoran-v1.png", 864, 1821, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
   "shared-termination-plaza": generatedAsset("shared-termination-plaza", "/art/chapter-02/termination-plaza-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
   "shared-termination-city": generatedAsset("shared-termination-city", "/art/chapter-02/termination-city-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "shared-interview-room": generatedAsset("shared-interview-room", "/art/interview-room-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "shared-human-sheep": generatedAsset("shared-human-sheep", "/art/renyang-v1.png", 864, 1821, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "shared-interview-room-damaged": generatedAsset("shared-interview-room-damaged", "/art/chapter-02/interview-room-damaged-v2.png", 1672, 941, "v2", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "shared-harpoon-wall-rig": generatedAsset("shared-harpoon-wall-rig", "/art/chapter-02/harpoon-wall-rig-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "shared-human-snake": generatedAsset("shared-human-snake", "/art/chapter-02/renshe-v1.png", 864, 1820, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "shared-human-dragon": generatedAsset("shared-human-dragon", "/art/chapter-02/renlong-v1.png", 864, 1821, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "shared-zodiac-corridor": generatedAsset("shared-zodiac-corridor", "/art/chapter-02/zodiac-corridor-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
 
   "c3-store-background": generatedAsset("c3-store-background", "/art/chapter-03/ruined-convenience-store-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
   "c3-store-clerk": generatedAsset("c3-store-clerk", "/art/chapter-03/store-clerk-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
@@ -80,6 +87,31 @@ export const STORY_IMAGE_ASSETS = {
   "c8-rabbit-room-background": generatedAsset("c8-rabbit-room-background", "/art/chapter-08/rabbit-escape-room-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
   "c8-human-pig-mask": generatedAsset("c8-human-pig-mask", "/art/chapter-08/human-pig-mask-v1.png", 1254, 1254, "v1", CHARACTER_REFERENCES, PROP_SAFE_AREA),
   "c8-human-rabbit": generatedAsset("c8-human-rabbit", "/art/chapter-08/human-rabbit-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+
+  "c9-dog-hotel-corridor": generatedAsset("c9-dog-hotel-corridor", "/art/chapter-09/dog-hotel-corridor-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c9-ground-dog": generatedAsset("c9-ground-dog", "/art/chapter-09/ground-dog-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c9-jiang-ruoxue": generatedAsset("c9-jiang-ruoxue", "/art/chapter-09/jiang-ruoxue-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c9-a-mu": generatedAsset("c9-a-mu", "/art/chapter-09/a-mu-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c9-qixia-wounded": generatedAsset("c9-qixia-wounded", "/art/chapter-09/qixia-shoulder-wound-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c9-old-lu-injured": generatedAsset("c9-old-lu-injured", "/art/chapter-09/old-lu-injured-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c9-zhang-trauma": generatedAsset("c9-zhang-trauma", "/art/chapter-09/zhang-wet-bloody-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+
+  "c10-massage-shop": generatedAsset("c10-massage-shop", "/art/chapter-10/massage-shop-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c10-heaven-mouth-school": generatedAsset("c10-heaven-mouth-school", "/art/chapter-10/heaven-mouth-school-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c10-police-car": generatedAsset("c10-police-car", "/art/chapter-10/police-car-2010-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c10-night-road-taxi": generatedAsset("c10-night-road-taxi", "/art/chapter-10/night-road-taxi-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c10-termination-highway": generatedAsset("c10-termination-highway", "/art/chapter-10/termination-highway-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c10-zhang-huanan": generatedAsset("c10-zhang-huanan", "/art/chapter-10/zhang-huanan-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c10-xiao-liu": generatedAsset("c10-xiao-liu", "/art/chapter-10/xiao-liu-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c10-chu-tianqiu": generatedAsset("c10-chu-tianqiu", "/art/chapter-10/chu-tianqiu-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c10-yun-yao": generatedAsset("c10-yun-yao", "/art/chapter-10/yun-yao-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c10-jin-yuanxun": generatedAsset("c10-jin-yuanxun", "/art/chapter-10/jin-yuanxun-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+  "c10-xu-liunian": generatedAsset("c10-xu-liunian", "/art/chapter-10/xu-liunian-v1.png", 1024, 1536, "v1", CHARACTER_REFERENCES, PORTRAIT_SAFE_AREA),
+
+  "c11-reality-taxi": generatedAsset("c11-reality-taxi", "/art/chapter-11/reality-taxi-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c11-lottery-center": generatedAsset("c11-lottery-center", "/art/chapter-11/lottery-center-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c11-qingyin-sky-rift": generatedAsset("c11-qingyin-sky-rift", "/art/chapter-11/qingyin-sky-rift-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
+  "c11-qixia-apartment": generatedAsset("c11-qixia-apartment", "/art/chapter-11/qixia-apartment-v1.png", 1672, 941, "v1", ENVIRONMENT_REFERENCES, ENVIRONMENT_SAFE_AREA),
 } as const satisfies Record<string, StoryImageAsset>;
 
 export type StoryImageAssetId = keyof typeof STORY_IMAGE_ASSETS;
